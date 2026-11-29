@@ -434,8 +434,19 @@ const FROZEN_YEAR = null;</script>
     $(id).style.display = 'none';
     const p = nodataEl(id); p.textContent = msg; p.style.display = '';
   }
+  // Pristine copies of every chart canvas, taken before any chart is drawn.
+  // Chart.js doesn't fully restore a canvas on destroy(), so re-using one
+  // after a re-render (Refresh / year change) made charts grow taller.
+  const PRISTINE_CANVAS = {};
+  document.querySelectorAll('canvas[id]').forEach(c => { PRISTINE_CANVAS[c.id] = c.cloneNode(false); });
+  function freshCanvas(id) {
+    const old = $(id);
+    const c = PRISTINE_CANVAS[id] ? PRISTINE_CANVAS[id].cloneNode(false) : old;
+    if (c !== old) old.replaceWith(c);
+    return c;
+  }
   function mkChart(id, cfg) {
-    const c = $(id);
+    const c = freshCanvas(id);
     c.style.display = '';
     const p = c.parentNode.querySelector(`.nodata[data-for="${id}"]`);
     if (p) p.style.display = 'none';
