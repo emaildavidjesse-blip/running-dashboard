@@ -15,8 +15,23 @@ load_dotenv()
 TOKEN_DIR = os.path.expanduser('~/.garth')
 ACTIVITIES_URL = '/activitylist-service/activities/search/activities'
 DATA_FILE = 'runs_data.json'
-DEFAULT_START = date(2025, 1, 1)
+FIRST_YEAR = 2025                      # earliest year to sync; later years are picked up automatically
+DEFAULT_START = date(FIRST_YEAR, 1, 1)
 OVERLAP_DAYS = 5
+# Garmin's intraday body-battery endpoint only retains roughly the last 4-5
+# calendar months (older months come back with empty value arrays), so only
+# ask for recent months and never let a fetch erase days we already stored.
+BB_INTRADAY_MONTHS = 6
+
+
+def sync_years(today=None):
+    """Every calendar year from FIRST_YEAR through the current year, as strings."""
+    today = today or date.today()
+    return [str(y) for y in range(FIRST_YEAR, today.year + 1)]
+
+
+def first_monday_on_or_after(d):
+    return d + timedelta(days=(7 - d.weekday()) % 7)
 
 RUNNING_TYPE_KEYS = {
     'running', 'indoor_running', 'trail_running',
@@ -198,7 +213,7 @@ def parse_activity(act):
 # ── VO2 Max ───────────────────────────────────────────────────────────────────
 
 def fetch_vo2max():
-    """Always fetches the full 2025-01-01 → today range.
+    """Always fetches the full FIRST_YEAR-01-01 → today range.
 
     The weekly maxmet endpoint resamples its bucket boundaries based on the
     queried date range — a short window returns different (and fewer)
@@ -265,100 +280,91 @@ def fetch_rhr(start_date=None):
 
 # ── Body Battery ──────────────────────────────────────────────────────────────
 
-def fetch_body_battery(start_date=None):
-    """Fetch daily BB data:
-    - 2026: peak+drawdown+charged from intraday reports/daily endpoint
-      (month-by-month; endpoint has ~31-day range limit)
-    - 2025: charged only from userstats bulk endpoint (intraday returns 400)
-
-    start_date limits how far back to fetch: 2025 userstats is skipped
-    entirely if start_date falls in 2026, and the 2026 month-by-month loop
-    only starts at start_date's month.
-    """
+def _month_ranges(start_d, end_d):
+    """Split [start_d, end_d] into per-calendar-month (start, end) ISO pairs."""
     import calendar
+    ranges = []
+    d = date(start_d.year, start_d.month, 1)
+    while d <= end_d:
+        last = date(d.year, d.month, calendar.monthrange(d.year, d.month)[1])
+        ranges.append((max(d, start_d).isoformat(), min(last, end_d).isoformat()))
+        d = last + timedelta(days=1)
+    return ranges
+
+
+def fetch_body_battery(start_date=None):
+    """Fetch daily body-battery data for every year from start_date → today.
+
+    - charged + drained: userstats bulk endpoint, one call per calendar year.
+      This endpoint keeps full history, so every year gets charged data.
+    - peak + drawdown: intraday reports/daily endpoint, month by month
+      (~31-day range limit). Garmin only retains about the last 4-5 months
+      here; older months return days with empty value arrays, which are
+      skipped. Those days are NOT deleted from runs_data.json — the caller
+      merges field by field (see merge_by_date), so peak/drawdown captured
+      while Garmin still had it are kept permanently.
+    """
     username = garth.client.username
     today_d  = date.today()
-    today    = today_d.isoformat()
     start    = start_date or DEFAULT_START
+    by_date  = {}
 
-    # 2026 intraday — one request per calendar month
-    start_month = start.month if start.year >= 2026 else 1
-    ranges = []
-    for month in range(start_month, today_d.month + 1):
-        m_start   = f'2026-{month:02d}-01'
-        last_day  = calendar.monthrange(2026, month)[1]
-        m_end     = min(date(2026, month, last_day), today_d).isoformat()
-        ranges.append((m_start, m_end))
+    def entry(ds):
+        return by_date.setdefault(ds, {'date': ds, 'peak': None, 'drawdown': None,
+                                       'charged': None, 'drained': None})
 
-    result  = []
-    skipped = 0
-    for m_start, m_end in ranges:
+    # 1) charged / drained — full history, every year
+    for y_start, y_end in _year_ranges(start, today_d):
+        try:
+            r = garth.connectapi(
+                f'/userstats-service/wellness/daily/{username}',
+                params={'fromDate': y_start, 'untilDate': y_end},
+            )
+            metrics = (r or {}).get('allMetrics', {}).get('metricsMap', {})
+            n = 0
+            for e in metrics.get('WELLNESS_BODYBATTERY_CHARGED', []):
+                if e.get('value') is not None:
+                    entry(e['calendarDate'])['charged'] = int(round(e['value'])); n += 1
+            for e in metrics.get('WELLNESS_BODYBATTERY_DRAINED', []):
+                if e.get('value') is not None:
+                    entry(e['calendarDate'])['drained'] = int(round(e['value']))
+            print(f'  bodyBattery {y_start[:4]}: {n} days charged from userstats')
+        except Exception as exc:
+            print(f'  BB userstats fetch error ({y_start}): {exc}')
+
+    # 2) peak / drawdown — intraday, recent months only (Garmin retention)
+    window_start = (today_d.replace(day=1) - timedelta(days=31 * (BB_INTRADAY_MONTHS - 1))).replace(day=1)
+    intraday_start = max(start, window_start)
+    got = skipped = 0
+    for m_start, m_end in _month_ranges(intraday_start, today_d):
         try:
             data = garth.connectapi(
                 '/wellness-service/wellness/bodyBattery/reports/daily',
                 params={'startDate': m_start, 'endDate': m_end},
             )
         except Exception as exc:
-            print(f'  BB fetch error ({m_start}): {exc}')
+            print(f'  BB intraday fetch error ({m_start}): {exc}')
             continue
-
         for day in (data or []):
             vals   = day.get('bodyBatteryValuesArray') or []
             levels = [v[1] for v in vals if v and v[1] is not None]
             if len(levels) < 2:
                 skipped += 1
                 continue
-
-            peak      = max(levels)
+            peak       = max(levels)
             after_peak = levels[levels.index(peak):]
-            drawdown  = peak - min(after_peak)
-            result.append({
-                'date': day['date'], 'peak': peak,
-                'drawdown': drawdown, 'charged': day.get('charged'),
-            })
+            e = entry(day['date'])
+            e['peak']     = peak
+            e['drawdown'] = peak - min(after_peak)
+            if day.get('charged') is not None:
+                e['charged'] = day.get('charged')
+            got += 1
+    print(f'  bodyBattery intraday ({intraday_start} → {today_d}): {got} days'
+          + (f' ({skipped} skipped — no intraday levels retained by Garmin)' if skipped else ''))
 
-    print(f'  bodyBattery 2026: {len(result)} days with intraday data'
-          + (f' ({skipped} skipped)' if skipped else ''))
-
-    # 2025 charged + drained from userstats (intraday endpoint returns 400 for 2025)
-    if start.year <= 2025:
-        try:
-            r = garth.connectapi(
-                f'/userstats-service/wellness/daily/{username}',
-                params={'fromDate': '2025-01-01', 'untilDate': '2025-12-31'},
-            )
-            metrics = (r or {}).get('allMetrics', {}).get('metricsMap', {})
-
-            # WELLNESS_BODYBATTERY_DRAINED — daily total drain (different from intraday drawdown)
-            drained_by_date = {
-                e['calendarDate']: int(round(e['value']))
-                for e in metrics.get('WELLNESS_BODYBATTERY_DRAINED', [])
-                if e.get('value') is not None
-            }
-
-            charged_2025 = [
-                {
-                    'date':     e['calendarDate'],
-                    'peak':     None,
-                    'drawdown': None,
-                    'charged':  int(round(e['value'])),
-                    'drained':  drained_by_date.get(e['calendarDate']),
-                }
-                for e in metrics.get('WELLNESS_BODYBATTERY_CHARGED', [])
-                if e.get('value') is not None
-            ]
-            result.extend(charged_2025)
-            drained_ct = len(drained_by_date)
-            print(f'  bodyBattery 2025: {len(charged_2025)} days charged, '
-                  f'{drained_ct} days drained from userstats')
-        except Exception as exc:
-            print(f'  BB 2025 userstats fetch error: {exc}')
-
-    # The intraday loop above fetches whole calendar months for API efficiency,
-    # which can include days before start_date — trim back to the exact window.
-    result = [e for e in result if e['date'] >= start.isoformat()]
-
-    result.sort(key=lambda x: x['date'])
+    start_iso = start.isoformat()
+    result = sorted((e for e in by_date.values() if e['date'] >= start_iso),
+                    key=lambda x: x['date'])
     print(f'  bodyBattery total: {len(result)} days')
     return result
 
@@ -375,14 +381,14 @@ _TREND_MAP = {1: 'Improving', 2: 'Stable', 3: 'Declining'}
 
 def fetch_training_load(start_monday=None):
     """Poll trainingstatus/aggregated for every Monday from start_monday
-    (default: 2025-01-06, the first Monday of 2025) → today.
+    (default: first Monday of FIRST_YEAR) → today.
     start_monday must already be Monday-aligned (see main()).
     """
     today   = date.today()
     result  = []
     errors  = []
 
-    d = start_monday or date(2025, 1, 6)
+    d = start_monday or first_monday_on_or_after(DEFAULT_START)
     while d <= today:
         ds = d.isoformat()
         try:
@@ -449,8 +455,9 @@ def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         '--full', action='store_true',
-        help='Full historical re-fetch (2025-01-01 → today), replacing runs_data.json '
-             'entirely. Default: incremental sync, fetching only from 5 days before '
+        help=f'Full historical re-fetch ({DEFAULT_START} → today). Runs and VO2 are '
+             'replaced; health metrics are merged so history Garmin no longer '
+             'serves (e.g. old intraday body battery) is kept. Default: incremental sync, fetching only from 5 days before '
              'the most recent existing data point forward to today.',
     )
     return parser.parse_args()
@@ -471,20 +478,33 @@ def most_recent_start(entries):
     return most_recent - timedelta(days=OVERLAP_DAYS)
 
 
-def merge_flat(existing_list, new_list, cutoff_date):
-    """Drop existing entries >= cutoff_date, append freshly fetched ones, re-sort ascending."""
-    cutoff = cutoff_date.isoformat()
-    kept = [e for e in existing_list if e['date'] < cutoff]
-    merged = kept + new_list
-    merged.sort(key=lambda e: e['date'])
-    return merged
+def merge_by_date(existing_list, new_list):
+    """Field-level merge keyed by date.
+
+    Freshly fetched non-null values win; a null or missing value never erases
+    what is already stored, and dates absent from the new fetch are kept.
+    This is what stops the daily full sync from wiping body-battery
+    peak/drawdown days once Garmin's intraday retention window moves past them.
+    """
+    merged = {e['date']: dict(e) for e in existing_list if e.get('date')}
+    for e in new_list:
+        cur = merged.setdefault(e['date'], {'date': e['date']})
+        for k, v in e.items():
+            if v is not None or k not in cur:
+                cur[k] = v
+    return sorted(merged.values(), key=lambda e: e['date'])
+
+
+def run_years(data):
+    return sorted((k for k in data if k.isdigit()), reverse=True)
 
 
 def merge_runs(existing_by_year, new_by_year, cutoff_date):
-    """Drop existing runs >= cutoff_date (across both years), add new ones, re-sort descending."""
+    """Drop existing runs >= cutoff_date (in every year), add new ones, re-sort descending."""
     cutoff = cutoff_date.isoformat()
     merged = {}
-    for year in ['2026', '2025']:
+    years = set(run_years(existing_by_year)) | set(new_by_year) | set(sync_years())
+    for year in sorted(years, reverse=True):
         kept = [r for r in existing_by_year.get(year, []) if r['date'] < cutoff]
         combined = kept + new_by_year.get(year, [])
         combined.sort(key=lambda r: r['date'], reverse=True)
@@ -499,18 +519,22 @@ def main():
     started = time.time()
     authenticate()
 
-    existing = None if args.full else load_existing_data()
+    # Loaded even for --full: health metrics are merged into what we already
+    # have so history Garmin no longer serves is never lost.
+    previous = load_existing_data() or {}
+    existing = None if args.full else (previous or None)
     full_mode = args.full or existing is None
     today = date.today()
+    years = sync_years(today)
 
     if full_mode:
-        print('FULL sync' + (' (--full)' if args.full else ' (no existing runs_data.json)'))
-        existing = {'2026': [], '2025': []}
+        print('FULL sync' + (' (--full)' if args.full else ' (no existing runs_data.json)')
+              + f' — years {years[0]}–{years[-1]}')
         runs_start = rhr_start = bb_start = DEFAULT_START
-        tl_start = date(2025, 1, 6)
+        tl_start = first_monday_on_or_after(DEFAULT_START)
     else:
         print('INCREMENTAL sync')
-        all_runs = existing.get('2025', []) + existing.get('2026', [])
+        all_runs = [r for y in run_years(existing) for r in existing[y]]
         most_recent_run_date = max((e['date'] for e in all_runs), default=None)
         runs_start = most_recent_start(all_runs)
         print(f'  most recent stored run: {most_recent_run_date or "(none)"} — '
@@ -519,32 +543,17 @@ def main():
         rhr_start  = most_recent_start(existing.get('rhr', []))
         bb_start   = most_recent_start(existing.get('bodyBattery', []))
         tl_recent  = most_recent_start(existing.get('trainingLoad', []))
-        tl_start   = max(tl_recent - timedelta(days=tl_recent.weekday()), date(2025, 1, 6))
+        tl_start   = max(tl_recent - timedelta(days=tl_recent.weekday()),
+                         first_monday_on_or_after(DEFAULT_START))
 
     # ── Activities ──
-    new_runs_by_year = {'2025': [], '2026': []}
+    new_runs_by_year = {y: [] for y in years}
     seen_ids = set()
 
-    if full_mode:
-        for year in ['2025', '2026']:
-            activities = get_activities_by_date(f'{year}-01-01', f'{year}-12-31')
-            print(f'  {year}: fetched {len(activities)} activities from Garmin')
-            for act in activities:
-                parsed = parse_activity(act)
-                if parsed is None:
-                    continue
-                act_id = parsed.pop('id')
-                if act_id in seen_ids:
-                    continue
-                seen_ids.add(act_id)
-                new_runs_by_year[year].append(parsed)
-            print(f'  {year}: {len(new_runs_by_year[year])} running activities kept')
-    else:
-        activities = get_activities_by_date(runs_start.isoformat(), today.isoformat())
-        print(f'  fetched {len(activities)} activities from Garmin ({runs_start} → {today})')
+    def add_activities(activities):
         for act in activities:
             parsed = parse_activity(act)
-            if parsed is None:
+            if parsed is None or not parsed['date']:
                 continue
             act_id = parsed.pop('id')
             if act_id in seen_ids:
@@ -553,8 +562,18 @@ def main():
             new_runs_by_year.setdefault(parsed['date'][:4], []).append(parsed)
 
     if full_mode:
-        result = {'2026': new_runs_by_year['2026'], '2025': new_runs_by_year['2025']}
+        for year in years:
+            activities = get_activities_by_date(f'{year}-01-01', f'{year}-12-31')
+            print(f'  {year}: fetched {len(activities)} activities from Garmin')
+            add_activities(activities)
+            print(f'  {year}: {len(new_runs_by_year[year])} running activities kept')
+        result = {}
+        for year in sorted(new_runs_by_year, reverse=True):
+            result[year] = sorted(new_runs_by_year[year], key=lambda r: r['date'], reverse=True)
     else:
+        activities = get_activities_by_date(runs_start.isoformat(), today.isoformat())
+        print(f'  fetched {len(activities)} activities from Garmin ({runs_start} → {today})')
+        add_activities(activities)
         result = merge_runs(existing, new_runs_by_year, runs_start)
 
     # ── Other metrics ──
@@ -564,25 +583,24 @@ def main():
     new_bodyBattery  = fetch_body_battery(None if full_mode else bb_start)
     new_trainingLoad = fetch_training_load(None if full_mode else tl_start)
 
-    result['vo2max'] = new_vo2max
-    if full_mode:
-        result['rhr']          = new_rhr
-        result['bodyBattery']  = new_bodyBattery
-        result['trainingLoad'] = new_trainingLoad
-    else:
-        result['rhr']          = merge_flat(existing.get('rhr', []), new_rhr, rhr_start)
-        result['bodyBattery']  = merge_flat(existing.get('bodyBattery', []), new_bodyBattery, bb_start)
-        result['trainingLoad'] = merge_flat(existing.get('trainingLoad', []), new_trainingLoad, tl_start)
+    result['vo2max']       = new_vo2max or previous.get('vo2max', [])
+    result['rhr']          = merge_by_date(previous.get('rhr', []), new_rhr)
+    result['bodyBattery']  = merge_by_date(previous.get('bodyBattery', []), new_bodyBattery)
+    result['trainingLoad'] = merge_by_date(previous.get('trainingLoad', []), new_trainingLoad)
 
-    result['racePredictions'] = fetch_race_predictions()
+    result['racePredictions'] = fetch_race_predictions() or previous.get('racePredictions', {})
+    result['syncedAt'] = datetime.now().astimezone().isoformat(timespec='seconds')
 
-    with open(DATA_FILE, 'w') as f:
+    tmp = DATA_FILE + '.tmp'
+    with open(tmp, 'w') as f:
         json.dump(result, f, indent=2)
+    os.replace(tmp, DATA_FILE)
 
-    run_total = sum(len(result[y]) for y in ['2025', '2026'])
+    ry = run_years(result)
+    run_total = sum(len(result[y]) for y in ry)
     elapsed = time.time() - started
     print(f'\nSaved to {DATA_FILE} ({elapsed:.1f}s):')
-    print(f'  runs:        {run_total}  ({len(result["2026"])} in 2026, {len(result["2025"])} in 2025)')
+    print(f'  runs:        {run_total}  (' + ', '.join(f'{len(result[y])} in {y}' for y in ry) + ')')
     print(f'  vo2max:      {len(result["vo2max"])} weekly readings')
     print(f'  rhr:         {len(result["rhr"])} daily readings')
     print(f'  bodyBattery:  {len(result["bodyBattery"])} daily readings')

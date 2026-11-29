@@ -4,6 +4,11 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Running Dashboard</title>
+<script>
+// ── Per-year mileage goals — edit here. Years not listed use DEFAULT_GOAL. ──
+const GOALS = { "2025": 1000, "2026": 1000, "2027": 1000 };
+const DEFAULT_GOAL = 1000;
+</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 :root {
@@ -34,7 +39,13 @@ header p{font-size:.82rem;color:var(--muted);margin-top:2px}
              text-decoration:none;transition:background .15s,border-color .15s}
 .refresh-btn:hover{background:#1e2535;border-color:var(--blue)}
 .refresh-btn:disabled{cursor:default;opacity:.7}
-.sync-meta{font-size:.7rem;color:var(--muted);text-align:right;line-height:1.6}
+.sync-meta{font-size:.7rem;color:var(--muted);text-align:right;line-height:1.6;max-width:340px}
+.hdr-controls{display:flex;gap:8px;align-items:center}
+.year-select{background:var(--surface);border:1px solid var(--border);color:var(--text);
+             border-radius:6px;padding:6px 10px;font-size:.8rem;font-family:inherit;cursor:pointer}
+.year-select:hover{border-color:var(--blue)}
+.nodata{font-size:.8rem;color:var(--muted);padding:28px 0;text-align:center}
+.chart-note{font-size:.68rem;color:var(--muted);margin-bottom:8px}
 
 .tab-nav{display:flex;padding:0 28px;border-bottom:1px solid var(--border);
          overflow-x:auto;scrollbar-width:none}
@@ -115,7 +126,8 @@ tbody td{padding:8px 12px}
 </style>
 </head>
 <body>
-<script>const RUNS_DATA_PLACEHOLDER = null;</script>
+<script>const RUNS_DATA_PLACEHOLDER = null;
+const FROZEN_YEAR = null;</script>
 
 <header>
   <div>
@@ -123,7 +135,10 @@ tbody td{padding:8px 12px}
     <p id="hdr-sub">Loading…</p>
   </div>
   <div class="hdr-right">
-    <button class="refresh-btn" id="refresh-btn">Refresh</button>
+    <div class="hdr-controls">
+      <select class="year-select" id="year-select" aria-label="Year"></select>
+      <button class="refresh-btn" id="refresh-btn">Refresh</button>
+    </div>
     <div class="sync-meta"><span id="sync-status">Click to trigger a local sync</span><br><span id="last-sync"></span></div>
   </div>
 </header>
@@ -141,7 +156,7 @@ tbody td{padding:8px 12px}
   <div class="sp">
     <div class="goal-card">
       <div class="goal-top">
-        <span class="goal-title">1,000 Mile Goal · 2026</span>
+        <span class="goal-title" id="goal-title">Mile Goal</span>
         <span class="goal-pct-label" id="goal-pct-label">—</span>
       </div>
       <div class="goal-bar-outer">
@@ -149,14 +164,14 @@ tbody td{padding:8px 12px}
         <div class="goal-bar-tick" id="goal-tick"></div>
       </div>
       <div class="goal-footer">
-        <span>0 mi</span><span id="goal-mid">—</span><span>1,000 mi</span>
+        <span>0 mi</span><span id="goal-mid">—</span><span id="goal-max">—</span>
       </div>
     </div>
   </div>
   <div class="sp"><div class="cards-grid" id="ov-cards"></div></div>
   <div class="sp">
     <div class="chart-card">
-      <h3>Cumulative Miles — 2026 vs 2025 vs Target</h3>
+      <h3>Cumulative Miles — <span class="yc"></span> vs <span class="yp"></span> vs Target</h3>
       <canvas id="cumChart" height="200"></canvas>
     </div>
   </div>
@@ -165,7 +180,7 @@ tbody td{padding:8px 12px}
 <!-- ── Monthly ────────────────────────────────────────────── -->
 <div id="pane-monthly" class="tab-pane">
   <div class="sp"><div class="month-cards" id="month-cards"></div></div>
-  <div class="sp" style="font-size:.73rem;color:var(--muted);padding-top:8px">* current month prorated to days elapsed</div>
+  <div class="sp" id="monthly-note" style="font-size:.73rem;color:var(--muted);padding-top:8px">* current month prorated to days elapsed (today included)</div>
   <div class="sp">
     <div class="chart-card">
       <h3>Cumulative Miles vs Target — Running Total</h3>
@@ -179,11 +194,11 @@ tbody td{padding:8px 12px}
   <div class="sp"><div class="cards-grid" id="act-cards"></div></div>
   <div class="sp charts-2col">
     <div class="chart-card">
-      <h3>Pace Trend 2026 <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <h3>Pace Trend <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
       <canvas id="paceChart" height="220"></canvas>
     </div>
     <div class="chart-card">
-      <h3>Monthly Miles — 2026 vs 2025</h3>
+      <h3>Monthly Miles — <span class="yc"></span> vs <span class="yp"></span></h3>
       <canvas id="monthlyBarsChart" height="220"></canvas>
     </div>
   </div>
@@ -194,11 +209,11 @@ tbody td{padding:8px 12px}
   <div class="sp" id="health-status-cards"></div>
   <div class="sp charts-2col">
     <div class="chart-card">
-      <h3>VO2 Max — 2025 vs 2026 <span style="font-weight:400;color:var(--muted)">(higher = better)</span></h3>
+      <h3>VO2 Max — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(higher = better)</span></h3>
       <canvas id="vo2Chart" height="200"></canvas>
     </div>
     <div class="chart-card">
-      <h3>Resting HR — 2025 vs 2026 <span style="font-weight:400;color:var(--muted)">(lower = fitter)</span></h3>
+      <h3>Resting HR — <span class="yp"></span> vs <span class="yc"></span> 7-day avg <span style="font-weight:400;color:var(--muted)">(lower = fitter)</span></h3>
       <canvas id="rhrChart" height="200"></canvas>
     </div>
   </div>
@@ -210,7 +225,7 @@ tbody td{padding:8px 12px}
     <div class="chart-card">
       <h3>Training Status Timeline</h3>
       <div style="display:flex;align-items:stretch;gap:6px">
-        <div class="status-row-labels" style="padding-bottom:22px"><span>2025</span><span>2026</span></div>
+        <div class="status-row-labels" style="padding-bottom:22px"><span class="yp"></span><span class="yc"></span></div>
         <div style="flex:1;min-width:0;height:90px;position:relative"><canvas id="statusChart"></canvas></div>
       </div>
       <div class="status-legend" id="status-legend"></div>
@@ -219,17 +234,17 @@ tbody td{padding:8px 12px}
   <div class="sp charts-3col">
     <div class="chart-card">
       <h3>Body Battery Peak <span style="font-weight:400;color:var(--muted)">(higher = better recovery)</span></h3>
-      <p style="font-size:.68rem;color:var(--muted);margin-bottom:8px">2025: only charged data available</p>
+      <p class="chart-note" id="bbPeakNote"></p>
       <canvas id="bbPeakChart" height="200"></canvas>
     </div>
     <div class="chart-card">
       <h3>Body Battery Drawdown <span style="font-weight:400;color:var(--muted)">(how much the day cost you)</span></h3>
-      <p style="font-size:.68rem;color:var(--muted);margin-bottom:8px">2025: only charged data available</p>
+      <p class="chart-note" id="bbDrawNote"></p>
       <canvas id="bbDrawChart" height="200"></canvas>
     </div>
     <div class="chart-card">
       <h3>Body Battery Charged <span style="font-weight:400;color:var(--muted)">(sleep recovery)</span></h3>
-      <p style="font-size:.68rem;color:var(--muted);margin-bottom:8px">Charged reflects overnight sleep recovery</p>
+      <p class="chart-note">Charged reflects overnight sleep recovery</p>
       <canvas id="bbChargeChart" height="200"></canvas>
     </div>
   </div>
@@ -248,13 +263,9 @@ tbody td{padding:8px 12px}
 
 <script>
 (function () {
-  if (!RUNS) { document.getElementById('hdr-sub').textContent = 'No data loaded.'; return; }
-
   // ── Constants ────────────────────────────────────────────
-  const GOAL     = 1000;
-  const MONTHS   = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const MON_DAYS = [31,28,31,30,31,30,31,31,30,31,30,31];
-
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const GREY = '#888780', ORANGE = '#EF9F27', BLUE = '#378ADD';
   const STATUS_COLORS = {
     'Peaking':      '#8b5cf6',
     'Productive':   '#10b981',
@@ -264,46 +275,127 @@ tbody td{padding:8px 12px}
     'Overreaching': '#ef4444',
     'Unknown':      '#1e2535',
   };
+  const GH_ACTIONS_URL = 'https://github.com/emaildavidjesse-blip/running-dashboard/actions/workflows/sync.yml';
+  // When the page is served by sync_server.py itself, talk to it same-origin.
+  const SERVED_LOCALLY = location.port === '5050' && ['localhost', '127.0.0.1'].includes(location.hostname);
+  const SYNC_BASE = SERVED_LOCALLY ? '' : 'http://localhost:5050';
 
-  // ── Data ─────────────────────────────────────────────────
-  const runs26    = RUNS['2026']          || [];
-  const runs25    = RUNS['2025']          || [];
-  const vo2Data   = RUNS.vo2max           || [];
-  const rhrData   = RUNS.rhr              || [];
-  const bbData    = RUNS.bodyBattery      || [];
-  const trainingData = RUNS.trainingLoad  || [];
-  const racePreds = RUNS.racePredictions  || {};
+  let DATA = (typeof RUNS !== 'undefined' && RUNS) ? RUNS : null;
+  let selYear = null;
+  let charts = [];
+  let inited = {};
+  let activeTab = 'overview';
 
-  const real26 = runs26.filter(r => !r.soccer);
-  const real25 = runs25.filter(r => !r.soccer);
+  const $ = id => document.getElementById(id);
 
-  const now     = new Date();
-  const DOY     = Math.floor((now - new Date(2026, 0, 1)) / 86400000);
-  const PCT_DAYS = DOY / 365;
-  const miles26 = runs26.reduce((s, r) => s + r.miles, 0);
-  const miles25 = runs25.reduce((s, r) => s + r.miles, 0);
-  const same25  = now.toISOString().slice(0, 10).replace('2026', '2025');
-  const miles25ytd = runs25.filter(r => r.date && r.date <= same25).reduce((s, r) => s + r.miles, 0);
-
-  document.getElementById('hdr-sub').textContent =
-    `2026 · ${miles26.toFixed(1)} mi · ${runs26.length} runs · synced ${now.toLocaleDateString()}`;
-
-  // Last sync date — use most recent BB entry (daily), fall back to most recent run
-  const lastSyncDate = (RUNS.bodyBattery||[]).map(d => d.date).filter(Boolean).sort().pop()
-    || runs26.filter(r => r.date).map(r => r.date).sort().pop();
-  if (lastSyncDate) {
-    const lsd = new Date(lastSyncDate + 'T12:00:00');
-    document.getElementById('last-sync').textContent =
-      `Last synced: ${MONTHS[lsd.getMonth()]} ${lsd.getDate()}`;
+  // ── Date helpers — all work on "YYYY-MM-DD" strings in UTC arithmetic, ──
+  // so there is no timezone / DST drift (new Date('YYYY-MM-DD') parses as
+  // UTC midnight, which is the previous day in US time zones).
+  const pad = n => String(n).padStart(2, '0');
+  function localTodayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+  const ymd = s => s.split('-').map(Number);
+  const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const daysInYear = y => isLeap(y) ? 366 : 365;
+  const daysInMonth = (y, m0) => new Date(Date.UTC(y, m0 + 1, 0)).getUTCDate();
+  const monthEndISO = (y, m0) => `${y}-${pad(m0 + 1)}-${pad(daysInMonth(y, m0))}`;
+  function dayIndex(s) { // 0-based day of year
+    const [y, m, d] = ymd(s);
+    return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5);
+  }
+  function monthStarts(y) {
+    const a = []; let c = 0;
+    for (let m = 0; m < 12; m++) { a.push(c); c += daysInMonth(y, m); }
+    return a;
+  }
+  function doyLabels(y) {
+    const ms = monthStarts(y);
+    return Array.from({ length: daysInYear(y) }, (_, i) => {
+      const mi = ms.indexOf(i);
+      return mi >= 0 ? MONTHS[mi] : '';
+    });
+  }
+  function fmtDate(s) { const [y, m, d] = ymd(s); return `${MONTHS[m - 1]} ${d}, ${y}`; }
+  function sameDatePriorYear(asOf, py) {
+    const md = asOf.slice(5);
+    return md === '02-29' && !isLeap(py) ? `${py}-02-28` : `${py}-${md}`;
   }
 
-  // ── Helpers ──────────────────────────────────────────────
+  const goalFor = y => GOALS[String(y)] ?? DEFAULT_GOAL;
+  const currentYear = () => +localTodayISO().slice(0, 4);
+  // As-of date for a year: today for the current year, Dec 31 for a completed one.
+  function asOfFor(y) { return y < currentYear() ? `${y}-12-31` : localTodayISO(); }
+
+  // ── Data access ─────────────────────────────────────────
+  const runsFor = y => (DATA && DATA[String(y)]) || [];
+  const list = key => (DATA && DATA[key]) || [];
+  const inYear = (arr, y) => arr.filter(d => d.date && d.date.startsWith(String(y)));
+  function dataYears() {
+    const ys = new Set(Object.keys(DATA || {}).filter(k => /^\d{4}$/.test(k)).map(Number));
+    if (!FROZEN_YEAR) ys.add(currentYear());
+    return [...ys].filter(y => !FROZEN_YEAR || y <= FROZEN_YEAR).sort((a, b) => b - a);
+  }
+  function milesThrough(runs, toISO, fromISO) {
+    return runs.filter(r => r.date && r.date <= toISO && (!fromISO || r.date >= fromISO))
+               .reduce((s, r) => s + r.miles, 0);
+  }
+  function latestRun(data) {
+    let best = null, count = 0;
+    Object.keys(data || {}).filter(k => /^\d{4}$/.test(k)).forEach(k => (data[k] || []).forEach(r => {
+      count++;
+      if (r.date && (!best || r.date > best.date)) best = r;
+    }));
+    return { run: best, count };
+  }
+
+  // ── Pace target & gap: the ONE shared definition used by Overview and Monthly ──
+  // Days elapsed includes today, so the even-pace target through date D is
+  // (dayOfYear(D) / daysInYear) × goal. A completed year uses all of its days.
+  function paceTargetThrough(y, dateISO) {
+    return (dayIndex(dateISO) + 1) / daysInYear(y) * goalFor(y);
+  }
+  function paceStatus(y, runs, asOf = asOfFor(y)) {
+    const goal = goalFor(y), diy = daysInYear(y);
+    const daysElapsed = dayIndex(asOf) + 1;
+    const target = paceTargetThrough(y, asOf);
+    const actual = milesThrough(runs, asOf);
+    const gap = actual - target;
+    return { y, goal, diy, asOf, daysElapsed, daysLeft: diy - daysElapsed, pct: daysElapsed / diy,
+             target, actual, gap, daysAhead: gap / (goal / diy), complete: daysElapsed === diy };
+  }
+  // Monthly breakdown built from the same function; the last month's cumGap
+  // is identical to paceStatus().gap by construction.
+  function monthlyPace(y, runs) {
+    const asOf = asOfFor(y);
+    const [, am, ad] = ymd(asOf);
+    const out = [];
+    for (let m0 = 0; m0 < am; m0++) {
+      const start = `${y}-${pad(m0 + 1)}-01`;
+      const end = m0 === am - 1 ? asOf : monthEndISO(y, m0);
+      const prevTarget = m0 === 0 ? 0 : paceTargetThrough(y, monthEndISO(y, m0 - 1));
+      const cumTarget = paceTargetThrough(y, end);
+      const actual = milesThrough(runs, end, start);
+      const target = cumTarget - prevTarget;
+      out.push({ month: MONTHS[m0], actual, target, gain: actual - target,
+                 cumGap: milesThrough(runs, end) - cumTarget,
+                 isCurrent: m0 === am - 1 && ad < daysInMonth(y, m0) });
+    }
+    return out;
+  }
+  // Exposed for debugging from the console.
+  window.dashboardPace = { paceStatus: (y = selYear) => paceStatus(y, runsFor(y)),
+                           monthlyPace: (y = selYear) => monthlyPace(y, runsFor(y)) };
+
+  // ── Rendering helpers ───────────────────────────────────
   function fmtPace(p) {
     if (!p) return '—';
-    const m = Math.floor(p), s = Math.round((p - m) * 60);
-    return `${m}:${String(s).padStart(2, '0')}`;
+    let m = Math.floor(p), s = Math.round((p - m) * 60);
+    if (s === 60) { m++; s = 0; }
+    return `${m}:${pad(s)}`;
   }
-
+  const signed = (v, dp = 1) => (v >= 0 ? '+' : '') + v.toFixed(dp);
   function card(label, value, sub = '', cls = '') {
     return `<div class="stat-card">
       <div class="sc-label">${label}</div>
@@ -311,157 +403,217 @@ tbody td{padding:8px 12px}
       ${sub ? `<div class="sc-sub">${sub}</div>` : ''}
     </div>`;
   }
-
-  // Month range generator: "2025-01" → "2026-04" returns keys + "Jan '25" style labels
-  function genMonthRange(fromYM, toYM) {
-    const keys = [], labels = [];
-    let [y, m] = fromYM.split('-').map(Number);
-    const [ey, em] = toYM.split('-').map(Number);
-    while (y < ey || (y === ey && m <= em)) {
-      keys.push(`${y}-${String(m).padStart(2,'0')}`);
-      labels.push(`${MONTHS[m-1]} '${String(y).slice(2)}`);
-      if (++m > 12) { m = 1; y++; }
-    }
-    return { keys, labels };
-  }
-
-  // Current month key e.g. "2026-04"
-  const nowYM = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-
-  // DOY-indexed cumulative array (for overview chart)
-  function cumDOY(runs) {
-    const map = {};
-    runs.forEach(r => {
-      if (!r.date) return;
-      const d = new Date(r.date);
-      const doy = Math.floor((d - new Date(d.getFullYear(), 0, 1)) / 86400000);
-      map[doy] = (map[doy] || 0) + r.miles;
+  function sevenDayAvg(arr) {
+    return arr.map((_, i) => {
+      const slice = arr.slice(Math.max(0, i - 6), i + 1).filter(x => x != null);
+      return slice.length >= Math.min(4, i + 1) && slice.length
+        ? +(slice.reduce((a, b) => a + b) / slice.length).toFixed(1) : null;
     });
-    let c = 0;
-    return Array.from({ length: 365 }, (_, i) => +(c += map[i] || 0).toFixed(2));
+  }
+  // Day-of-year aligned array for one year of a metric.
+  function yearSeries(arr, key, y, len) {
+    const vals = new Array(len).fill(null), dates = {};
+    inYear(arr, y).forEach(d => {
+      if (d[key] == null) return;
+      const i = Math.min(dayIndex(d.date), len - 1);
+      vals[i] = d[key]; dates[i] = d.date;
+    });
+    return { vals, dates, has: vals.some(v => v != null) };
+  }
+  function nodataEl(id) {
+    const c = $(id);
+    let p = c.parentNode.querySelector(`.nodata[data-for="${id}"]`);
+    if (!p) {
+      p = document.createElement('p');
+      p.className = 'nodata'; p.dataset.for = id;
+      c.parentNode.insertBefore(p, c.nextSibling);
+    }
+    return p;
+  }
+  function setNoData(id, msg) {
+    $(id).style.display = 'none';
+    const p = nodataEl(id); p.textContent = msg; p.style.display = '';
+  }
+  function mkChart(id, cfg) {
+    const c = $(id);
+    c.style.display = '';
+    const p = c.parentNode.querySelector(`.nodata[data-for="${id}"]`);
+    if (p) p.style.display = 'none';
+    const ch = new Chart(c, cfg);
+    charts.push(ch);
+    return ch;
+  }
+  const GRID = { color: '#1e2535' };
+  const TICK = { color: '#64748b' };
+  const LEGEND = { display: true, labels: { color: '#94a3b8', usePointStyle: true } };
+  const doyTicks = labels => ({ ...TICK, autoSkip: false, maxRotation: 0, callback: (_, i) => labels[i] || null });
+
+  // Prior-year grey / selected-year orange 7-day averages, DOY-aligned.
+  // Same style for Resting HR and all Body Battery charts.
+  function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what }) {
+    const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
+    const cur = yearSeries(arr, key, y, len), prev = yearSeries(arr, key, py, len);
+    if (!cur.has && !prev.has) { setNoData(id, `No ${what} data for ${py} or ${y} yet`); return; }
+    const datasets = [];
+    if (prev.has) datasets.push({ label: `${py} 7d avg`, data: sevenDayAvg(prev.vals), spanGaps: true,
+      borderColor: GREY, backgroundColor: GREY, tension: .2, pointRadius: 0, fill: false, borderWidth: 3, _dates: prev.dates });
+    if (cur.has) datasets.push({ label: `${y} 7d avg`, data: sevenDayAvg(cur.vals), spanGaps: true,
+      borderColor: ORANGE, backgroundColor: ORANGE, tension: .2, pointRadius: 0, fill: false, borderWidth: 4, _dates: cur.dates });
+    mkChart(id, {
+      type: 'line',
+      data: { labels, datasets },
+      options: {
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: LEGEND,
+          tooltip: {
+            filter: item => item.raw != null,
+            callbacks: {
+              title: items => {
+                const di = items[0].dataIndex;
+                return datasets.map(ds => ds._dates[di]).filter(Boolean).join(' / ') || `Day ${di + 1}`;
+              },
+              label: item => `${item.dataset.label}: ${item.raw}${unit}`,
+            },
+          },
+        },
+        scales: {
+          x: { grid: GRID, ticks: doyTicks(labels) },
+          y: { grid: GRID, ticks: TICK, reverse, min, max,
+               title: { display: true, text: yTitle, color: '#64748b' } },
+        },
+      },
+    });
   }
 
-  const MONTH_STARTS = [0,31,59,90,120,151,181,212,243,273,304,334];
-  const DOY_LABELS = Array.from({ length: 365 }, (_, i) => {
-    const mi = MONTH_STARTS.indexOf(i);
-    return mi >= 0 ? MONTHS[mi] : '';
-  });
+  // ── Header / year selector ──────────────────────────────
+  function renderHeader() {
+    const y = selYear, runs = runsFor(y), miles = runs.reduce((s, r) => s + r.miles, 0);
+    document.querySelectorAll('.yc').forEach(e => e.textContent = y);
+    document.querySelectorAll('.yp').forEach(e => e.textContent = y - 1);
+    let synced = '';
+    if (DATA.syncedAt) {
+      const d = new Date(DATA.syncedAt);
+      synced = `Last synced: ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+    } else {
+      const last = list('bodyBattery').map(d => d.date).filter(Boolean).sort().pop();
+      if (last) { const [, m, d] = ymd(last); synced = `Last synced: ${MONTHS[m - 1]} ${d}`; }
+    }
+    $('hdr-sub').textContent = `${y} · ${miles.toFixed(1)} mi · ${runs.length} runs`
+      + (FROZEN_YEAR ? ` · archived snapshot` : '');
+    $('last-sync').textContent = synced;
 
-  // Chart.js base options
-  const BASE = {
-    responsive: true,
-    animation: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { grid: { color: '#1e2535' }, ticks: { color: '#64748b' } },
-      y: { grid: { color: '#1e2535' }, ticks: { color: '#64748b' } },
-    },
-  };
-
-  // Tick callback that shows "Mon 'YY" only at first data point of each month
-  function monthStartTick(dataArr) {
-    return (_, i) => {
-      const d = dataArr[i];
-      if (!d?.date) return '';
-      const dt = new Date(d.date + 'T12:00:00');
-      return dt.getDate() <= 7
-        ? `${MONTHS[dt.getMonth()]} '${String(dt.getFullYear()).slice(2)}`
-        : '';
-    };
-  }
-
-  // Monthly stats for 2026
-  function monthlyStats26() {
-    const curM = now.getMonth(), curD = now.getDate();
-    return MON_DAYS.map((days, i) => {
-      if (i > curM) return null;
-      const actual = runs26.filter(r => r.date && parseInt(r.date.slice(5,7))-1===i)
-                           .reduce((s,r) => s + r.miles, 0);
-      const fullTarget = (days/365)*GOAL;
-      const target = i < curM ? fullTarget : (curD/days)*fullTarget;
-      return { month: MONTHS[i], actual, target, gain: actual-target, isCurrent: i===curM };
-    }).filter(Boolean);
+    const sel = $('year-select');
+    const years = dataYears();
+    sel.innerHTML = years.map(yr => `<option value="${yr}"${yr === y ? ' selected' : ''}>${yr}</option>`).join('');
   }
 
   // ── Tab management ───────────────────────────────────────
-  const inited = {};
   function showTab(name) {
+    activeTab = name;
     document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(`pane-${name}`).classList.add('active');
+    $(`pane-${name}`).classList.add('active');
     document.querySelector(`[data-tab="${name}"]`).classList.add('active');
-    if (!inited[name]) { inited[name] = true; initTab(name); }
+    if (!inited[name]) {
+      inited[name] = true;
+      try {
+        ({ overview: initOverview, monthly: initMonthly, activity: initActivity,
+           health: initHealth, runlog: initRunlog }[name] || (() => {}))();
+      } catch (err) { console.error(`[dashboard] ${name} tab failed to render:`, err); }
+    }
   }
-  function initTab(n) {
-    ({ overview: initOverview, monthly: initMonthly,
-       activity: initActivity, health: initHealth, runlog: initRunlog }[n] || (() => {}))();
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+  function renderAll() {
+    charts.forEach(c => c.destroy());
+    charts = [];
+    inited = {};
+    const years = dataYears();
+    if (!years.includes(selYear)) selYear = years[0];
+    renderHeader();
+    showTab(activeTab);
   }
-  document.querySelectorAll('.tab-btn').forEach(b =>
-    b.addEventListener('click', () => showTab(b.dataset.tab)));
+  $('year-select').addEventListener('change', e => { selYear = +e.target.value; renderAll(); });
 
   // ── OVERVIEW ─────────────────────────────────────────────
   function initOverview() {
-    const targetMiles = PCT_DAYS * GOAL;
-    const ahead       = miles26 - targetMiles;
-    const daysAhead   = ahead / (GOAL / 365);
-    const dailyNeeded = (GOAL - miles26) / Math.max(365 - DOY, 1);
-    const paces       = real26.map(r => r.pace).filter(Boolean);
-    const avgPace     = paces.length ? paces.reduce((a,b)=>a+b)/paces.length : null;
-    const soccerCt    = runs26.filter(r => r.soccer).length;
-    const pctMiles    = Math.min(miles26/GOAL*100, 100);
+    const y = selYear, py = y - 1;
+    const runs = runsFor(y), prevRuns = runsFor(py);
+    const ps = paceStatus(y, runs);
+    const real = runs.filter(r => !r.soccer);
+    const paces = real.map(r => r.pace).filter(Boolean);
+    const avgPace = paces.length ? paces.reduce((a, b) => a + b) / paces.length : null;
+    const soccerCt = runs.filter(r => r.soccer).length;
+    const pctMiles = Math.min(ps.actual / ps.goal * 100, 100);
+    const ahead = ps.gap;
 
-    document.getElementById('goal-fill').style.width = pctMiles.toFixed(2) + '%';
-    document.getElementById('goal-tick').style.left  = (PCT_DAYS*100).toFixed(2) + '%';
-    document.getElementById('goal-pct-label').textContent =
-      `${pctMiles.toFixed(1)}% of miles · ${(PCT_DAYS*100).toFixed(1)}% of days`;
-    document.getElementById('goal-mid').textContent =
-      `${miles26.toFixed(1)} mi${ahead >= 0 ? ' ▲' : ' ▼'}`;
+    $('goal-title').textContent = `${ps.goal.toLocaleString()} Mile Goal · ${y}`;
+    $('goal-max').textContent = `${ps.goal.toLocaleString()} mi`;
+    $('goal-fill').style.width = pctMiles.toFixed(2) + '%';
+    $('goal-tick').style.left = (ps.pct * 100).toFixed(2) + '%';
+    $('goal-pct-label').textContent = ps.complete
+      ? `${pctMiles.toFixed(1)}% of goal · final`
+      : `${pctMiles.toFixed(1)}% of miles · ${(ps.pct * 100).toFixed(1)}% of days`;
+    $('goal-mid').textContent = `${ps.actual.toFixed(1)} mi${ahead >= 0 ? ' ▲' : ' ▼'}`;
 
-    document.getElementById('ov-cards').innerHTML = [
-      card('Miles YTD',           miles26.toFixed(1),         `of ${GOAL} mi goal`),
-      card('Miles for Even Pace', targetMiles.toFixed(1),     `${(PCT_DAYS*100).toFixed(1)}% of year elapsed`),
-      card(ahead>=0?'Ahead of Pace':'Behind Pace',
-           Math.abs(ahead).toFixed(1)+' mi',
-           `${daysAhead>=0?'+':''}${daysAhead.toFixed(1)} days`, ahead>=0?'pos':'neg'),
-      card('vs 2025 Same Date',
-           (miles26-miles25ytd>=0?'+':'')+(miles26-miles25ytd).toFixed(1)+' mi',
-           `2025 had ${miles25ytd.toFixed(1)} mi by this date`, miles26-miles25ytd>=0?'pos':'neg'),
-      card('Daily Avg Needed',    dailyNeeded.toFixed(2)+' mi/day', `${365-DOY} days remaining`),
-      card('Avg Running Pace',    avgPace?fmtPace(avgPace):'—',
-           `${real26.length} runs, excl. ${soccerCt} soccer`),
+    const priorDate = sameDatePriorYear(ps.asOf, py);
+    const priorMiles = milesThrough(prevRuns, priorDate);
+    const vsPrior = ps.actual - priorMiles;
+    const priorCard = prevRuns.length
+      ? card(ps.complete ? `vs ${py} Full Year` : `vs ${py} Same Date`, signed(vsPrior) + ' mi',
+             ps.complete ? `${py} total ${priorMiles.toFixed(1)} mi` : `${py} had ${priorMiles.toFixed(1)} mi by this date`,
+             vsPrior >= 0 ? 'pos' : 'neg')
+      : card(`vs ${py}`, '—', `no ${py} runs synced`);
+    const lastCard = ps.complete
+      ? card('Final vs Goal', signed(ps.actual - ps.goal) + ' mi',
+             ps.actual >= ps.goal ? 'goal met' : 'short of goal', ps.actual >= ps.goal ? 'pos' : 'neg')
+      : card('Daily Avg Needed', (Math.max(ps.goal - ps.actual, 0) / Math.max(ps.daysLeft, 1)).toFixed(2) + ' mi/day',
+             `${ps.daysLeft} days remaining after today`);
+
+    $('ov-cards').innerHTML = [
+      card(ps.complete ? `Miles ${y}` : 'Miles YTD', ps.actual.toFixed(1), `of ${ps.goal.toLocaleString()} mi goal`),
+      card('Miles for Even Pace', ps.target.toFixed(1),
+           ps.complete ? 'full year' : `${(ps.pct * 100).toFixed(1)}% of year elapsed (day ${ps.daysElapsed}/${ps.diy})`),
+      card(ahead >= 0 ? 'Ahead of Pace' : 'Behind Pace', Math.abs(ahead).toFixed(1) + ' mi',
+           `${signed(ps.daysAhead)} days`, ahead >= 0 ? 'pos' : 'neg'),
+      priorCard,
+      lastCard,
+      card('Avg Running Pace', avgPace ? fmtPace(avgPace) : '—', `${real.length} runs, excl. ${soccerCt} soccer`),
     ].join('');
 
-    const cum26 = cumDOY(runs26);
-    const cum25 = cumDOY(runs25);
-    const target = Array.from({length:365},(_,i)=>+((i+1)*GOAL/365).toFixed(1));
+    const len = ps.diy, labels = doyLabels(y);
+    const cumByDay = rs => {
+      const per = new Array(len).fill(0);
+      rs.forEach(r => { if (r.date) per[Math.min(dayIndex(r.date), len - 1)] += r.miles; });
+      let c = 0;
+      return per.map(v => +(c += v).toFixed(2));
+    };
+    const cur = cumByDay(runs).map((v, i) => i < ps.daysElapsed ? v : null);
+    const datasets = [
+      { label: String(y), data: cur, borderColor: '#3b82f6', backgroundColor: '#3b82f610', tension: .2,
+        pointRadius: 0, fill: true, borderWidth: 2 },
+    ];
+    if (prevRuns.length) datasets.push({ label: String(py), data: cumByDay(prevRuns), borderColor: '#64748b',
+      borderDash: [5, 4], tension: .2, pointRadius: 0, fill: false, borderWidth: 1.5 });
+    datasets.push({ label: 'Target', data: Array.from({ length: len }, (_, i) => +((i + 1) * ps.goal / len).toFixed(1)),
+      borderColor: '#f59e0b', borderDash: [6, 3], tension: 0, pointRadius: 0, fill: false, borderWidth: 1.5 });
 
-    new Chart(document.getElementById('cumChart'), {
+    mkChart('cumChart', {
       type: 'line',
-      data: {
-        labels: DOY_LABELS,
-        datasets: [
-          { label:'2026',   data: cum26.map((v,i)=>i<=DOY?v:null),
-            borderColor:'#3b82f6', backgroundColor:'#3b82f610', tension:.2,
-            pointRadius:0, fill:true, borderWidth:2 },
-          { label:'2025',   data: cum25,
-            borderColor:'#64748b', borderDash:[5,4], tension:.2, pointRadius:0, fill:false, borderWidth:1.5 },
-          { label:'Target', data: target,
-            borderColor:'#f59e0b', borderDash:[6,3], tension:0, pointRadius:0, fill:false, borderWidth:1.5 },
-        ],
-      },
+      data: { labels, datasets },
       options: {
-        responsive:true, animation:false,
-        interaction:{ mode:'index', intersect:false },
-        plugins:{
-          legend:{ display:true, labels:{color:'#94a3b8',usePointStyle:true,pointStyleWidth:16} },
-          tooltip:{ filter: item => item.raw != null },
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: true, labels: { color: '#94a3b8', usePointStyle: true, pointStyleWidth: 16 } },
+          tooltip: { filter: item => item.raw != null },
         },
-        scales:{
-          x:{ grid:{color:'#1e2535'},
-              ticks:{color:'#64748b',autoSkip:false,maxRotation:0,
-                     callback:(_,i)=>DOY_LABELS[i]||null} },
-          y:{ grid:{color:'#1e2535'}, ticks:{color:'#64748b'},
-              title:{display:true,text:'Cumulative Miles',color:'#64748b'}, min:0, suggestedMax:1050 },
+        scales: {
+          x: { grid: GRID, ticks: doyTicks(labels) },
+          y: { grid: GRID, ticks: TICK, min: 0, suggestedMax: ps.goal * 1.05,
+               title: { display: true, text: 'Cumulative Miles', color: '#64748b' } },
         },
       },
     });
@@ -469,41 +621,36 @@ tbody td{padding:8px 12px}
 
   // ── MONTHLY ──────────────────────────────────────────────
   function initMonthly() {
-    const months = monthlyStats26();
-    let cumAcc = 0;
-    document.getElementById('month-cards').innerHTML = months.map(m => {
-      cumAcc = +(cumAcc + m.gain).toFixed(1);
-      const pos = m.gain >= 0;
-      const cumPos = cumAcc >= 0;
-      return `<div class="mc ${pos?'gain':'loss'}">
-        <div class="mc-name">${m.month}${m.isCurrent?' *':''}</div>
-        <div class="mc-mo-delta ${pos?'pos':'neg'}">${pos?'+':''}${m.gain.toFixed(1)} mi</div>
-        <div class="mc-target">this month</div>
-        <div class="mc-cumul ${cumPos?'pos':'neg'}">${cumPos?'+':''}${cumAcc.toFixed(1)} overall</div>
+    const y = selYear;
+    const months = monthlyPace(y, runsFor(y));
+    $('monthly-note').style.display = months.some(m => m.isCurrent) ? '' : 'none';
+    $('month-cards').innerHTML = months.map(m => {
+      const pos = m.gain >= 0, cumPos = m.cumGap >= 0;
+      return `<div class="mc ${pos ? 'gain' : 'loss'}">
+        <div class="mc-name">${m.month}${m.isCurrent ? ' *' : ''}</div>
+        <div class="mc-mo-delta ${pos ? 'pos' : 'neg'}">${signed(m.gain)} mi</div>
+        <div class="mc-target">this month · ${m.actual.toFixed(1)} of ${m.target.toFixed(1)}</div>
+        <div class="mc-cumul ${cumPos ? 'pos' : 'neg'}">${signed(m.cumGap)} overall</div>
       </div>`;
     }).join('');
 
-    let cum = 0;
-    const cumData   = months.map(m => +(cum += m.gain).toFixed(1));
-    const barColors = cumData.map(v => v>=0?'#10b98155':'#ef444455');
-    const barBorder = cumData.map(v => v>=0?'#10b981':'#ef4444');
-
-    new Chart(document.getElementById('surplusChart'), {
+    const cumData = months.map(m => +m.cumGap.toFixed(1));
+    mkChart('surplusChart', {
       type: 'bar',
-      data:{
-        labels: months.map(m=>m.month),
-        datasets:[
-          {data:cumData, backgroundColor:barColors, borderColor:barBorder, borderWidth:1, borderRadius:4},
-          {type:'line', data:months.map(()=>0), borderColor:'#475569', borderDash:[4,3], pointRadius:0, borderWidth:1},
+      data: {
+        labels: months.map(m => m.month),
+        datasets: [
+          { data: cumData, backgroundColor: cumData.map(v => v >= 0 ? '#10b98155' : '#ef444455'),
+            borderColor: cumData.map(v => v >= 0 ? '#10b981' : '#ef4444'), borderWidth: 1, borderRadius: 4 },
+          { type: 'line', data: months.map(() => 0), borderColor: '#475569', borderDash: [4, 3], pointRadius: 0, borderWidth: 1 },
         ],
       },
-      options:{
-        responsive:true, animation:false,
-        plugins:{legend:{display:false}},
-        scales:{
-          x:{grid:{color:'#1e2535'},ticks:{color:'#64748b'}},
-          y:{grid:{color:'#1e2535'},ticks:{color:'#64748b'},
-             title:{display:true,text:'Cumulative mi vs target',color:'#64748b'}},
+      options: {
+        responsive: true, animation: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: GRID, ticks: TICK },
+          y: { grid: GRID, ticks: TICK, title: { display: true, text: 'Cumulative mi vs target', color: '#64748b' } },
         },
       },
     });
@@ -511,67 +658,61 @@ tbody td{padding:8px 12px}
 
   // ── ACTIVITY ─────────────────────────────────────────────
   function initActivity() {
-    const longest   = runs26.reduce((a,b)=>b.miles>a.miles?b:a,{miles:0});
-    const bestRun   = real26.filter(r=>r.pace).reduce((a,b)=>b.pace<a.pace?b:a,{pace:999});
-    const hrs       = runs26.map(r=>r.hr).filter(Boolean);
-    const avgHR     = hrs.length?Math.round(hrs.reduce((a,b)=>a+b)/hrs.length):null;
-    const paces26   = real26.map(r=>r.pace).filter(Boolean);
-    const avgPace26 = paces26.length?paces26.reduce((a,b)=>a+b)/paces26.length:null;
+    const y = selYear, py = y - 1;
+    const runs = runsFor(y), prevRuns = runsFor(py), real = runs.filter(r => !r.soccer);
+    const longest = runs.reduce((a, b) => b.miles > a.miles ? b : a, { miles: 0 });
+    const bestRun = real.filter(r => r.pace).reduce((a, b) => b.pace < a.pace ? b : a, { pace: 999 });
+    const hrs = runs.map(r => r.hr).filter(Boolean);
+    const avgHR = hrs.length ? Math.round(hrs.reduce((a, b) => a + b) / hrs.length) : null;
+    const paces = real.map(r => r.pace).filter(Boolean);
+    const avgPace = paces.length ? paces.reduce((a, b) => a + b) / paces.length : null;
+    const prevMiles = prevRuns.reduce((s, r) => s + r.miles, 0);
 
-    document.getElementById('act-cards').innerHTML = [
-      card('Total Runs 2026', runs26.length, `${runs26.filter(r=>r.soccer).length} soccer sessions`),
-      card('Longest Run',     longest.miles>0?longest.miles.toFixed(2)+' mi':'—', longest.date||''),
-      card('Best Pace',       bestRun.pace<999?fmtPace(bestRun.pace):'—', bestRun.date||''),
-      card('Avg HR 2026',     avgHR?avgHR+' bpm':'—', 'all runs'),
-      card('Avg Pace 2026',   avgPace26?fmtPace(avgPace26):'—', 'runs only'),
-      card('2025 Full Year',  miles25.toFixed(1)+' mi', `${runs25.length} runs`),
+    $('act-cards').innerHTML = [
+      card(`Total Runs ${y}`, runs.length, `${runs.filter(r => r.soccer).length} soccer sessions`),
+      card('Longest Run', longest.miles > 0 ? longest.miles.toFixed(2) + ' mi' : '—', longest.date || ''),
+      card('Best Pace', bestRun.pace < 999 ? fmtPace(bestRun.pace) : '—', bestRun.date || ''),
+      card(`Avg HR ${y}`, avgHR ? avgHR + ' bpm' : '—', 'all runs'),
+      card(`Avg Pace ${y}`, avgPace ? fmtPace(avgPace) : '—', 'runs only'),
+      card(`${py} Full Year`, prevRuns.length ? prevMiles.toFixed(1) + ' mi' : '—', `${prevRuns.length} runs`),
     ].join('');
 
-    // Pace trend — MM/DD/YY labels
-    const paceSorted = real26.filter(r=>r.pace&&r.date).sort((a,b)=>a.date.localeCompare(b.date));
-    new Chart(document.getElementById('paceChart'), {
-      type:'line',
-      data:{
-        labels: paceSorted.map(r => {
-          const [y,m,d] = r.date.split('-');
-          return `${m}/${d}/${y.slice(2)}`;
-        }),
-        datasets:[{
-          data: paceSorted.map(r=>+r.pace.toFixed(2)),
-          borderColor:'#3b82f6', backgroundColor:'#3b82f610',
-          tension:.25, pointRadius:3, fill:true, borderWidth:1.5,
-        }],
-      },
-      options:{
-        ...BASE,
-        scales:{
-          x:{...BASE.scales.x, ticks:{...BASE.scales.x.ticks, maxTicksLimit:10}},
-          y:{...BASE.scales.y, reverse:true,
-             title:{display:true,text:'min/mi',color:'#64748b'}},
+    const paceSorted = real.filter(r => r.pace && r.date).sort((a, b) => a.date.localeCompare(b.date));
+    if (paceSorted.length) {
+      mkChart('paceChart', {
+        type: 'line',
+        data: {
+          labels: paceSorted.map(r => { const [yy, m, d] = r.date.split('-'); return `${m}/${d}/${yy.slice(2)}`; }),
+          datasets: [{ data: paceSorted.map(r => +r.pace.toFixed(2)), borderColor: '#3b82f6', backgroundColor: '#3b82f610',
+                       tension: .25, pointRadius: 3, fill: true, borderWidth: 1.5 }],
         },
-      },
-    });
+        options: {
+          responsive: true, animation: false, plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: GRID, ticks: { ...TICK, maxTicksLimit: 10 } },
+            y: { grid: GRID, ticks: TICK, reverse: true, title: { display: true, text: 'min/mi', color: '#64748b' } },
+          },
+        },
+      });
+    } else setNoData('paceChart', `No ${y} runs with pace yet`);
 
-    // Monthly grouped bars — 2026-only x-axis: "Jan", "Feb" etc.
-    const mon26=Array(12).fill(0), mon25=Array(12).fill(0);
-    runs26.forEach(r=>{if(r.date)mon26[parseInt(r.date.slice(5,7))-1]+=r.miles;});
-    runs25.forEach(r=>{if(r.date)mon25[parseInt(r.date.slice(5,7))-1]+=r.miles;});
-
-    new Chart(document.getElementById('monthlyBarsChart'), {
-      type:'bar',
-      data:{
-        labels:MONTHS,
-        datasets:[
-          {label:'2026',data:mon26.map(v=>+v.toFixed(1)),backgroundColor:'#3b82f677',borderColor:'#3b82f6',borderWidth:1,borderRadius:3},
-          {label:'2025',data:mon25.map(v=>+v.toFixed(1)),backgroundColor:'#64748b44',borderColor:'#64748b',borderWidth:1,borderRadius:3},
+    const monCur = Array(12).fill(0), monPrev = Array(12).fill(0);
+    runs.forEach(r => { if (r.date) monCur[+r.date.slice(5, 7) - 1] += r.miles; });
+    prevRuns.forEach(r => { if (r.date) monPrev[+r.date.slice(5, 7) - 1] += r.miles; });
+    mkChart('monthlyBarsChart', {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [
+          { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: '#3b82f677', borderColor: '#3b82f6', borderWidth: 1, borderRadius: 3 },
+          { label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: '#64748b44', borderColor: '#64748b', borderWidth: 1, borderRadius: 3 },
         ],
       },
-      options:{
-        responsive:true,animation:false,
-        plugins:{legend:{display:true,labels:{color:'#94a3b8',usePointStyle:true}}},
-        scales:{
-          x:{grid:{color:'#1e2535'},ticks:{color:'#64748b'}},
-          y:{grid:{color:'#1e2535'},ticks:{color:'#64748b'},title:{display:true,text:'Miles',color:'#64748b'}},
+      options: {
+        responsive: true, animation: false, plugins: { legend: LEGEND },
+        scales: {
+          x: { grid: GRID, ticks: TICK },
+          y: { grid: GRID, ticks: TICK, title: { display: true, text: 'Miles', color: '#64748b' } },
         },
       },
     });
@@ -579,444 +720,267 @@ tbody td{padding:8px 12px}
 
   // ── HEALTH ───────────────────────────────────────────────
   function initHealth() {
-    // ── Race predictions ──────────────────────────────────
-    const raceLabels = {'5k':'5K','10k':'10K','half':'Half','marathon':'Marathon'};
-    document.getElementById('race-grid').innerHTML = Object.entries(raceLabels)
-      .map(([k,lbl])=>`<div><div class="rp-label">${lbl}</div><div class="rp-value">${racePreds[k]||'—'}</div></div>`)
-      .join('');
+    const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
+    const vo2Data = list('vo2max'), rhrData = list('rhr'), bbData = list('bodyBattery');
+    const trainingData = list('trainingLoad'), racePreds = (DATA && DATA.racePredictions) || {};
 
-    // ── Current training status card ──────────────────────
-    if (trainingData.length) {
-      const lat = trainingData[trainingData.length - 1];
+    const raceLabels = { '5k': '5K', '10k': '10K', 'half': 'Half', 'marathon': 'Marathon' };
+    $('race-grid').innerHTML = Object.entries(raceLabels)
+      .map(([k, lbl]) => `<div><div class="rp-label">${lbl}</div><div class="rp-value">${racePreds[k] || '—'}</div></div>`).join('');
+
+    const tlYear = inYear(trainingData, y);
+    if (tlYear.length) {
+      const lat = tlYear[tlYear.length - 1];
       const inRange = lat.load >= lat.tunnelMin && lat.load <= lat.tunnelMax;
       const rangeCtx = lat.load < lat.tunnelMin ? 'below optimal range'
-                     : lat.load > lat.tunnelMax ? 'above optimal range'
-                     : 'within optimal range';
-      document.getElementById('health-status-cards').innerHTML =
-        `<div class="cards-grid">
+                     : lat.load > lat.tunnelMax ? 'above optimal range' : 'within optimal range';
+      $('health-status-cards').innerHTML = `<div class="cards-grid">
           ${card('Training Status', lat.status, `as of ${lat.date}`)}
-          ${card('Fitness Trend',   lat.fitnessTrend, 'vs prior weeks')}
-          ${card('Weekly Load',     lat.load,
-                 `${rangeCtx} (${lat.tunnelMin}–${lat.tunnelMax})`,
-                 inRange ? '' : 'neg')}
+          ${card('Fitness Trend', lat.fitnessTrend, 'vs prior weeks')}
+          ${card('Weekly Load', lat.load, `${rangeCtx} (${lat.tunnelMin}–${lat.tunnelMax})`, inRange ? '' : 'neg')}
         </div>`;
-    }
+    } else $('health-status-cards').innerHTML = '';
 
-    // Helper: DOY from a date string ("YYYY-MM-DD")
-    function doy(dateStr) {
-      const dt = new Date(dateStr + 'T12:00:00');
-      return Math.floor((dt - new Date(dt.getFullYear(), 0, 1)) / 86400000);
-    }
-
-    function sevenDayAvg(arr) {
-      return arr.map((_, i) => {
-        const slice = arr.slice(Math.max(0, i - 6), i + 1).filter(x => x != null);
-        return slice.length >= 4 ? +(slice.reduce((a, b) => a + b) / slice.length).toFixed(1) : null;
+    // VO2 max — weekly readings, prior grey / selected blue
+    const v = { prev: yearSeries(vo2Data, 'vo2max', py, len), cur: yearSeries(vo2Data, 'vo2max', y, len) };
+    if (v.prev.has || v.cur.has) {
+      const ds = [];
+      if (v.prev.has) ds.push({ label: String(py), data: v.prev.vals, _dates: v.prev.dates, spanGaps: true, borderColor: GREY,
+                                backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: 1.5 });
+      if (v.cur.has) ds.push({ label: String(y), data: v.cur.vals, _dates: v.cur.dates, spanGaps: true, borderColor: BLUE,
+                               backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: 2 });
+      mkChart('vo2Chart', {
+        type: 'line', data: { labels, datasets: ds },
+        options: {
+          responsive: true, animation: false,
+          plugins: {
+            legend: LEGEND,
+            tooltip: { mode: 'nearest', intersect: false, filter: item => item.raw != null,
+              callbacks: {
+                title: items => items[0].dataset._dates[items[0].dataIndex] || `${items[0].dataset.label} day ${items[0].dataIndex + 1}`,
+                label: item => `VO2 Max: ${item.raw} mL/kg/min`,
+              } },
+          },
+          scales: {
+            x: { grid: GRID, ticks: doyTicks(labels) },
+            y: { grid: GRID, ticks: TICK, title: { display: true, text: 'mL/kg/min', color: '#64748b' } },
+          },
+        },
       });
-    }
+    } else setNoData('vo2Chart', `No VO2 max data for ${py} or ${y} yet`);
 
-    // Shared DOY x-axis tick config (shows "Jan","Feb"... at month-start positions)
-    const doyTicks = {
-      color: '#64748b', autoSkip: false, maxRotation: 0,
-      callback: (_, i) => DOY_LABELS[i] || null,
-    };
+    // Resting HR — 7-day averages only, inverted axis
+    avgCompareChart('rhrChart', rhrData, 'rhr', { yTitle: 'BPM (lower = fitter)', unit: ' bpm', reverse: true, what: 'resting HR' });
 
-    // ── VO2 max: DOY-aligned, full weekly granularity ─────
-    if (vo2Data.length) {
-      const v25 = new Array(365).fill(null);
-      const v26 = new Array(365).fill(null);
-      const v25date = {}, v26date = {};
+    // Body Battery — all three charts in the same prior-grey / current-orange style
+    const hasIntraday = yr => inYear(bbData, yr).some(d => d.peak != null);
+    const intradayNote = [py, y].filter(yr => !hasIntraday(yr)).map(yr => `${yr}: no peak/drawdown data (Garmin didn't retain it)`).join(' · ');
+    $('bbPeakNote').textContent = intradayNote;
+    $('bbDrawNote').textContent = intradayNote;
+    avgCompareChart('bbPeakChart', bbData, 'peak', { yTitle: 'Peak level (0–100)', min: 0, max: 100, what: 'body battery peak' });
+    avgCompareChart('bbDrawChart', bbData, 'drawdown', { yTitle: 'Points lost after peak', min: 0, max: 100, what: 'body battery drawdown' });
+    avgCompareChart('bbChargeChart', bbData, 'charged', { yTitle: 'Points charged overnight', min: 0, max: 100, what: 'body battery charged' });
 
-      vo2Data.forEach(d => {
-        const di = doy(d.date);
-        if (d.date.startsWith('2025')) { v25[di] = d.vo2max; v25date[di] = d.date; }
-        else                           { v26[di] = d.vo2max; v26date[di] = d.date; }
-      });
-
-      new Chart(document.getElementById('vo2Chart'), {
+    // Training load — DOY aligned, tunnel for selected year
+    const tl = { prev: yearSeries(trainingData, 'load', py, len), cur: yearSeries(trainingData, 'load', y, len) };
+    if (tl.prev.has || tl.cur.has) {
+      const tlMin = yearSeries(trainingData, 'tunnelMin', y, len).vals;
+      const tlMax = yearSeries(trainingData, 'tunnelMax', y, len).vals;
+      const meta = yr => { const m = {}; inYear(trainingData, yr).forEach(d => m[Math.min(dayIndex(d.date), len - 1)] = d); return m; };
+      const metaCur = meta(y), metaPrev = meta(py);
+      mkChart('trainingLoadChart', {
         type: 'line',
         data: {
-          labels: DOY_LABELS,
+          labels,
           datasets: [
-            { label:'2025', data:v25, spanGaps:true, borderColor:'#888780',
-              tension:.4, pointRadius:0, fill:false, borderWidth:1.5 },
-            { label:'2026', data:v26, spanGaps:true, borderColor:'#378ADD',
-              tension:.4, pointRadius:0, fill:false, borderWidth:2 },
+            { data: tlMin, spanGaps: true, fill: '+1', backgroundColor: 'rgba(16,185,129,0.10)', borderColor: 'transparent',
+              pointRadius: 0, tension: .3, borderWidth: 0 },
+            { data: tlMax, spanGaps: true, fill: false, borderColor: 'transparent', pointRadius: 0, tension: .3, borderWidth: 0 },
+            { label: String(py), data: tl.prev.vals, spanGaps: true, borderColor: GREY, backgroundColor: GREY,
+              fill: false, pointRadius: 0, tension: .3, borderWidth: 1.5, hidden: !tl.prev.has },
+            { label: String(y), data: tl.cur.vals, spanGaps: true, borderColor: BLUE, backgroundColor: BLUE,
+              fill: false, pointRadius: 0, tension: .3, borderWidth: 2, hidden: !tl.cur.has },
           ],
         },
-        options:{
-          responsive:true, animation:false,
-          plugins:{
-            legend:{ display:true, labels:{color:'#94a3b8',usePointStyle:true} },
-            tooltip:{
-              mode:'nearest', intersect:false,
-              callbacks:{
-                title: items => {
-                  const di = items[0].dataIndex;
-                  return items[0].datasetIndex===0 ? (v25date[di]||`2025 day ${di+1}`)
-                                                   : (v26date[di]||`2026 day ${di+1}`);
-                },
-                label: items => items.raw != null ? `VO2 Max: ${items.raw} mL/kg/min` : null,
-              },
-            },
-          },
-          scales:{
-            x:{ grid:{color:'#1e2535'}, ticks:doyTicks },
-            y:{ grid:{color:'#1e2535'}, ticks:{color:'#64748b'},
-                title:{display:true,text:'mL/kg/min',color:'#64748b'} },
-          },
-        },
-      });
-    }
-
-    // ── Resting HR: DOY-aligned, full daily granularity ───
-    if (rhrData.length) {
-      const r25 = new Array(365).fill(null);
-      const r26 = new Array(365).fill(null);
-      const r25date = {}, r26date = {};
-
-      rhrData.forEach(d => {
-        const di = doy(d.date);
-        if (d.date.startsWith('2025')) { r25[di] = d.rhr; r25date[di] = d.date; }
-        else                           { r26[di] = d.rhr; r26date[di] = d.date; }
-      });
-      const r26avg = sevenDayAvg(r26);
-
-      new Chart(document.getElementById('rhrChart'), {
-        type: 'line',
-        data: {
-          labels: DOY_LABELS,
-          datasets: [
-            { label:'2025', data:r25, spanGaps:false, borderColor:'#888780',
-              tension:.1, pointRadius:0, fill:false, borderWidth:1.5 },
-            { label:'2026', data:r26, spanGaps:false, borderColor:'#378ADD',
-              tension:.1, pointRadius:0, fill:false, borderWidth:1.5 },
-            { label:'7d avg', data:r26avg, spanGaps:true, borderColor:'#EF9F27',
-              tension:.1, pointRadius:0, fill:false, borderWidth:4 },
-          ],
-        },
-        options:{
-          responsive:true, animation:false,
-          plugins:{
-            legend:{ display:true, labels:{color:'#94a3b8',usePointStyle:true} },
-            tooltip:{
-              mode:'index', intersect:false,
-              callbacks:{
-                title: items => {
-                  const di = items[0].dataIndex;
-                  return [r25date[di], r26date[di]].filter(Boolean).join(' / ') || `Day ${di+1}`;
-                },
-                label: items => items.raw != null ? `${items.dataset.label}: ${items.raw} bpm` : null,
-              },
-            },
-          },
-          scales:{
-            x:{ grid:{color:'#1e2535'}, ticks:doyTicks },
-            y:{ grid:{color:'#1e2535'}, ticks:{color:'#64748b'}, reverse:true,
-                title:{display:true,text:'BPM (lower = fitter)',color:'#64748b'} },
-          },
-        },
-      });
-    }
-
-    // ── Body Battery ──────────────────────────────────────
-    // bbData: 2026 entries have peak+drawdown+charged; 2025 entries have charged only
-    if (bbData.length) {
-      const bb25 = bbData.filter(d => d.date.startsWith('2025'));
-      const bb26 = bbData.filter(d => d.date.startsWith('2026'));
-
-      // Peak & drawdown: 7d avg line only (2026 intraday — no 2025 data available)
-      const mkBB = (id, key, yLabel) => {
-        const avgData = sevenDayAvg(bb26.map(d => d[key]));
-        return new Chart(document.getElementById(id), {
-          type:'line',
-          data:{
-            labels: bb26.map(d => d.date.slice(5)),
-            datasets:[
-              { label:'2026 avg', data:avgData,
-                borderColor:'#EF9F27',
-                tension:.2, pointRadius:0, fill:false, borderWidth:4 },
-            ],
-          },
-          options:{
-            ...BASE,
-            plugins:{
-              legend:{display:true, labels:{color:'#94a3b8',usePointStyle:true}},
-              tooltip:{callbacks:{title:items=>bb26[items[0].dataIndex]?.date??''}} },
-            scales:{
-              x:{...BASE.scales.x, ticks:{color:'#64748b',maxTicksLimit:10,maxRotation:45}},
-              y:{...BASE.scales.y, min:0, max:100, title:{display:true,text:yLabel,color:'#64748b'}},
-            },
-          },
-        });
-      };
-      mkBB('bbPeakChart',   'peak',     'Peak level (0–100)');
-      mkBB('bbDrawChart',   'drawdown', 'Points lost after peak');
-
-      // Charged: DOY-aligned 7d averages — 2025 grey, 2026 orange
-      const bc25 = new Array(365).fill(null), bc26 = new Array(365).fill(null);
-      const bc25date = {}, bc26date = {};
-      bb25.forEach(d => {
-        if (d.charged != null) { const di = doy(d.date); bc25[di] = d.charged; bc25date[di] = d.date; }
-      });
-      bb26.forEach(d => {
-        if (d.charged != null) { const di = doy(d.date); bc26[di] = d.charged; bc26date[di] = d.date; }
-      });
-      const bc25avg = sevenDayAvg(bc25);
-      const bc26avg = sevenDayAvg(bc26);
-
-      new Chart(document.getElementById('bbChargeChart'), {
-        type:'line',
-        data:{
-          labels: DOY_LABELS,
-          datasets:[
-            { label:'2025 avg', data:bc25avg, spanGaps:true, borderColor:'#888780',
-              tension:.2, pointRadius:0, fill:false, borderWidth:3 },
-            { label:'2026 avg', data:bc26avg, spanGaps:true, borderColor:'#EF9F27',
-              tension:.2, pointRadius:0, fill:false, borderWidth:4 },
-          ],
-        },
-        options:{
-          responsive:true, animation:false,
-          plugins:{
-            legend:{ display:true, labels:{color:'#94a3b8',usePointStyle:true} },
-            tooltip:{
-              mode:'index', intersect:false,
-              callbacks:{
-                title: items => {
-                  const di = items[0].dataIndex;
-                  return [bc25date[di], bc26date[di]].filter(Boolean).join(' / ') || `Day ${di+1}`;
-                },
-                label: items => items.raw != null ? `${items.dataset.label}: ${items.raw}` : null,
-              },
-            },
-          },
-          scales:{
-            x:{ grid:{color:'#1e2535'}, ticks:doyTicks },
-            y:{ grid:{color:'#1e2535'}, ticks:{color:'#64748b'}, min:0, max:100,
-                title:{display:true, text:'Points charged overnight', color:'#64748b'} },
-          },
-        },
-      });
-    } else {
-      ['bbPeakChart','bbDrawChart','bbChargeChart'].forEach(id => {
-        const ctx = document.getElementById(id).getContext('2d');
-        document.getElementById(id).height = 60;
-        ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('No intraday data (Garmin does not retain 2025 BB levels)',
-                     document.getElementById(id).offsetWidth/2, 36);
-      });
-    }
-
-    // ── Training load: DOY-aligned, 2025+2026, 2026 tunnel ─
-    if (trainingData.length) {
-      const tl25 = new Array(365).fill(null);
-      const tl26 = new Array(365).fill(null);
-      const tlMin = new Array(365).fill(null);
-      const tlMax = new Array(365).fill(null);
-      const tlMeta25 = {}, tlMeta26 = {};
-
-      trainingData.forEach(d => {
-        const di = doy(d.date);
-        if (d.date.startsWith('2025')) { tl25[di] = d.load; tlMeta25[di] = d; }
-        else { tl26[di] = d.load; tlMin[di] = d.tunnelMin; tlMax[di] = d.tunnelMax; tlMeta26[di] = d; }
-      });
-
-      new Chart(document.getElementById('trainingLoadChart'), {
-        type: 'line',
-        data: {
-          labels: DOY_LABELS,
-          datasets: [
-            // Tunnel band (2026): fill from min → max
-            { data:tlMin, spanGaps:true, fill:'+1',
-              backgroundColor:'rgba(16,185,129,0.10)', borderColor:'transparent', pointRadius:0, tension:.3, borderWidth:0 },
-            { data:tlMax, spanGaps:true, fill:false,
-              borderColor:'transparent', pointRadius:0, tension:.3, borderWidth:0 },
-            // 2025 load (grey dashed)
-            { label:'2025', data:tl25, spanGaps:true, borderColor:'#888780',
-              fill:false, pointRadius:0, showLine:true, tension:.3, borderWidth:1.5 },
-            // 2026 load (blue solid)
-            { label:'2026', data:tl26, spanGaps:true, borderColor:'#378ADD',
-              fill:false, pointRadius:0, showLine:true, tension:.3, borderWidth:2 },
-          ],
-        },
-        options:{
-          responsive:true, animation:false,
-          plugins:{
-            legend:{
-              display:true,
-              labels:{ color:'#94a3b8', usePointStyle:true,
-                       filter: item => item.datasetIndex >= 2 },
-            },
-            tooltip:{
-              mode:'nearest', intersect:false,
+        options: {
+          responsive: true, animation: false,
+          plugins: {
+            legend: { display: true, labels: { color: '#94a3b8', usePointStyle: true, filter: item => item.datasetIndex >= 2 && !item.hidden } },
+            tooltip: {
+              mode: 'nearest', intersect: false,
               filter: item => item.datasetIndex >= 2 && item.raw != null,
-              callbacks:{
+              callbacks: {
                 title: items => {
                   const di = items[0].dataIndex;
-                  const d = items[0].datasetIndex===3 ? tlMeta26[di] : tlMeta25[di];
-                  return d?.date ?? `DOY ${di}`;
+                  const d = items[0].datasetIndex === 3 ? metaCur[di] : metaPrev[di];
+                  return d?.date ?? `Day ${di + 1}`;
                 },
-                label: items => {
-                  const di = items.dataIndex;
-                  if (items.datasetIndex === 3) {
-                    const d = tlMeta26[di];
-                    return d ? `2026: Load ${d.load} · ${d.status} · tunnel ${d.tunnelMin}–${d.tunnelMax}` : null;
+                label: item => {
+                  const di = item.dataIndex;
+                  if (item.datasetIndex === 3) {
+                    const d = metaCur[di];
+                    return d ? `${y}: Load ${d.load} · ${d.status} · tunnel ${d.tunnelMin}–${d.tunnelMax}` : null;
                   }
-                  const d = tlMeta25[di];
-                  return d ? `2025: Load ${d.load} · ${d.status}` : null;
+                  const d = metaPrev[di];
+                  return d ? `${py}: Load ${d.load} · ${d.status}` : null;
                 },
               },
             },
           },
-          scales:{
-            x:{ grid:{color:'#1e2535'}, ticks:doyTicks },
-            y:{ grid:{color:'#1e2535'}, ticks:{color:'#64748b'},
-                title:{display:true,text:'Weekly Training Load',color:'#64748b'} },
+          scales: {
+            x: { grid: GRID, ticks: doyTicks(labels) },
+            y: { grid: GRID, ticks: TICK, title: { display: true, text: 'Weekly Training Load', color: '#64748b' } },
           },
         },
       });
 
-      // ── Status timeline: 2-row stacked by week-of-year ──
-      const MONTH_WOY = [0,4,8,12,17,21,25,30,34,39,43,47];
-
-      const wc25 = Array(53).fill('rgba(0,0,0,0)');
-      const wc26 = Array(53).fill('rgba(0,0,0,0)');
-      const wt25 = Array(53).fill(null);
-      const wt26 = Array(53).fill(null);
-
+      // Status timeline: two rows (prior on top, selected below) by week of year
+      const ms = monthStarts(y);
+      const MONTH_WOY = ms.map(d => Math.floor(d / 7));
+      const wc = { cur: Array(53).fill('rgba(0,0,0,0)'), prev: Array(53).fill('rgba(0,0,0,0)') };
+      const wt = { cur: Array(53).fill(null), prev: Array(53).fill(null) };
       trainingData.forEach(d => {
-        const di = doy(d.date);
-        const woy = Math.min(Math.floor(di / 7), 52);
-        if (d.date.startsWith('2025')) { wc25[woy] = STATUS_COLORS[d.status]||'#1e2535'; wt25[woy] = d; }
-        else                           { wc26[woy] = STATUS_COLORS[d.status]||'#1e2535'; wt26[woy] = d; }
+        if (!d.date) return;
+        const k = d.date.startsWith(String(y)) ? 'cur' : d.date.startsWith(String(py)) ? 'prev' : null;
+        if (!k) return;
+        const woy = Math.min(Math.floor(dayIndex(d.date) / 7), 52);
+        wc[k][woy] = STATUS_COLORS[d.status] || '#1e2535'; wt[k][woy] = d;
       });
-
-      new Chart(document.getElementById('statusChart'), {
+      mkChart('statusChart', {
         type: 'bar',
-        data:{
-          labels: Array.from({length:53},(_,i)=>i),
-          datasets:[
-            { label:'2026', data:Array(53).fill(0.9), backgroundColor:wc26,
-              stack:'rows', borderWidth:0, barPercentage:1.0, categoryPercentage:1.0 },
-            { data:Array(53).fill(0.2), backgroundColor:'rgba(0,0,0,0)',
-              stack:'rows', borderWidth:0, barPercentage:1.0, categoryPercentage:1.0 },
-            { label:'2025', data:Array(53).fill(0.9), backgroundColor:wc25,
-              stack:'rows', borderWidth:0, barPercentage:1.0, categoryPercentage:1.0 },
+        data: {
+          labels: Array.from({ length: 53 }, (_, i) => i),
+          datasets: [
+            { label: String(y), data: Array(53).fill(0.9), backgroundColor: wc.cur, stack: 'rows', borderWidth: 0, barPercentage: 1.0, categoryPercentage: 1.0 },
+            { data: Array(53).fill(0.2), backgroundColor: 'rgba(0,0,0,0)', stack: 'rows', borderWidth: 0, barPercentage: 1.0, categoryPercentage: 1.0 },
+            { label: String(py), data: Array(53).fill(0.9), backgroundColor: wc.prev, stack: 'rows', borderWidth: 0, barPercentage: 1.0, categoryPercentage: 1.0 },
           ],
         },
-        options:{
-          responsive:true, animation:false, maintainAspectRatio:false,
-          plugins:{
-            legend:{ display:false },
-            tooltip:{
-              callbacks:{
-                title: items => {
-                  const woy = items[0].dataIndex;
-                  return [wt25[woy]?.date, wt26[woy]?.date].filter(Boolean).join(' / ') || `Week ${woy}`;
-                },
-                label: items => {
-                  const woy = items.dataIndex;
-                  if (items.datasetIndex === 1) return null;
-                  const isY26 = items.datasetIndex === 0;
-                  const d = isY26 ? wt26[woy] : wt25[woy];
-                  const yr = isY26 ? 2026 : 2025;
-                  return d ? `${yr}: ${d.status} · Load ${d.load} · ${d.fitnessTrend}` : null;
+        options: {
+          responsive: true, animation: false, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: items => { const w = items[0].dataIndex; return [wt.prev[w]?.date, wt.cur[w]?.date].filter(Boolean).join(' / ') || `Week ${w}`; },
+                label: item => {
+                  if (item.datasetIndex === 1) return null;
+                  const isCur = item.datasetIndex === 0, d = (isCur ? wt.cur : wt.prev)[item.dataIndex];
+                  return d ? `${isCur ? y : py}: ${d.status} · Load ${d.load} · ${d.fitnessTrend}` : null;
                 },
               },
             },
           },
-          scales:{
-            x:{ stacked:true, grid:{display:false},
-                ticks:{ color:'#64748b', autoSkip:false, maxRotation:0,
-                  callback: (_,idx) => { const mi=MONTH_WOY.indexOf(idx); return mi>=0?MONTHS[mi]:''; } } },
-            y:{ stacked:true, display:false, min:0, max:2 },
+          scales: {
+            x: { stacked: true, grid: { display: false },
+                 ticks: { color: '#64748b', autoSkip: false, maxRotation: 0,
+                          callback: (_, idx) => { const mi = MONTH_WOY.indexOf(idx); return mi >= 0 ? MONTHS[mi] : ''; } } },
+            y: { stacked: true, display: false, min: 0, max: 2 },
           },
         },
       });
-
-      // Status legend from statuses present in the data
-      const seen = [...new Set(trainingData.map(d=>d.status))];
-      document.getElementById('status-legend').innerHTML = seen
-        .map(s=>`<span class="sl-item"><span class="sl-dot" style="background:${STATUS_COLORS[s]}"></span>${s}</span>`)
-        .join('');
+      const seen = [...new Set([...inYear(trainingData, py), ...inYear(trainingData, y)].map(d => d.status))];
+      $('status-legend').innerHTML = seen
+        .map(s => `<span class="sl-item"><span class="sl-dot" style="background:${STATUS_COLORS[s] || '#1e2535'}"></span>${s}</span>`).join('');
+    } else {
+      setNoData('trainingLoadChart', `No training load data for ${py} or ${y} yet`);
+      setNoData('statusChart', 'No training status yet');
+      $('status-legend').innerHTML = '';
     }
   }
 
   // ── RUN LOG ──────────────────────────────────────────────
   function initRunlog() {
-    document.getElementById('runlog-body').innerHTML = runs26
-      .slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''))
-      .map(r=>`<tr>
-        <td>${r.date??'—'}</td>
-        <td class="tnums">${r.title??''}${r.soccer?'<span class="badge">soccer</span>':''}</td>
+    const runs = runsFor(selYear);
+    $('runlog-body').innerHTML = runs.length ? runs.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+      .map(r => `<tr>
+        <td>${r.date ?? '—'}</td>
+        <td class="tnums">${r.title ?? ''}${r.soccer ? '<span class="badge">soccer</span>' : ''}</td>
         <td class="tnums">${r.miles.toFixed(2)}</td>
         <td class="tnums">${fmtPace(r.pace)}</td>
-        <td class="tnums">${r.hr??'—'}</td>
-      </tr>`).join('');
+        <td class="tnums">${r.hr ?? '—'}</td>
+      </tr>`).join('')
+      : `<tr><td colspan="5" class="nodata">No runs for ${selYear} yet</td></tr>`;
   }
 
-  showTab('overview');
-})();
-</script>
+  // ── Refresh button: sync, then swap in fresh data without a reload ──
+  const btn = $('refresh-btn'), status = $('sync-status');
+  if (FROZEN_YEAR) {
+    btn.style.display = 'none';
+    status.textContent = `Frozen ${FROZEN_YEAR} snapshot — never overwritten by syncs`;
+  }
 
-<script>
-(function () {
-  const SYNC_URL       = 'http://localhost:5050/sync';
-  const GH_ACTIONS_URL = 'https://github.com/emaildavidjesse-blip/running-dashboard/actions/workflows/sync.yml';
+  function describeResult(before, after) {
+    const a = latestRun(after);
+    if (!a.run) return 'Synced — no runs found';
+    const changed = !before.run || a.run.date !== before.run.date || a.count !== before.count;
+    return changed
+      ? `Synced — latest run: ${fmtDate(a.run.date)}, ${a.run.miles.toFixed(2)} mi`
+      : 'Synced — no new runs yet (Garmin may still be processing; try again in a minute)';
+  }
 
-  const btn    = document.getElementById('refresh-btn');
-  const status = document.getElementById('sync-status');
+  async function fetchFreshData() {
+    const res = await fetch(`${SYNC_BASE}/data?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`GET /data ${res.status}`);
+    return res.json();
+  }
 
   btn.addEventListener('click', async () => {
     btn.disabled = true;
-    status.textContent = 'Syncing...';
-    console.log('[refresh] click — page origin:', location.origin, '| SYNC_URL:', SYNC_URL);
+    status.textContent = 'Syncing…';
+    const before = latestRun(DATA);
 
-    let res;
+    let res, body = {};
     try {
-      console.log('[refresh] fetch start');
-      res = await fetch(SYNC_URL, { method: 'POST' });
-      console.log('[refresh] fetch resolved — status:', res.status, res.ok ? '(ok)' : '(not ok)');
+      res = await fetch(`${SYNC_BASE}/sync?t=${Date.now()}`, {
+        method: 'POST', cache: 'no-store', headers: { 'X-Dashboard-Sync': '1' },
+      });
     } catch (err) {
-      // fetch() rejects (rather than resolving with a bad status) when the
-      // request never reached the network — e.g. mixed content blocked by
-      // the browser (this page is https, SYNC_URL is http://localhost) or
-      // the local sync server isn't running. Either way the browser gives
-      // no further detail than a generic TypeError.
-      console.error('[refresh] fetch rejected before reaching the server:', err);
+      console.error('[refresh] could not reach local sync server:', err);
       status.textContent = location.protocol === 'https:'
-        ? 'Could not reach local sync server (blocked as mixed content on this HTTPS page, or server not running) — opening GitHub Actions instead'
+        ? 'Could not reach the local sync server from this HTTPS page — open http://localhost:5050/ instead (opening GitHub Actions)'
         : 'Local sync server not running — opening GitHub Actions instead';
       window.open(GH_ACTIONS_URL, '_blank', 'noopener');
       btn.disabled = false;
       return;
     }
+    try { body = await res.json(); } catch (err) { console.error('[refresh] response was not JSON:', err); }
 
-    let data;
-    try {
-      data = await res.json();
-      console.log('[refresh] response JSON:', data);
-    } catch (err) {
-      console.error('[refresh] response was not valid JSON:', err);
-      data = {};
+    if (res.status === 409) {
+      status.textContent = body.message || 'A sync is already running — try again shortly';
+      btn.disabled = false;
+      return;
     }
-
-    if (!res.ok || !data.success) {
-      console.warn('[refresh] sync reported failure — res.ok:', res.ok, 'data:', data);
-      status.textContent = data.message || `Sync failed (${res.status}) — opening GitHub Actions instead`;
-      window.open(GH_ACTIONS_URL, '_blank', 'noopener');
+    if (!body.success && !body.pushFailed) {
+      console.warn('[refresh] sync failed:', res.status, body);
+      status.textContent = body.message || `Sync failed (${res.status}) — see ~/running-dashboard-sync.log`;
       btn.disabled = false;
       return;
     }
 
-    console.log('[refresh] success branch — scheduling reload in 3s');
-    status.textContent = 'Synced! Refresh the page to see updates';
-    setTimeout(() => {
-      console.log('[refresh] calling location.reload() now');
-      location.reload();
-    }, 3000);
+    let fresh = body.data;
+    if (!fresh) {
+      try { fresh = await fetchFreshData(); } catch (err) { console.error('[refresh] GET /data failed:', err); }
+    }
+    if (!fresh) {
+      // Fallback only: reload the page (may be stale on GitHub Pages).
+      status.textContent = 'Synced — reloading…';
+      setTimeout(() => location.reload(), 1500);
+      return;
+    }
+
+    DATA = fresh;
+    renderAll();
+    let msg = describeResult(before, DATA);
+    if (body.pushFailed) msg += ' · git push failed, GitHub Pages not updated (see sync log)';
+    status.textContent = msg;
+    btn.disabled = false;
   });
+
+  // ── Boot ────────────────────────────────────────────────
+  if (!DATA) { $('hdr-sub').textContent = 'No data loaded.'; return; }
+  selYear = FROZEN_YEAR || currentYear();
+  renderAll();
 })();
 </script>
 </body>
