@@ -213,7 +213,7 @@ const FROZEN_YEAR = null;</script>
       <canvas id="vo2Chart" height="200"></canvas>
     </div>
     <div class="chart-card">
-      <h3>Resting HR — <span class="yp"></span> vs <span class="yc"></span> 7-day avg <span style="font-weight:400;color:var(--muted)">(lower = fitter)</span></h3>
+      <h3>Resting HR — <span class="yp"></span> vs <span class="yc"></span> weekly avg <span style="font-weight:400;color:var(--muted)">(lower = fitter)</span></h3>
       <canvas id="rhrChart" height="200"></canvas>
     </div>
   </div>
@@ -406,13 +406,6 @@ const FROZEN_YEAR = null;</script>
       ${sub ? `<div class="sc-sub">${sub}</div>` : ''}
     </div>`;
   }
-  function sevenDayAvg(arr) {
-    return arr.map((_, i) => {
-      const slice = arr.slice(Math.max(0, i - 6), i + 1).filter(x => x != null);
-      return slice.length >= Math.min(4, i + 1) && slice.length
-        ? +(slice.reduce((a, b) => a + b) / slice.length).toFixed(1) : null;
-    });
-  }
   // Day-of-year aligned array for one year of a metric.
   function yearSeries(arr, key, y, len) {
     const vals = new Array(len).fill(null), dates = {};
@@ -462,17 +455,37 @@ const FROZEN_YEAR = null;</script>
   const LEGEND = { display: true, labels: { color: '#94a3b8', usePointStyle: true } };
   const doyTicks = labels => ({ ...TICK, autoSkip: false, maxRotation: 0, callback: (_, i) => labels[i] || null });
 
-  // Prior-year grey / selected-year orange 7-day averages, DOY-aligned.
+  // Weekly averages (like VO2's weekly readings): days 1-7 of the year are
+  // week 1, 8-14 week 2, … and the last 1-2 days of the year fold into week 52.
+  // A week needs at least 3 days of data; each point sits mid-week on the
+  // day-of-year axis so prior and selected years line up.
+  const WEEK_MIN_DAYS = 3;
+  function weeklyAvg(vals) {
+    const out = new Array(vals.length).fill(null);
+    for (let b = 0; b < 52; b++) {
+      const start = b * 7, end = b === 51 ? vals.length : start + 7;
+      const v = vals.slice(start, end).filter(x => x != null);
+      if (v.length >= WEEK_MIN_DAYS) out[Math.min(start + 3, vals.length - 1)] = +(v.reduce((a, c) => a + c) / v.length).toFixed(1);
+    }
+    return out;
+  }
+  function weekRangeLabel(y, dayIdx) {
+    const start = Math.floor(Math.min(dayIdx, 51 * 7) / 7) * 7;
+    const end = start >= 51 * 7 ? daysInYear(y) - 1 : start + 6;
+    const d = i => { const dt = new Date(Date.UTC(y, 0, 1 + i)); return [MONTHS[dt.getUTCMonth()], dt.getUTCDate()]; };
+    const [m1, d1] = d(start), [m2, d2] = d(end);
+    return `Week of ${m1} ${d1}–${m1 === m2 ? '' : m2 + ' '}${d2}`;
+  }
   // Same style for Resting HR and all Body Battery charts.
   function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what }) {
     const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
     const cur = yearSeries(arr, key, y, len), prev = yearSeries(arr, key, py, len);
     if (!cur.has && !prev.has) { setNoData(id, `No ${what} data for ${py} or ${y} yet`); return; }
     const datasets = [];
-    if (prev.has) datasets.push({ label: `${py} 7d avg`, data: sevenDayAvg(prev.vals), spanGaps: true,
-      borderColor: GREY, backgroundColor: GREY, tension: .2, pointRadius: 0, fill: false, borderWidth: W_PREV, _dates: prev.dates });
-    if (cur.has) datasets.push({ label: `${y} 7d avg`, data: sevenDayAvg(cur.vals), spanGaps: true,
-      borderColor: BLUE, backgroundColor: BLUE, tension: .2, pointRadius: 0, fill: false, borderWidth: W_CUR, _dates: cur.dates });
+    if (prev.has) datasets.push({ label: `${py} weekly avg`, data: weeklyAvg(prev.vals), spanGaps: true,
+      borderColor: GREY, backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: W_PREV, _dates: prev.dates });
+    if (cur.has) datasets.push({ label: `${y} weekly avg`, data: weeklyAvg(cur.vals), spanGaps: true,
+      borderColor: BLUE, backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: W_CUR, _dates: cur.dates });
     mkChart(id, {
       type: 'line',
       data: { labels, datasets },
@@ -484,10 +497,7 @@ const FROZEN_YEAR = null;</script>
           tooltip: {
             filter: item => item.raw != null,
             callbacks: {
-              title: items => {
-                const di = items[0].dataIndex;
-                return datasets.map(ds => ds._dates[di]).filter(Boolean).join(' / ') || `Day ${di + 1}`;
-              },
+              title: items => weekRangeLabel(y, items[0].dataIndex),
               label: item => `${item.dataset.label}: ${item.raw}${unit}`,
             },
           },
@@ -783,7 +793,7 @@ const FROZEN_YEAR = null;</script>
       });
     } else setNoData('vo2Chart', `No VO2 max data for ${py} or ${y} yet`);
 
-    // Resting HR — 7-day averages only, inverted axis
+    // Resting HR — weekly averages, inverted axis
     avgCompareChart('rhrChart', rhrData, 'rhr', { yTitle: 'BPM (lower = fitter)', unit: ' bpm', reverse: true, what: 'resting HR' });
 
     // Body Battery — all three charts in the same prior-grey / current-orange style
