@@ -265,7 +265,10 @@ const FROZEN_YEAR = null;</script>
 (function () {
   // ── Constants ────────────────────────────────────────────
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const GREY = '#888780', ORANGE = '#EF9F27', BLUE = '#378ADD';
+  // Line colours & widths shared by every chart:
+  // blue = selected (current) year, gray = prior year, orange = target.
+  const BLUE = '#3b82f6', GREY = '#64748b', ORANGE = '#f59e0b';
+  const W_CUR = 2, W_PREV = 1.5, W_TARGET = 1.5;
   const STATUS_COLORS = {
     'Peaking':      '#8b5cf6',
     'Productive':   '#10b981',
@@ -467,9 +470,9 @@ const FROZEN_YEAR = null;</script>
     if (!cur.has && !prev.has) { setNoData(id, `No ${what} data for ${py} or ${y} yet`); return; }
     const datasets = [];
     if (prev.has) datasets.push({ label: `${py} 7d avg`, data: sevenDayAvg(prev.vals), spanGaps: true,
-      borderColor: GREY, backgroundColor: GREY, tension: .2, pointRadius: 0, fill: false, borderWidth: 3, _dates: prev.dates });
+      borderColor: GREY, backgroundColor: GREY, tension: .2, pointRadius: 0, fill: false, borderWidth: W_PREV, _dates: prev.dates });
     if (cur.has) datasets.push({ label: `${y} 7d avg`, data: sevenDayAvg(cur.vals), spanGaps: true,
-      borderColor: ORANGE, backgroundColor: ORANGE, tension: .2, pointRadius: 0, fill: false, borderWidth: 4, _dates: cur.dates });
+      borderColor: BLUE, backgroundColor: BLUE, tension: .2, pointRadius: 0, fill: false, borderWidth: W_CUR, _dates: cur.dates });
     mkChart(id, {
       type: 'line',
       data: { labels, datasets },
@@ -603,13 +606,13 @@ const FROZEN_YEAR = null;</script>
     };
     const cur = cumByDay(runs).map((v, i) => i < ps.daysElapsed ? v : null);
     const datasets = [
-      { label: String(y), data: cur, borderColor: '#3b82f6', backgroundColor: '#3b82f610', tension: .2,
-        pointRadius: 0, fill: true, borderWidth: 2 },
+      { label: String(y), data: cur, borderColor: BLUE, backgroundColor: BLUE + '10', tension: .2,
+        pointRadius: 0, fill: true, borderWidth: W_CUR },
     ];
-    if (prevRuns.length) datasets.push({ label: String(py), data: cumByDay(prevRuns), borderColor: '#64748b',
-      borderDash: [5, 4], tension: .2, pointRadius: 0, fill: false, borderWidth: 1.5 });
+    if (prevRuns.length) datasets.push({ label: String(py), data: cumByDay(prevRuns), borderColor: GREY,
+      borderDash: [5, 4], tension: .2, pointRadius: 0, fill: false, borderWidth: W_PREV });
     datasets.push({ label: 'Target', data: Array.from({ length: len }, (_, i) => +((i + 1) * ps.goal / len).toFixed(1)),
-      borderColor: '#f59e0b', borderDash: [6, 3], tension: 0, pointRadius: 0, fill: false, borderWidth: 1.5 });
+      borderColor: ORANGE, borderDash: [6, 3], tension: 0, pointRadius: 0, fill: false, borderWidth: W_TARGET });
 
     mkChart('cumChart', {
       type: 'line',
@@ -694,8 +697,8 @@ const FROZEN_YEAR = null;</script>
         type: 'line',
         data: {
           labels: paceSorted.map(r => { const [yy, m, d] = r.date.split('-'); return `${m}/${d}/${yy.slice(2)}`; }),
-          datasets: [{ data: paceSorted.map(r => +r.pace.toFixed(2)), borderColor: '#3b82f6', backgroundColor: '#3b82f610',
-                       tension: .25, pointRadius: 3, fill: true, borderWidth: 1.5 }],
+          datasets: [{ data: paceSorted.map(r => +r.pace.toFixed(2)), borderColor: BLUE, backgroundColor: BLUE + '10',
+                       tension: .25, pointRadius: 3, fill: true, borderWidth: W_CUR }],
         },
         options: {
           responsive: true, animation: false, plugins: { legend: { display: false } },
@@ -715,8 +718,8 @@ const FROZEN_YEAR = null;</script>
       data: {
         labels: MONTHS,
         datasets: [
-          { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: '#3b82f677', borderColor: '#3b82f6', borderWidth: 1, borderRadius: 3 },
-          { label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: '#64748b44', borderColor: '#64748b', borderWidth: 1, borderRadius: 3 },
+          { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: BLUE + '77', borderColor: BLUE, borderWidth: 1, borderRadius: 3 },
+          { label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: GREY + '44', borderColor: GREY, borderWidth: 1, borderRadius: 3 },
         ],
       },
       options: {
@@ -757,9 +760,9 @@ const FROZEN_YEAR = null;</script>
     if (v.prev.has || v.cur.has) {
       const ds = [];
       if (v.prev.has) ds.push({ label: String(py), data: v.prev.vals, _dates: v.prev.dates, spanGaps: true, borderColor: GREY,
-                                backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: 1.5 });
+                                backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: W_PREV });
       if (v.cur.has) ds.push({ label: String(y), data: v.cur.vals, _dates: v.cur.dates, spanGaps: true, borderColor: BLUE,
-                               backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: 2 });
+                               backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: W_CUR });
       mkChart('vo2Chart', {
         type: 'line', data: { labels, datasets: ds },
         options: {
@@ -808,9 +811,9 @@ const FROZEN_YEAR = null;</script>
               pointRadius: 0, tension: .3, borderWidth: 0 },
             { data: tlMax, spanGaps: true, fill: false, borderColor: 'transparent', pointRadius: 0, tension: .3, borderWidth: 0 },
             { label: String(py), data: tl.prev.vals, spanGaps: true, borderColor: GREY, backgroundColor: GREY,
-              fill: false, pointRadius: 0, tension: .3, borderWidth: 1.5, hidden: !tl.prev.has },
+              fill: false, pointRadius: 0, tension: .3, borderWidth: W_PREV, hidden: !tl.prev.has },
             { label: String(y), data: tl.cur.vals, spanGaps: true, borderColor: BLUE, backgroundColor: BLUE,
-              fill: false, pointRadius: 0, tension: .3, borderWidth: 2, hidden: !tl.cur.has },
+              fill: false, pointRadius: 0, tension: .3, borderWidth: W_CUR, hidden: !tl.cur.has },
           ],
         },
         options: {
