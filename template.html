@@ -249,6 +249,26 @@ const FROZEN_YEAR = null;</script>
     </div>
   </div>
   <div class="sp"><div class="race-card"><h3>Race Predictions</h3><div class="race-grid" id="race-grid"></div></div></div>
+  <div class="sp charts-2col">
+    <div class="chart-card">
+      <h3>5K Prediction — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <canvas id="rp5kChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>10K Prediction — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <canvas id="rp10kChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="sp charts-2col">
+    <div class="chart-card">
+      <h3>Half Marathon Prediction — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <canvas id="rpHalfChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Marathon Prediction — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <canvas id="rpMarathonChart" height="200"></canvas>
+    </div>
+  </div>
 </div>
 
 <!-- ── Run Log ─────────────────────────────────────────────── -->
@@ -398,6 +418,12 @@ const FROZEN_YEAR = null;</script>
     if (s === 60) { m++; s = 0; }
     return `${m}:${pad(s)}`;
   }
+  // Seconds → "m:ss" or "h:mm:ss"
+  function fmtDuration(sec) {
+    if (sec == null) return '—';
+    const t = Math.round(sec), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
+  }
   const signed = (v, dp = 1) => (v >= 0 ? '+' : '') + v.toFixed(dp);
   function card(label, value, sub = '', cls = '') {
     return `<div class="stat-card">
@@ -477,7 +503,7 @@ const FROZEN_YEAR = null;</script>
     return `Week of ${m1} ${d1}–${m1 === m2 ? '' : m2 + ' '}${d2}`;
   }
   // Same style for Resting HR and all Body Battery charts.
-  function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what }) {
+  function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what, fmt, stepSize }) {
     const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
     const cur = yearSeries(arr, key, y, len), prev = yearSeries(arr, key, py, len);
     if (!cur.has && !prev.has) { setNoData(id, `No ${what} data for ${py} or ${y} yet`); return; }
@@ -498,13 +524,13 @@ const FROZEN_YEAR = null;</script>
             filter: item => item.raw != null,
             callbacks: {
               title: items => weekRangeLabel(y, items[0].dataIndex),
-              label: item => `${item.dataset.label}: ${item.raw}${unit}`,
+              label: item => `${item.dataset.label}: ${fmt ? fmt(item.raw) : item.raw + unit}`,
             },
           },
         },
         scales: {
           x: { grid: GRID, ticks: doyTicks(labels) },
-          y: { grid: GRID, ticks: TICK, reverse, min, max,
+          y: { grid: GRID, ticks: { ...TICK, ...(fmt ? { callback: v => fmt(v) } : {}), ...(stepSize ? { stepSize } : {}) }, reverse, min, max,
                title: { display: true, text: yTitle, color: '#64748b' } },
         },
       },
@@ -804,6 +830,14 @@ const FROZEN_YEAR = null;</script>
     avgCompareChart('bbPeakChart', bbData, 'peak', { yTitle: 'Peak level (0–100)', min: 0, max: 100, what: 'body battery peak' });
     avgCompareChart('bbDrawChart', bbData, 'drawdown', { yTitle: 'Points lost after peak', min: 0, max: 100, what: 'body battery drawdown' });
     avgCompareChart('bbChargeChart', bbData, 'charged', { yTitle: 'Points charged overnight', min: 0, max: 100, what: 'body battery charged' });
+
+    // Race prediction trends — weekly averages of Garmin's daily predictions
+    const rpHist = list('racePredictionHistory');
+    // [canvas, data key, name, y-axis step in seconds]
+    [['rp5kChart', 'time5K', '5K', 30], ['rp10kChart', 'time10K', '10K', 60],
+     ['rpHalfChart', 'timeHalfMarathon', 'half marathon', 180], ['rpMarathonChart', 'timeMarathon', 'marathon', 300]]
+      .forEach(([id, key, name, stepSize]) => avgCompareChart(id, rpHist, key,
+        { yTitle: 'Predicted finish time', reverse: true, fmt: fmtDuration, stepSize, what: `${name} prediction` }));
 
     // Training load — DOY aligned, tunnel for selected year
     const tl = { prev: yearSeries(trainingData, 'load', py, len), cur: yearSeries(trainingData, 'load', y, len) };

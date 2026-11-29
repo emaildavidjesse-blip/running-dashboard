@@ -449,6 +449,38 @@ def fetch_race_predictions():
     return preds
 
 
+RACE_KEYS = ('time5K', 'time10K', 'timeHalfMarathon', 'timeMarathon')
+
+
+def fetch_race_prediction_history(start_date=None):
+    """Daily race-prediction history (finish times in seconds) from start_date → today.
+
+    The daily endpoint rejects ranges over a year, so this makes one call
+    per calendar year touched.
+    """
+    username = garth.client.username
+    result = []
+    for start, end in _year_ranges(start_date or DEFAULT_START, date.today()):
+        try:
+            data = garth.connectapi(
+                f'/metrics-service/metrics/racepredictions/daily/{username}',
+                params={'fromCalendarDate': start, 'toCalendarDate': end},
+            )
+        except Exception as exc:
+            print(f'  race prediction history fetch error ({start}): {exc}')
+            continue
+        for e in (data or []):
+            d = e.get('calendarDate')
+            if d and any(e.get(k) for k in RACE_KEYS):
+                result.append({'date': d, **{k: e.get(k) for k in RACE_KEYS}})
+    result.sort(key=lambda x: x['date'])
+    if result:
+        print(f'  racePredictionHistory: {len(result)} daily readings ({result[0]["date"]} → {result[-1]["date"]})')
+    else:
+        print('  racePredictionHistory: 0 readings')
+    return result
+
+
 # ── Incremental sync helpers ──────────────────────────────────────────────────
 
 def parse_args():
@@ -530,7 +562,7 @@ def main():
     if full_mode:
         print('FULL sync' + (' (--full)' if args.full else ' (no existing runs_data.json)')
               + f' — years {years[0]}–{years[-1]}')
-        runs_start = rhr_start = bb_start = DEFAULT_START
+        runs_start = rhr_start = bb_start = rp_start = DEFAULT_START
         tl_start = first_monday_on_or_after(DEFAULT_START)
     else:
         print('INCREMENTAL sync')
@@ -542,6 +574,7 @@ def main():
               f'through {today}')
         rhr_start  = most_recent_start(existing.get('rhr', []))
         bb_start   = most_recent_start(existing.get('bodyBattery', []))
+        rp_start   = most_recent_start(existing.get('racePredictionHistory', []))
         tl_recent  = most_recent_start(existing.get('trainingLoad', []))
         tl_start   = max(tl_recent - timedelta(days=tl_recent.weekday()),
                          first_monday_on_or_after(DEFAULT_START))
@@ -589,6 +622,9 @@ def main():
     result['trainingLoad'] = merge_by_date(previous.get('trainingLoad', []), new_trainingLoad)
 
     result['racePredictions'] = fetch_race_predictions() or previous.get('racePredictions', {})
+    result['racePredictionHistory'] = merge_by_date(
+        previous.get('racePredictionHistory', []),
+        fetch_race_prediction_history(None if full_mode else rp_start))
     result['syncedAt'] = datetime.now().astimezone().isoformat(timespec='seconds')
 
     tmp = DATA_FILE + '.tmp'
@@ -606,6 +642,7 @@ def main():
     print(f'  bodyBattery:  {len(result["bodyBattery"])} daily readings')
     print(f'  trainingLoad: {len(result["trainingLoad"])} weekly readings')
     print(f'  racePreds:    {result["racePredictions"]}')
+    print(f'  racePredHist: {len(result["racePredictionHistory"])} daily readings')
 
 
 if __name__ == '__main__':
