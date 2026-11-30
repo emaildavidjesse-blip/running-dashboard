@@ -98,8 +98,6 @@ header p{font-size:.82rem;color:var(--muted);margin-top:2px}
 .mc-target{font-size:.68rem;color:var(--muted)}
 .mc-mo-delta{font-size:1.15rem;font-weight:700;margin:4px 0 1px}
 .mc-mo-delta.pos{color:var(--green)}.mc-mo-delta.neg{color:var(--red)}
-.mc-cumul{font-size:.74rem;font-weight:600;margin-top:5px}
-.mc-cumul.pos{color:var(--green)}.mc-cumul.neg{color:var(--red)}
 
 .race-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 22px}
 .race-card h3{font-size:.8rem;font-weight:600;color:var(--grey);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
@@ -145,7 +143,6 @@ const FROZEN_YEAR = null;</script>
 
 <nav class="tab-nav">
   <button class="tab-btn active" data-tab="overview">Overview</button>
-  <button class="tab-btn"        data-tab="monthly">Monthly</button>
   <button class="tab-btn"        data-tab="activity">Activity</button>
   <button class="tab-btn"        data-tab="health">Health</button>
   <button class="tab-btn"        data-tab="runlog">Run Log</button>
@@ -181,36 +178,28 @@ const FROZEN_YEAR = null;</script>
   </div>
 </div>
 
-<!-- ── Monthly ────────────────────────────────────────────── -->
-<div id="pane-monthly" class="tab-pane">
+<!-- ── Activity ───────────────────────────────────────────── -->
+<div id="pane-activity" class="tab-pane">
+  <div class="sp"><div class="cards-grid" id="act-cards"></div></div>
   <div class="sp"><div class="month-cards" id="month-cards"></div></div>
   <div class="sp" id="monthly-note" style="font-size:.73rem;color:var(--muted);padding-top:8px">* current month prorated to days elapsed (today included)</div>
   <div class="sp">
     <div class="chart-card">
-      <h3>Cumulative Miles vs Target — Running Total</h3>
-      <canvas id="surplusChart" height="200"></canvas>
-    </div>
-  </div>
-</div>
-
-<!-- ── Activity ───────────────────────────────────────────── -->
-<div id="pane-activity" class="tab-pane">
-  <div class="sp"><div class="cards-grid" id="act-cards"></div></div>
-  <div class="sp charts-2col">
-    <div class="chart-card">
-      <h3>Pace Trend — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
-      <canvas id="paceChart" height="220"></canvas>
-    </div>
-    <div class="chart-card">
-      <h3>Monthly Miles — <span class="yp"></span> vs <span class="yc"></span></h3>
-      <canvas id="monthlyBarsChart" height="220"></canvas>
+      <h3>Monthly Miles — <span class="yp"></span> vs <span class="yc"></span> vs Target</h3>
+      <canvas id="monthlyBarsChart" height="200"></canvas>
     </div>
   </div>
   <div class="sp">
     <div class="chart-card">
-      <h3>Weekly Miles — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">· 4-week avg</span></h3>
+      <h3>Weekly Miles — <span class="yp"></span> vs <span class="yc"></span> vs Target <span style="font-weight:400;color:var(--muted)">· 4-week avg</span></h3>
       <p class="chart-note">Sun–Sat weeks, all runs incl. soccer.</p>
       <canvas id="weeklyMilesChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>Pace Trend — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <canvas id="paceChart" height="200"></canvas>
     </div>
   </div>
 </div>
@@ -595,7 +584,7 @@ const FROZEN_YEAR = null;</script>
     if (!inited[name]) {
       inited[name] = true;
       try {
-        ({ overview: initOverview, monthly: initMonthly, activity: initActivity,
+        ({ overview: initOverview, activity: initActivity,
            health: initHealth, runlog: initRunlog }[name] || (() => {}))();
       } catch (err) { console.error(`[dashboard] ${name} tab failed to render:`, err); }
     }
@@ -731,41 +720,20 @@ const FROZEN_YEAR = null;</script>
     });
   }
 
-  // ── MONTHLY ──────────────────────────────────────────────
+  // ── Month cards (Activity tab) ───────────────────────────
   function initMonthly() {
     const y = selYear;
     const months = monthlyPace(y, runsFor(y));
     $('monthly-note').style.display = months.some(m => m.isCurrent) ? '' : 'none';
     $('month-cards').innerHTML = months.map(m => {
-      const pos = m.gain >= 0, cumPos = m.cumGap >= 0;
+      const pos = m.gain >= 0;
       return `<div class="mc ${pos ? 'gain' : 'loss'}">
         <div class="mc-name">${m.month}${m.isCurrent ? ' *' : ''}</div>
         <div class="mc-mo-delta ${pos ? 'pos' : 'neg'}">${signed(m.gain)} mi</div>
         <div class="mc-target">this month · ${m.actual.toFixed(1)} of ${m.target.toFixed(1)}</div>
-        <div class="mc-cumul ${cumPos ? 'pos' : 'neg'}">${signed(m.cumGap)} overall</div>
       </div>`;
     }).join('');
 
-    const cumData = months.map(m => +m.cumGap.toFixed(1));
-    mkChart('surplusChart', {
-      type: 'bar',
-      data: {
-        labels: months.map(m => m.month),
-        datasets: [
-          { data: cumData, backgroundColor: cumData.map(v => v >= 0 ? '#10b98155' : '#ef444455'),
-            borderColor: cumData.map(v => v >= 0 ? '#10b981' : '#ef4444'), borderWidth: 1, borderRadius: 4 },
-          { type: 'line', data: months.map(() => 0), borderColor: '#475569', borderDash: [4, 3], pointRadius: 0, borderWidth: 1 },
-        ],
-      },
-      options: {
-        responsive: true, animation: false,
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: GRID, ticks: TICK },
-          y: { grid: GRID, ticks: TICK, title: { display: true, text: 'Cumulative mi vs target', color: '#64748b' } },
-        },
-      },
-    });
   }
 
   // ── ACTIVITY ─────────────────────────────────────────────
@@ -788,6 +756,7 @@ const FROZEN_YEAR = null;</script>
       card(`Avg Pace ${y}`, avgPace ? fmtPace(avgPace) : '—', 'runs only'),
       card(`${py} Full Year`, prevRuns.length ? prevMiles.toFixed(1) + ' mi' : '—', `${prevRuns.length} runs`),
     ].join('');
+    initMonthly();
 
     // Pace trend — weekly average of run paces (excl. soccer), prior vs selected year
     const paceByDay = {};
@@ -801,17 +770,30 @@ const FROZEN_YEAR = null;</script>
     const monCur = Array(12).fill(0), monPrev = Array(12).fill(0);
     runs.forEach(r => { if (r.date) monCur[+r.date.slice(5, 7) - 1] += r.miles; });
     prevRuns.forEach(r => { if (r.date) monPrev[+r.date.slice(5, 7) - 1] += r.miles; });
+    const mp = monthlyPace(y, runs);
+    const monthTargets = MONTHS.map((_, m0) => +(mp[m0] ? mp[m0].target
+      : daysInMonth(y, m0) / daysInYear(y) * goalFor(y)).toFixed(1));
     mkChart('monthlyBarsChart', {
       type: 'bar',
       data: {
         labels: MONTHS,
         datasets: [
-          { label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: GREY + '44', borderColor: GREY, borderWidth: 1, borderRadius: 3 },
+          ...(prevRuns.length ? [{ label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: GREY + '44', borderColor: GREY, borderWidth: 1, borderRadius: 3 }] : []),
           { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: BLUE + '77', borderColor: BLUE, borderWidth: 1, borderRadius: 3 },
+          // Orange dashed step line = each month's target (current month prorated, like the cards)
+          { type: 'line', label: 'Target', data: monthTargets, order: -1, stepped: 'middle',
+            borderDash: [6, 3], pointRadius: 0, pointHoverRadius: 0, fill: false, borderWidth: W_TARGET,
+            borderColor: ORANGE, backgroundColor: ORANGE },
         ],
       },
       options: {
-        responsive: true, animation: false, plugins: { legend: LEGEND },
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { ...LEGEND, labels: { ...LEGEND.labels, sort: (a, b) => a.datasetIndex - b.datasetIndex } },
+          tooltip: { itemSort: (a, b) => a.datasetIndex - b.datasetIndex,
+                     callbacks: { label: item => `${item.dataset.label}: ${item.raw} mi` } },
+        },
         scales: {
           x: { grid: GRID, ticks: TICK },
           y: { grid: GRID, ticks: TICK, title: { display: true, text: 'Miles', color: '#64748b' } },
@@ -861,6 +843,9 @@ const FROZEN_YEAR = null;</script>
       borderColor: GREY, backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: W_PREV });
     if (hasCur) datasets.push({ label: String(y), data: w.avg4, spanGaps: true,
       borderColor: BLUE, backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: W_CUR });
+    const weekTarget = +(goalFor(y) / daysInYear(y) * 7).toFixed(1);
+    datasets.push({ label: 'Target', data: new Array(w.starts.length).fill(weekTarget), borderColor: ORANGE,
+      backgroundColor: ORANGE, borderDash: [6, 3], tension: 0, pointRadius: 0, fill: false, borderWidth: W_TARGET });
     mkChart('weeklyMilesChart', {
       type: 'line',
       data: { labels: w.starts.map(isoOf), datasets },
@@ -874,7 +859,7 @@ const FROZEN_YEAR = null;</script>
             callbacks: {
               title: items => weekLabel(w.starts[items[0].dataIndex]),
               label: item => `${item.dataset.label}: ${item.raw} mi`,
-              afterLabel: item => item.datasetIndex === datasets.length - 1 && hasCur && w.miles[item.dataIndex] != null
+              afterLabel: item => item.dataset.label === String(y) && w.miles[item.dataIndex] != null
                 ? `this week: ${w.miles[item.dataIndex]} mi` : '',
             },
           },
