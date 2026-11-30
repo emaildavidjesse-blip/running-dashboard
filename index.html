@@ -169,10 +169,14 @@ const FROZEN_YEAR = null;</script>
     </div>
   </div>
   <div class="sp"><div class="cards-grid" id="ov-cards"></div></div>
-  <div class="sp">
+  <div class="sp charts-2col">
     <div class="chart-card">
-      <h3>Cumulative Miles — <span class="yc"></span> vs <span class="yp"></span> vs Target</h3>
+      <h3>Cumulative Miles — <span class="yp"></span> vs <span class="yc"></span> vs Target</h3>
       <canvas id="cumChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Gap vs Target — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(above 0 = ahead)</span></h3>
+      <canvas id="gapChart" height="200"></canvas>
     </div>
   </div>
 </div>
@@ -194,12 +198,19 @@ const FROZEN_YEAR = null;</script>
   <div class="sp"><div class="cards-grid" id="act-cards"></div></div>
   <div class="sp charts-2col">
     <div class="chart-card">
-      <h3>Pace Trend <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
+      <h3>Pace Trend — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
       <canvas id="paceChart" height="220"></canvas>
     </div>
     <div class="chart-card">
-      <h3>Monthly Miles — <span class="yc"></span> vs <span class="yp"></span></h3>
+      <h3>Monthly Miles — <span class="yp"></span> vs <span class="yc"></span></h3>
       <canvas id="monthlyBarsChart" height="220"></canvas>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>Weekly Miles — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">· 4-week avg</span></h3>
+      <p class="chart-note">Sun–Sat weeks, all runs incl. soccer.</p>
+      <canvas id="weeklyMilesChart" height="200"></canvas>
     </div>
   </div>
 </div>
@@ -207,10 +218,15 @@ const FROZEN_YEAR = null;</script>
 <!-- ── Health ─────────────────────────────────────────────── -->
 <div id="pane-health" class="tab-pane">
   <div class="sp" id="health-status-cards"></div>
-  <div class="sp charts-2col">
+  <div class="sp charts-3col">
     <div class="chart-card">
       <h3>VO2 Max — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(higher = better)</span></h3>
       <canvas id="vo2Chart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <h3>Aerobic Efficiency — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(higher = fitter)</span></h3>
+      <p class="chart-note">Distance per heartbeat (speed ÷ avg HR), runs ≥ 1 mi, excl. soccer</p>
+      <canvas id="efficiencyChart" height="200"></canvas>
     </div>
     <div class="chart-card">
       <h3>Resting HR — <span class="yp"></span> vs <span class="yc"></span> weekly avg <span style="font-weight:400;color:var(--muted)">(lower = fitter)</span></h3>
@@ -481,36 +497,46 @@ const FROZEN_YEAR = null;</script>
   const LEGEND = { display: true, labels: { color: '#94a3b8', usePointStyle: true } };
   const doyTicks = labels => ({ ...TICK, autoSkip: false, maxRotation: 0, callback: (_, i) => labels[i] || null });
 
-  // Weekly averages (like VO2's weekly readings): days 1-7 of the year are
-  // week 1, 8-14 week 2, … and the last 1-2 days of the year fold into week 52.
-  // A week needs at least 3 days of data; each point sits mid-week on the
-  // day-of-year axis so prior and selected years line up.
+  // Weeks run Sunday–Saturday, like Garmin. Week 1 is the week containing
+  // Jan 1 (it may start in late December). Returns day-of-year index ranges;
+  // s can be negative and e can run past the end of the year.
+  function sundayWeeks(y) {
+    const off = new Date(Date.UTC(y, 0, 1)).getUTCDay();   // 0 = Sunday
+    const out = [];
+    for (let s = -off; s < daysInYear(y); s += 7) out.push({ s, e: s + 6 });
+    return out;
+  }
+  // Weekly averages (like VO2's weekly readings) over Sunday–Saturday weeks.
+  // A week needs at least minDays days of data. Week k of either year is
+  // plotted mid-week (Wednesday) of week k of the axis year, so the prior and
+  // selected years line up week for week.
   const WEEK_MIN_DAYS = 3;
-  function weeklyAvg(vals) {
+  function weeklyAvg(vals, valsYear, axisYear, minDays = WEEK_MIN_DAYS, dp = 1) {
     const out = new Array(vals.length).fill(null);
-    for (let b = 0; b < 52; b++) {
-      const start = b * 7, end = b === 51 ? vals.length : start + 7;
-      const v = vals.slice(start, end).filter(x => x != null);
-      if (v.length >= WEEK_MIN_DAYS) out[Math.min(start + 3, vals.length - 1)] = +(v.reduce((a, c) => a + c) / v.length).toFixed(1);
-    }
+    const wv = sundayWeeks(valsYear), wa = sundayWeeks(axisYear);
+    wv.forEach((w, k) => {
+      const v = vals.slice(Math.max(0, w.s), Math.min(vals.length, w.e + 1)).filter(x => x != null);
+      if (v.length < minDays) return;
+      const a = wa[Math.min(k, wa.length - 1)];
+      out[Math.min(Math.max(a.s + 3, 0), vals.length - 1)] = +(v.reduce((x, c) => x + c) / v.length).toFixed(dp);
+    });
     return out;
   }
   function weekRangeLabel(y, dayIdx) {
-    const start = Math.floor(Math.min(dayIdx, 51 * 7) / 7) * 7;
-    const end = start >= 51 * 7 ? daysInYear(y) - 1 : start + 6;
-    const d = i => { const dt = new Date(Date.UTC(y, 0, 1 + i)); return [MONTHS[dt.getUTCMonth()], dt.getUTCDate()]; };
-    const [m1, d1] = d(start), [m2, d2] = d(end);
-    return `Week of ${m1} ${d1}–${m1 === m2 ? '' : m2 + ' '}${d2}`;
+    const w = sundayWeeks(y).find(w => dayIdx <= w.e) || sundayWeeks(y).pop();
+    const a = new Date(Date.UTC(y, 0, 1 + w.s)), b = new Date(Date.UTC(y, 0, 1 + w.e));
+    const m1 = MONTHS[a.getUTCMonth()], m2 = MONTHS[b.getUTCMonth()];
+    return `Week of ${m1} ${a.getUTCDate()}–${m1 === m2 ? '' : m2 + ' '}${b.getUTCDate()}`;
   }
   // Same style for Resting HR and all Body Battery charts.
-  function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what, fmt, stepSize }) {
+  function avgCompareChart(id, arr, key, { yTitle, unit = '', min, max, reverse = false, what, fmt, stepSize, minDays, dp }) {
     const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
     const cur = yearSeries(arr, key, y, len), prev = yearSeries(arr, key, py, len);
     if (!cur.has && !prev.has) { setNoData(id, `No ${what} data for ${py} or ${y} yet`); return; }
     const datasets = [];
-    if (prev.has) datasets.push({ label: `${py} weekly avg`, data: weeklyAvg(prev.vals), spanGaps: true,
+    if (prev.has) datasets.push({ label: String(py), data: weeklyAvg(prev.vals, py, y, minDays, dp), spanGaps: true,
       borderColor: GREY, backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: W_PREV, _dates: prev.dates });
-    if (cur.has) datasets.push({ label: `${y} weekly avg`, data: weeklyAvg(cur.vals), spanGaps: true,
+    if (cur.has) datasets.push({ label: String(y), data: weeklyAvg(cur.vals, y, y, minDays, dp), spanGaps: true,
       borderColor: BLUE, backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: W_CUR, _dates: cur.dates });
     mkChart(id, {
       type: 'line',
@@ -641,12 +667,11 @@ const FROZEN_YEAR = null;</script>
       return per.map(v => +(c += v).toFixed(2));
     };
     const cur = cumByDay(runs).map((v, i) => i < ps.daysElapsed ? v : null);
-    const datasets = [
-      { label: String(y), data: cur, borderColor: BLUE, backgroundColor: BLUE + '10', tension: .2,
-        pointRadius: 0, fill: true, borderWidth: W_CUR },
-    ];
+    const datasets = [];
     if (prevRuns.length) datasets.push({ label: String(py), data: cumByDay(prevRuns), borderColor: GREY,
       borderDash: [5, 4], tension: .2, pointRadius: 0, fill: false, borderWidth: W_PREV });
+    datasets.push({ label: String(y), data: cur, borderColor: BLUE, backgroundColor: BLUE + '10', tension: .2,
+      pointRadius: 0, fill: 'origin', borderWidth: W_CUR });
     datasets.push({ label: 'Target', data: Array.from({ length: len }, (_, i) => +((i + 1) * ps.goal / len).toFixed(1)),
       borderColor: ORANGE, borderDash: [6, 3], tension: 0, pointRadius: 0, fill: false, borderWidth: W_TARGET });
 
@@ -664,6 +689,43 @@ const FROZEN_YEAR = null;</script>
           x: { grid: GRID, ticks: doyTicks(labels) },
           y: { grid: GRID, ticks: TICK, min: 0, suggestedMax: ps.goal * 1.05,
                title: { display: true, text: 'Cumulative Miles', color: '#64748b' } },
+        },
+      },
+    });
+
+    // Gap vs target: cumulative miles minus each year's even-pace target, day
+    // by day. Uses the same target as paceStatus(), so the selected year's last
+    // point equals the Ahead/Behind Pace card.
+    const gapFor = (yr, cum) => cum.map((v, i) => v == null ? null
+      : +(v - paceTargetThrough(yr, isoOf(Date.UTC(yr, 0, 1 + Math.min(i, daysInYear(yr) - 1))))).toFixed(1));
+    const gapSets = [];
+    if (prevRuns.length) gapSets.push({ label: String(py), data: gapFor(py, cumByDay(prevRuns)), borderColor: GREY,
+      borderDash: [5, 4], tension: .2, pointRadius: 0, fill: false, borderWidth: W_PREV });
+    gapSets.push({ label: String(y), data: gapFor(y, cur), borderColor: BLUE, backgroundColor: BLUE + '10', tension: .2,
+      pointRadius: 0, fill: 'origin', borderWidth: W_CUR });
+    gapSets.push({ label: 'Target', data: new Array(len).fill(0), borderColor: ORANGE, borderDash: [6, 3],
+      tension: 0, pointRadius: 0, fill: false, borderWidth: W_TARGET });
+    const signedMi = v => (v > 0 ? '+' : '') + v + ' mi';
+    mkChart('gapChart', {
+      type: 'line',
+      data: { labels, datasets: gapSets },
+      options: {
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: true, labels: { color: '#94a3b8', usePointStyle: true, pointStyleWidth: 16 } },
+          tooltip: {
+            filter: item => item.raw != null && item.dataset.label !== 'Target',
+            callbacks: {
+              title: items => { const d = new Date(Date.UTC(y, 0, 1 + items[0].dataIndex)); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`; },
+              label: item => `${item.dataset.label}: ${signedMi(item.raw)} ${item.raw >= 0 ? 'ahead' : 'behind'}`,
+            },
+          },
+        },
+        scales: {
+          x: { grid: GRID, ticks: doyTicks(labels) },
+          y: { grid: GRID, ticks: { ...TICK, callback: v => signedMi(v) },
+               title: { display: true, text: 'Miles vs target', color: '#64748b' } },
         },
       },
     });
@@ -727,24 +789,14 @@ const FROZEN_YEAR = null;</script>
       card(`${py} Full Year`, prevRuns.length ? prevMiles.toFixed(1) + ' mi' : '—', `${prevRuns.length} runs`),
     ].join('');
 
-    const paceSorted = real.filter(r => r.pace && r.date).sort((a, b) => a.date.localeCompare(b.date));
-    if (paceSorted.length) {
-      mkChart('paceChart', {
-        type: 'line',
-        data: {
-          labels: paceSorted.map(r => { const [yy, m, d] = r.date.split('-'); return `${m}/${d}/${yy.slice(2)}`; }),
-          datasets: [{ data: paceSorted.map(r => +r.pace.toFixed(2)), borderColor: BLUE, backgroundColor: BLUE + '10',
-                       tension: .25, pointRadius: 3, fill: true, borderWidth: W_CUR }],
-        },
-        options: {
-          responsive: true, animation: false, plugins: { legend: { display: false } },
-          scales: {
-            x: { grid: GRID, ticks: { ...TICK, maxTicksLimit: 10 } },
-            y: { grid: GRID, ticks: TICK, reverse: true, title: { display: true, text: 'min/mi', color: '#64748b' } },
-          },
-        },
-      });
-    } else setNoData('paceChart', `No ${y} runs with pace yet`);
+    // Pace trend — weekly average of run paces (excl. soccer), prior vs selected year
+    const paceByDay = {};
+    Object.keys(DATA).filter(k => /^\d{4}$/.test(k)).forEach(k => (DATA[k] || []).forEach(r => {
+      if (r.date && r.pace && !r.soccer) (paceByDay[r.date] = paceByDay[r.date] || []).push(r.pace);
+    }));
+    const paceDays = Object.entries(paceByDay).map(([date, v]) => ({ date, pace: v.reduce((a, b) => a + b) / v.length }));
+    avgCompareChart('paceChart', paceDays, 'pace', { yTitle: 'min/mi', reverse: true, what: 'pace',
+      minDays: 1, dp: 2, stepSize: 0.25, fmt: v => v == null ? '—' : fmtPace(v) + ' /mi' });
 
     const monCur = Array(12).fill(0), monPrev = Array(12).fill(0);
     runs.forEach(r => { if (r.date) monCur[+r.date.slice(5, 7) - 1] += r.miles; });
@@ -754,8 +806,8 @@ const FROZEN_YEAR = null;</script>
       data: {
         labels: MONTHS,
         datasets: [
-          { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: BLUE + '77', borderColor: BLUE, borderWidth: 1, borderRadius: 3 },
           { label: String(py), data: monPrev.map(v => +v.toFixed(1)), backgroundColor: GREY + '44', borderColor: GREY, borderWidth: 1, borderRadius: 3 },
+          { label: String(y), data: monCur.map(v => +v.toFixed(1)), backgroundColor: BLUE + '77', borderColor: BLUE, borderWidth: 1, borderRadius: 3 },
         ],
       },
       options: {
@@ -766,10 +818,93 @@ const FROZEN_YEAR = null;</script>
         },
       },
     });
+    initWeeklyMiles();
+  }
+
+  // ── Weekly mileage (Sun–Sat weeks like Garmin; week 1 contains Jan 1) ──
+  const WEEK_MS = 7 * 864e5;
+  const utcOf = s => { const [a, b, c] = ymd(s); return Date.UTC(a, b - 1, c); };
+  const isoOf = t => new Date(t).toISOString().slice(0, 10);
+  function weeklyMiles(y) {
+    const jan1 = Date.UTC(y, 0, 1), first = jan1 - new Date(jan1).getUTCDay() * 864e5;
+    const starts = [];
+    for (let t = first; t <= Date.UTC(y, 11, 31); t += WEEK_MS) starts.push(t);
+    const miles = starts.map(() => 0);
+    // Week 1 can start in late December and the last week can end in January.
+    [...runsFor(y - 1), ...runsFor(y), ...runsFor(y + 1)].forEach(r => {
+      if (!r.date) return;
+      const i = Math.floor((utcOf(r.date) - first) / WEEK_MS);
+      if (i >= 0 && i < starts.length) miles[i] += r.miles;
+    });
+    const asOf = utcOf(asOfFor(y));
+    const done = starts.map(t => t + 6 * 864e5 <= asOf);           // week fully over
+    const started = starts.map(t => t <= asOf);
+    const hasRuns = runsFor(y).length > 0;      // no line at all for a year with no runs
+    const avg4 = miles.map((_, i) => {
+      if (!hasRuns || !done[i] || i < 3) return null;
+      return +(miles.slice(i - 3, i + 1).reduce((a, b) => a + b) / 4).toFixed(1);
+    });
+    return { starts, miles: miles.map((m, i) => started[i] ? +m.toFixed(1) : null), done, avg4 };
+  }
+  function weekLabel(t) {
+    const a = new Date(t), b = new Date(t + 6 * 864e5);
+    const m1 = MONTHS[a.getUTCMonth()], m2 = MONTHS[b.getUTCMonth()];
+    return `Week of ${m1} ${a.getUTCDate()}–${m1 === m2 ? '' : m2 + ' '}${b.getUTCDate()}`;
+  }
+  function initWeeklyMiles() {
+    const y = selYear, py = y - 1;
+    const w = weeklyMiles(y), wp = weeklyMiles(py);
+    const hasCur = w.avg4.some(v => v != null), hasPrev = wp.avg4.some(v => v != null);
+    if (!hasCur && !hasPrev) { setNoData('weeklyMilesChart', `Needs 4 full weeks of runs in ${py} or ${y}`); return; }
+    const datasets = [];
+    if (hasPrev) datasets.push({ label: String(py), data: wp.avg4.slice(0, w.starts.length), spanGaps: true,
+      borderColor: GREY, backgroundColor: GREY, tension: .4, pointRadius: 0, fill: false, borderWidth: W_PREV });
+    if (hasCur) datasets.push({ label: String(y), data: w.avg4, spanGaps: true,
+      borderColor: BLUE, backgroundColor: BLUE, tension: .4, pointRadius: 0, fill: false, borderWidth: W_CUR });
+    mkChart('weeklyMilesChart', {
+      type: 'line',
+      data: { labels: w.starts.map(isoOf), datasets },
+      options: {
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: LEGEND,
+          tooltip: {
+            filter: item => item.raw != null,
+            callbacks: {
+              title: items => weekLabel(w.starts[items[0].dataIndex]),
+              label: item => `${item.dataset.label}: ${item.raw} mi`,
+              afterLabel: item => item.datasetIndex === datasets.length - 1 && hasCur && w.miles[item.dataIndex] != null
+                ? `this week: ${w.miles[item.dataIndex]} mi` : '',
+            },
+          },
+        },
+        scales: {
+          x: { grid: GRID, ticks: { ...TICK, autoSkip: false, maxRotation: 0,
+               // Label by mid-week (Wednesday) so a week starting Dec 28 reads "Jan".
+               callback: (_, i) => { const d = new Date(w.starts[i] + 3 * 864e5);
+                 return d.getUTCDate() <= 7 && d.getUTCFullYear() === y ? MONTHS[d.getUTCMonth()] : null; } } },
+          y: { grid: GRID, ticks: TICK, min: 0, title: { display: true, text: 'Miles', color: '#64748b' } },
+        },
+      },
+    });
+  }
+
+  // ── Aerobic efficiency: meters per heartbeat = speed (m/min) ÷ avg HR ──
+  function initEfficiency() {
+    const byDay = {};
+    Object.keys(DATA).filter(k => /^\d{4}$/.test(k)).forEach(k => (DATA[k] || []).forEach(r => {
+      if (!r.date || r.soccer || !r.pace || !r.hr || r.miles < 1) return;
+      (byDay[r.date] = byDay[r.date] || []).push(1609.344 / r.pace / r.hr);
+    }));
+    const eff = Object.entries(byDay).map(([date, v]) => ({ date, eff: v.reduce((a, b) => a + b) / v.length }));
+    avgCompareChart('efficiencyChart', eff, 'eff', { yTitle: 'Meters per heartbeat', what: 'efficiency',
+      minDays: 1, dp: 3, fmt: v => v == null ? '—' : v.toFixed(2) + ' m/beat' });
   }
 
   // ── HEALTH ───────────────────────────────────────────────
   function initHealth() {
+    initEfficiency();
     const y = selYear, py = y - 1, len = daysInYear(y), labels = doyLabels(y);
     const vo2Data = list('vo2max'), rhrData = list('rhr'), bbData = list('bodyBattery');
     const trainingData = list('trainingLoad'), racePreds = (DATA && DATA.racePredictions) || {};
