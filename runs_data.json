@@ -6585,6 +6585,10 @@
     {
       "date": "2026-11-29",
       "rhr": 52
+    },
+    {
+      "date": "2026-11-30",
+      "rhr": 58
     }
   ],
   "bodyBattery": [
@@ -9147,1963 +9151,2290 @@
       "date": "2026-01-01",
       "peak": 66,
       "drawdown": 35,
-      "charged": 42
+      "charged": 42,
+      "drained": 43
     },
     {
       "date": "2026-01-02",
       "peak": 59,
       "drawdown": 37,
-      "charged": 32
+      "charged": 32,
+      "drained": 37
     },
     {
       "date": "2026-01-03",
       "peak": 81,
       "drawdown": 49,
-      "charged": 55
+      "charged": 55,
+      "drained": 51
     },
     {
       "date": "2026-01-04",
       "peak": 78,
       "drawdown": 40,
-      "charged": 54
+      "charged": 54,
+      "drained": 46
     },
     {
       "date": "2026-01-05",
       "peak": 84,
       "drawdown": 49,
-      "charged": 44
+      "charged": 44,
+      "drained": 49
     },
     {
       "date": "2026-01-06",
       "peak": 85,
       "drawdown": 63,
-      "charged": 53
+      "charged": 53,
+      "drained": 67
     },
     {
       "date": "2026-01-07",
       "peak": 73,
       "drawdown": 46,
-      "charged": 53
+      "charged": 53,
+      "drained": 52
     },
     {
       "date": "2026-01-08",
       "peak": 58,
       "drawdown": 29,
-      "charged": 40
+      "charged": 40,
+      "drained": 37
     },
     {
       "date": "2026-01-09",
       "peak": 71,
       "drawdown": 48,
-      "charged": 45
+      "charged": 45,
+      "drained": 52
     },
     {
       "date": "2026-01-10",
       "peak": 63,
       "drawdown": 43,
-      "charged": 47
+      "charged": 47,
+      "drained": 50
     },
     {
       "date": "2026-01-11",
       "peak": 50,
       "drawdown": 26,
-      "charged": 46
+      "charged": 46,
+      "drained": 33
     },
     {
       "date": "2026-01-12",
       "peak": 68,
       "drawdown": 38,
-      "charged": 45
+      "charged": 45,
+      "drained": 38
     },
     {
       "date": "2026-01-13",
       "peak": 61,
       "drawdown": 43,
-      "charged": 24
+      "charged": 24,
+      "drained": 43
     },
     {
       "date": "2026-01-14",
       "peak": 81,
       "drawdown": 41,
-      "charged": 65
+      "charged": 65,
+      "drained": 43
     },
     {
       "date": "2026-01-15",
       "peak": 90,
       "drawdown": 60,
-      "charged": 56
+      "charged": 56,
+      "drained": 60
     },
     {
       "date": "2026-01-16",
       "peak": 94,
       "drawdown": 66,
-      "charged": 55
+      "charged": 55,
+      "drained": 66
     },
     {
       "date": "2026-01-17",
       "peak": 70,
       "drawdown": 36,
-      "charged": 49
+      "charged": 49,
+      "drained": 43
     },
     {
       "date": "2026-01-18",
       "peak": 79,
       "drawdown": 46,
-      "charged": 53
+      "charged": 53,
+      "drained": 47
     },
     {
       "date": "2026-01-19",
       "peak": 75,
       "drawdown": 38,
-      "charged": 40
+      "charged": 40,
+      "drained": 40
     },
     {
       "date": "2026-01-20",
       "peak": 90,
       "drawdown": 65,
-      "charged": 52
+      "charged": 52,
+      "drained": 67
     },
     {
       "date": "2026-01-21",
       "peak": 61,
       "drawdown": 37,
-      "charged": 40
+      "charged": 40,
+      "drained": 41
     },
     {
       "date": "2026-01-22",
       "peak": 56,
       "drawdown": 38,
-      "charged": 41
+      "charged": 41,
+      "drained": 40
     },
     {
       "date": "2026-01-23",
       "peak": 62,
       "drawdown": 39,
-      "charged": 43
+      "charged": 43,
+      "drained": 45
     },
     {
       "date": "2026-01-24",
       "peak": 59,
       "drawdown": 32,
-      "charged": 43
+      "charged": 43,
+      "drained": 34
     },
     {
       "date": "2026-01-25",
       "peak": 74,
       "drawdown": 60,
-      "charged": 48
+      "charged": 48,
+      "drained": 60
     },
     {
       "date": "2026-01-26",
       "peak": 46,
       "drawdown": 34,
-      "charged": 26
+      "charged": 26,
+      "drained": 34
     },
     {
       "date": "2026-01-27",
       "peak": 40,
       "drawdown": 27,
-      "charged": 34
+      "charged": 34,
+      "drained": 33
     },
     {
       "date": "2026-01-28",
       "peak": 62,
       "drawdown": 26,
-      "charged": 64
+      "charged": 64,
+      "drained": 30
     },
     {
       "date": "2026-01-29",
       "peak": 87,
       "drawdown": 55,
-      "charged": 47
+      "charged": 47,
+      "drained": 55
     },
     {
       "date": "2026-01-30",
       "peak": 71,
       "drawdown": 42,
-      "charged": 42
+      "charged": 42,
+      "drained": 45
     },
     {
       "date": "2026-01-31",
       "peak": 61,
       "drawdown": 39,
-      "charged": 30
+      "charged": 30,
+      "drained": 39
     },
     {
       "date": "2026-02-01",
       "peak": 93,
       "drawdown": 56,
-      "charged": 72
+      "charged": 72,
+      "drained": 56
     },
     {
       "date": "2026-02-02",
       "peak": 90,
       "drawdown": 60,
-      "charged": 54
+      "charged": 54,
+      "drained": 64
     },
     {
       "date": "2026-02-03",
       "peak": 55,
       "drawdown": 42,
-      "charged": 31
+      "charged": 31,
+      "drained": 42
     },
     {
       "date": "2026-02-04",
       "peak": 77,
       "drawdown": 46,
-      "charged": 57
+      "charged": 57,
+      "drained": 48
     },
     {
       "date": "2026-02-05",
       "peak": 69,
       "drawdown": 32,
-      "charged": 49
+      "charged": 49,
+      "drained": 35
     },
     {
       "date": "2026-02-06",
       "peak": 78,
       "drawdown": 43,
-      "charged": 47
+      "charged": 47,
+      "drained": 50
     },
     {
       "date": "2026-02-07",
       "peak": 84,
       "drawdown": 43,
-      "charged": 55
+      "charged": 55,
+      "drained": 48
     },
     {
       "date": "2026-02-08",
       "peak": 100,
       "drawdown": 74,
-      "charged": 54
+      "charged": 54,
+      "drained": 74
     },
     {
       "date": "2026-02-09",
       "peak": 60,
       "drawdown": 34,
-      "charged": 44
+      "charged": 44,
+      "drained": 38
     },
     {
       "date": "2026-02-10",
       "peak": 60,
       "drawdown": 37,
-      "charged": 30
+      "charged": 30,
+      "drained": 40
     },
     {
       "date": "2026-02-11",
       "peak": 67,
       "drawdown": 53,
-      "charged": 43
+      "charged": 43,
+      "drained": 54
     },
     {
       "date": "2026-02-12",
       "peak": 59,
       "drawdown": 20,
-      "charged": 58
+      "charged": 58,
+      "drained": 26
     },
     {
       "date": "2026-02-13",
       "peak": 63,
       "drawdown": 43,
-      "charged": 21
+      "charged": 21,
+      "drained": 45
     },
     {
       "date": "2026-02-14",
       "peak": 55,
       "drawdown": 33,
-      "charged": 39
+      "charged": 39,
+      "drained": 39
     },
     {
       "date": "2026-02-15",
       "peak": 61,
       "drawdown": 40,
-      "charged": 44
+      "charged": 44,
+      "drained": 40
     },
     {
       "date": "2026-02-16",
       "peak": 84,
       "drawdown": 45,
-      "charged": 61
+      "charged": 61,
+      "drained": 45
     },
     {
       "date": "2026-02-17",
       "peak": 72,
       "drawdown": 59,
-      "charged": 35
+      "charged": 35,
+      "drained": 59
     },
     {
       "date": "2026-02-18",
       "peak": 54,
       "drawdown": 37,
-      "charged": 41
+      "charged": 41,
+      "drained": 42
     },
     {
       "date": "2026-02-19",
       "peak": 59,
       "drawdown": 14,
-      "charged": 52
+      "charged": 52,
+      "drained": 20
     },
     {
       "date": "2026-02-20",
       "peak": 84,
       "drawdown": 59,
-      "charged": 44
+      "charged": 44,
+      "drained": 64
     },
     {
       "date": "2026-02-21",
       "peak": 73,
       "drawdown": 42,
-      "charged": 48
+      "charged": 48,
+      "drained": 46
     },
     {
       "date": "2026-02-22",
       "peak": 67,
       "drawdown": 37,
-      "charged": 43
+      "charged": 43,
+      "drained": 39
     },
     {
       "date": "2026-02-23",
       "peak": 82,
       "drawdown": 44,
-      "charged": 51
+      "charged": 51,
+      "drained": 44
     },
     {
       "date": "2026-02-24",
       "peak": 69,
       "drawdown": 38,
-      "charged": 35
+      "charged": 35,
+      "drained": 43
     },
     {
       "date": "2026-02-25",
       "peak": 93,
       "drawdown": 61,
-      "charged": 63
+      "charged": 63,
+      "drained": 65
     },
     {
       "date": "2026-02-26",
       "peak": 62,
       "drawdown": 31,
-      "charged": 41
+      "charged": 41,
+      "drained": 35
     },
     {
       "date": "2026-02-27",
       "peak": 78,
       "drawdown": 55,
-      "charged": 48
+      "charged": 48,
+      "drained": 64
     },
     {
       "date": "2026-02-28",
       "peak": 78,
       "drawdown": 42,
-      "charged": 67
+      "charged": 67,
+      "drained": 47
     },
     {
       "date": "2026-03-01",
       "peak": 96,
       "drawdown": 61,
-      "charged": 59
+      "charged": 59,
+      "drained": 64
     },
     {
       "date": "2026-03-02",
       "peak": 79,
       "drawdown": 37,
-      "charged": 53
+      "charged": 53,
+      "drained": 43
     },
     {
       "date": "2026-03-03",
       "peak": 96,
       "drawdown": 67,
-      "charged": 63
+      "charged": 63,
+      "drained": 69
     },
     {
       "date": "2026-03-04",
       "peak": 91,
       "drawdown": 58,
-      "charged": 50
+      "charged": 50,
+      "drained": 58
     },
     {
       "date": "2026-03-05",
       "peak": 68,
       "drawdown": 25,
-      "charged": 45
+      "charged": 45,
+      "drained": 32
     },
     {
       "date": "2026-03-06",
       "peak": 100,
       "drawdown": 66,
-      "charged": 55
+      "charged": 55,
+      "drained": 69
     },
     {
       "date": "2026-03-07",
       "peak": 58,
       "drawdown": 24,
-      "charged": 42
+      "charged": 42,
+      "drained": 38
     },
     {
       "date": "2026-03-08",
       "peak": 71,
       "drawdown": 32,
-      "charged": 42
+      "charged": 42,
+      "drained": 41
     },
     {
       "date": "2026-03-09",
       "peak": 89,
       "drawdown": 43,
-      "charged": 56
+      "charged": 56,
+      "drained": 46
     },
     {
       "date": "2026-03-10",
       "peak": 96,
       "drawdown": 67,
-      "charged": 55
+      "charged": 55,
+      "drained": 70
     },
     {
       "date": "2026-03-11",
       "peak": 69,
       "drawdown": 51,
-      "charged": 35
+      "charged": 35,
+      "drained": 51
     },
     {
       "date": "2026-03-12",
       "peak": 65,
       "drawdown": 27,
-      "charged": 61
+      "charged": 61,
+      "drained": 32
     },
     {
       "date": "2026-03-13",
       "peak": 99,
       "drawdown": 54,
-      "charged": 61
+      "charged": 61,
+      "drained": 58
     },
     {
       "date": "2026-03-14",
       "peak": 76,
       "drawdown": 51,
-      "charged": 45
+      "charged": 45,
+      "drained": 62
     },
     {
       "date": "2026-03-15",
       "peak": 65,
       "drawdown": 27,
-      "charged": 55
+      "charged": 55,
+      "drained": 29
     },
     {
       "date": "2026-03-16",
       "peak": 100,
       "drawdown": 50,
-      "charged": 50
+      "charged": 50,
+      "drained": 53
     },
     {
       "date": "2026-03-17",
       "peak": 82,
       "drawdown": 40,
-      "charged": 36
+      "charged": 36,
+      "drained": 46
     },
     {
       "date": "2026-03-18",
       "peak": 74,
       "drawdown": 46,
-      "charged": 28
+      "charged": 28,
+      "drained": 46
     },
     {
       "date": "2026-03-19",
       "peak": 76,
       "drawdown": 41,
-      "charged": 55
+      "charged": 55,
+      "drained": 44
     },
     {
       "date": "2026-03-20",
       "peak": 67,
       "drawdown": 48,
-      "charged": 28
+      "charged": 28,
+      "drained": 48
     },
     {
       "date": "2026-03-21",
       "peak": 52,
       "drawdown": 22,
-      "charged": 46
+      "charged": 46,
+      "drained": 31
     },
     {
       "date": "2026-03-22",
       "peak": 93,
       "drawdown": 57,
-      "charged": 61
+      "charged": 61,
+      "drained": 59
     },
     {
       "date": "2026-03-23",
       "peak": 77,
       "drawdown": 32,
-      "charged": 52
+      "charged": 52,
+      "drained": 35
     },
     {
       "date": "2026-03-24",
       "peak": 89,
       "drawdown": 53,
-      "charged": 44
+      "charged": 44,
+      "drained": 58
     },
     {
       "date": "2026-03-25",
       "peak": 80,
       "drawdown": 62,
-      "charged": 41
+      "charged": 41,
+      "drained": 62
     },
     {
       "date": "2026-03-26",
       "peak": 42,
       "drawdown": 12,
-      "charged": 41
+      "charged": 41,
+      "drained": 21
     },
     {
       "date": "2026-03-27",
       "peak": 69,
       "drawdown": 45,
-      "charged": 37
+      "charged": 37,
+      "drained": 47
     },
     {
       "date": "2026-03-28",
       "peak": 74,
       "drawdown": 43,
-      "charged": 65
+      "charged": 65,
+      "drained": 49
     },
     {
       "date": "2026-03-29",
       "peak": 68,
       "drawdown": 34,
-      "charged": 43
+      "charged": 43,
+      "drained": 42
     },
     {
       "date": "2026-03-30",
       "peak": 83,
       "drawdown": 37,
-      "charged": 46
+      "charged": 46,
+      "drained": 42
     },
     {
       "date": "2026-03-31",
       "peak": 82,
       "drawdown": 56,
-      "charged": 46
+      "charged": 46,
+      "drained": 60
     },
     {
       "date": "2026-04-01",
       "peak": 85,
       "drawdown": 66,
-      "charged": 57
+      "charged": 57,
+      "drained": 66
     },
     {
       "date": "2026-04-02",
       "peak": 66,
       "drawdown": 27,
-      "charged": 55
+      "charged": 55,
+      "drained": 36
     },
     {
       "date": "2026-04-03",
       "peak": 79,
       "drawdown": 39,
-      "charged": 44
+      "charged": 44,
+      "drained": 41
     },
     {
       "date": "2026-04-04",
       "peak": 66,
       "drawdown": 29,
-      "charged": 32
+      "charged": 32,
+      "drained": 33
     },
     {
       "date": "2026-04-05",
       "peak": 100,
       "drawdown": 58,
-      "charged": 58
+      "charged": 58,
+      "drained": 60
     },
     {
       "date": "2026-04-06",
       "peak": 78,
       "drawdown": 34,
-      "charged": 42
+      "charged": 42,
+      "drained": 41
     },
     {
       "date": "2026-04-07",
       "peak": 79,
       "drawdown": 54,
-      "charged": 36
+      "charged": 36,
+      "drained": 54
     },
     {
       "date": "2026-04-08",
       "peak": 64,
       "drawdown": 33,
-      "charged": 42
+      "charged": 42,
+      "drained": 39
     },
     {
       "date": "2026-04-09",
       "peak": 60,
       "drawdown": 38,
-      "charged": 32
+      "charged": 32,
+      "drained": 41
     },
     {
       "date": "2026-04-10",
       "peak": 61,
       "drawdown": 38,
-      "charged": 45
+      "charged": 45,
+      "drained": 42
     },
     {
       "date": "2026-04-11",
       "peak": 74,
       "drawdown": 51,
-      "charged": 52
+      "charged": 52,
+      "drained": 51
     },
     {
       "date": "2026-04-12",
       "peak": 82,
       "drawdown": 59,
-      "charged": 60
+      "charged": 60,
+      "drained": 59
     },
     {
       "date": "2026-04-13",
       "peak": 73,
       "drawdown": 32,
-      "charged": 57
+      "charged": 57,
+      "drained": 38
     },
     {
       "date": "2026-04-14",
       "peak": 66,
       "drawdown": 58,
-      "charged": 19
+      "charged": 19,
+      "drained": 58
     },
     {
       "date": "2026-04-15",
       "peak": 63,
       "drawdown": 38,
-      "charged": 62
+      "charged": 62,
+      "drained": 42
     },
     {
       "date": "2026-04-16",
       "peak": 80,
       "drawdown": 43,
-      "charged": 61
+      "charged": 61,
+      "drained": 49
     },
     {
       "date": "2026-04-17",
       "peak": 58,
       "drawdown": 33,
-      "charged": 20
+      "charged": 20,
+      "drained": 35
     },
     {
       "date": "2026-04-18",
       "peak": 76,
       "drawdown": 36,
-      "charged": 58
+      "charged": 58,
+      "drained": 40
     },
     {
       "date": "2026-04-19",
       "peak": 97,
       "drawdown": 75,
-      "charged": 57
+      "charged": 57,
+      "drained": 75
     },
     {
       "date": "2026-04-20",
       "peak": 75,
       "drawdown": 27,
-      "charged": 65
+      "charged": 65,
+      "drained": 36
     },
     {
       "date": "2026-04-21",
       "peak": 92,
       "drawdown": 58,
-      "charged": 45
+      "charged": 45,
+      "drained": 66
     },
     {
       "date": "2026-04-22",
       "peak": 68,
       "drawdown": 54,
-      "charged": 35
+      "charged": 35,
+      "drained": 56
     },
     {
       "date": "2026-04-23",
       "peak": 55,
       "drawdown": 18,
-      "charged": 49
+      "charged": 49,
+      "drained": 19
     },
     {
       "date": "2026-04-24",
       "peak": 79,
       "drawdown": 61,
-      "charged": 42
+      "charged": 42,
+      "drained": 61
     },
     {
       "date": "2026-04-25",
       "peak": 68,
       "drawdown": 28,
-      "charged": 49
+      "charged": 49,
+      "drained": 34
     },
     {
       "date": "2026-04-26",
       "peak": 89,
       "drawdown": 55,
-      "charged": 59
+      "charged": 59,
+      "drained": 58
     },
     {
       "date": "2026-04-27",
       "peak": 92,
       "drawdown": 33,
-      "charged": 63
+      "charged": 63,
+      "drained": 38
     },
     {
       "date": "2026-04-28",
       "peak": 85,
       "drawdown": 47,
-      "charged": 29
+      "charged": 29,
+      "drained": 54
     },
     {
       "date": "2026-04-29",
       "peak": 66,
       "drawdown": 18,
-      "charged": 41
+      "charged": 41,
+      "drained": 30
     },
     {
       "date": "2026-04-30",
       "peak": 74,
       "drawdown": 38,
-      "charged": 30
+      "charged": 30,
+      "drained": 41
     },
     {
       "date": "2026-05-01",
       "peak": 62,
       "drawdown": 35,
-      "charged": 21
+      "charged": 21,
+      "drained": 38
     },
     {
       "date": "2026-05-02",
       "peak": 47,
       "drawdown": 29,
-      "charged": 34
+      "charged": 34,
+      "drained": 31
     },
     {
       "date": "2026-05-03",
       "peak": 52,
       "drawdown": 22,
-      "charged": 37
+      "charged": 37,
+      "drained": 28
     },
     {
       "date": "2026-05-04",
       "peak": 76,
       "drawdown": 42,
-      "charged": 41
+      "charged": 41,
+      "drained": 44
     },
     {
       "date": "2026-05-05",
       "peak": 60,
       "drawdown": 38,
-      "charged": 30
+      "charged": 30,
+      "drained": 38
     },
     {
       "date": "2026-05-06",
       "peak": 56,
       "drawdown": 21,
-      "charged": 39
+      "charged": 39,
+      "drained": 27
     },
     {
       "date": "2026-05-07",
       "peak": 79,
       "drawdown": 43,
-      "charged": 51
+      "charged": 51,
+      "drained": 49
     },
     {
       "date": "2026-05-08",
       "peak": 61,
       "drawdown": 50,
-      "charged": 19
+      "charged": 19,
+      "drained": 50
     },
     {
       "date": "2026-05-09",
       "peak": 49,
       "drawdown": 31,
-      "charged": 46
+      "charged": 46,
+      "drained": 34
     },
     {
       "date": "2026-05-10",
       "peak": 72,
       "drawdown": 39,
-      "charged": 64
+      "charged": 64,
+      "drained": 46
     },
     {
       "date": "2026-05-11",
       "peak": 78,
       "drawdown": 32,
-      "charged": 50
+      "charged": 50,
+      "drained": 42
     },
     {
       "date": "2026-05-12",
       "peak": 72,
       "drawdown": 38,
-      "charged": 37
+      "charged": 37,
+      "drained": 48
     },
     {
       "date": "2026-05-13",
       "peak": 96,
       "drawdown": 70,
-      "charged": 57
+      "charged": 57,
+      "drained": 70
     },
     {
       "date": "2026-05-14",
       "peak": 57,
       "drawdown": 24,
-      "charged": 45
+      "charged": 45,
+      "drained": 34
     },
     {
       "date": "2026-05-15",
       "peak": 58,
       "drawdown": 40,
-      "charged": 25
+      "charged": 25,
+      "drained": 40
     },
     {
       "date": "2026-05-16",
       "peak": 60,
       "drawdown": 41,
-      "charged": 40
+      "charged": 40,
+      "drained": 43
     },
     {
       "date": "2026-05-17",
       "peak": 74,
       "drawdown": 45,
-      "charged": 57
+      "charged": 57,
+      "drained": 47
     },
     {
       "date": "2026-05-18",
       "peak": 74,
       "drawdown": 61,
-      "charged": 45
+      "charged": 45,
+      "drained": 61
     },
     {
       "date": "2026-05-19",
       "peak": 52,
       "drawdown": 41,
-      "charged": 47
+      "charged": 47,
+      "drained": 41
     },
     {
       "date": "2026-05-20",
       "peak": 60,
       "drawdown": 35,
-      "charged": 51
+      "charged": 51,
+      "drained": 41
     },
     {
       "date": "2026-05-21",
       "peak": 93,
       "drawdown": 61,
-      "charged": 66
+      "charged": 66,
+      "drained": 61
     },
     {
       "date": "2026-05-22",
       "peak": 55,
       "drawdown": 25,
-      "charged": 40
+      "charged": 40,
+      "drained": 36
     },
     {
       "date": "2026-05-23",
       "peak": 69,
       "drawdown": 24,
-      "charged": 42
+      "charged": 42,
+      "drained": 33
     },
     {
       "date": "2026-05-24",
       "peak": 93,
       "drawdown": 52,
-      "charged": 52
+      "charged": 52,
+      "drained": 54
     },
     {
       "date": "2026-05-25",
       "peak": 66,
       "drawdown": 47,
-      "charged": 27
+      "charged": 27,
+      "drained": 47
     },
     {
       "date": "2026-05-26",
       "peak": 48,
       "drawdown": 38,
-      "charged": 28
+      "charged": 28,
+      "drained": 40
     },
     {
       "date": "2026-05-27",
       "peak": 70,
       "drawdown": 40,
-      "charged": 62
+      "charged": 62,
+      "drained": 46
     },
     {
       "date": "2026-05-28",
       "peak": 63,
       "drawdown": 34,
-      "charged": 40
+      "charged": 40,
+      "drained": 36
     },
     {
       "date": "2026-05-29",
       "peak": 54,
       "drawdown": 41,
-      "charged": 18
+      "charged": 18,
+      "drained": 41
     },
     {
       "date": "2026-05-30",
       "peak": 56,
       "drawdown": 44,
-      "charged": 44
+      "charged": 44,
+      "drained": 45
     },
     {
       "date": "2026-05-31",
       "peak": 27,
       "drawdown": 16,
-      "charged": 23
+      "charged": 23,
+      "drained": 23
     },
     {
       "date": "2026-06-01",
       "peak": 43,
       "drawdown": 0,
-      "charged": 56
+      "charged": 56,
+      "drained": 24
     },
     {
       "date": "2026-06-02",
       "peak": 63,
       "drawdown": 49,
-      "charged": 26
+      "charged": 26,
+      "drained": 49
     },
     {
       "date": "2026-06-03",
       "peak": 57,
       "drawdown": 50,
-      "charged": 37
+      "charged": 37,
+      "drained": 50
     },
     {
       "date": "2026-06-04",
       "peak": 36,
       "drawdown": 31,
-      "charged": 32
+      "charged": 32,
+      "drained": 31
     },
     {
       "date": "2026-06-05",
       "peak": 38,
       "drawdown": 29,
-      "charged": 33
+      "charged": 33,
+      "drained": 29
     },
     {
       "date": "2026-06-06",
       "peak": 43,
       "drawdown": 31,
-      "charged": 39
+      "charged": 39,
+      "drained": 34
     },
     {
       "date": "2026-06-07",
       "peak": 46,
       "drawdown": 40,
-      "charged": 42
+      "charged": 42,
+      "drained": 40
     },
     {
       "date": "2026-06-08",
       "peak": 92,
       "drawdown": 51,
-      "charged": 88
+      "charged": 88,
+      "drained": 53
     },
     {
       "date": "2026-06-09",
       "peak": 100,
       "drawdown": 72,
-      "charged": 49
+      "charged": 49,
+      "drained": 72
     },
     {
       "date": "2026-06-10",
       "peak": 86,
       "drawdown": 57,
-      "charged": 56
+      "charged": 56,
+      "drained": 57
     },
     {
       "date": "2026-06-11",
       "peak": 70,
       "drawdown": 51,
-      "charged": 46
+      "charged": 46,
+      "drained": 51
     },
     {
       "date": "2026-06-12",
       "peak": 55,
       "drawdown": 45,
-      "charged": 33
+      "charged": 33,
+      "drained": 45
     },
     {
       "date": "2026-06-13",
       "peak": 53,
       "drawdown": 30,
-      "charged": 48
+      "charged": 48,
+      "drained": 35
     },
     {
       "date": "2026-06-14",
       "peak": 81,
       "drawdown": 45,
-      "charged": 59
+      "charged": 59,
+      "drained": 48
     },
     {
       "date": "2026-06-15",
       "peak": 90,
       "drawdown": 57,
-      "charged": 60
+      "charged": 60,
+      "drained": 57
     },
     {
       "date": "2026-06-16",
       "peak": 67,
       "drawdown": 39,
-      "charged": 28
+      "charged": 28,
+      "drained": 39
     },
     {
       "date": "2026-06-17",
       "peak": 93,
       "drawdown": 52,
-      "charged": 74
+      "charged": 74,
+      "drained": 57
     },
     {
       "date": "2026-06-18",
       "peak": 67,
       "drawdown": 32,
-      "charged": 35
+      "charged": 35,
+      "drained": 35
     },
     {
       "date": "2026-06-19",
       "peak": 85,
       "drawdown": 69,
-      "charged": 47
+      "charged": 47,
+      "drained": 69
     },
     {
       "date": "2026-06-20",
       "peak": 81,
       "drawdown": 40,
-      "charged": 63
+      "charged": 63,
+      "drained": 43
     },
     {
       "date": "2026-06-21",
       "peak": 80,
       "drawdown": 46,
-      "charged": 49
+      "charged": 49,
+      "drained": 51
     },
     {
       "date": "2026-06-22",
       "peak": 81,
       "drawdown": 33,
-      "charged": 53
+      "charged": 53,
+      "drained": 41
     },
     {
       "date": "2026-06-23",
       "peak": 92,
       "drawdown": 66,
-      "charged": 45
+      "charged": 45,
+      "drained": 66
     },
     {
       "date": "2026-06-24",
       "peak": 74,
       "drawdown": 26,
-      "charged": 53
+      "charged": 53,
+      "drained": 36
     },
     {
       "date": "2026-06-25",
       "peak": 72,
       "drawdown": 43,
-      "charged": 27
+      "charged": 27,
+      "drained": 48
     },
     {
       "date": "2026-06-26",
       "peak": 52,
       "drawdown": 25,
-      "charged": 34
+      "charged": 34,
+      "drained": 29
     },
     {
       "date": "2026-06-27",
       "peak": 94,
       "drawdown": 63,
-      "charged": 67
+      "charged": 67,
+      "drained": 63
     },
     {
       "date": "2026-06-28",
       "peak": 87,
       "drawdown": 54,
-      "charged": 59
+      "charged": 59,
+      "drained": 59
     },
     {
       "date": "2026-06-29",
       "peak": 78,
       "drawdown": 49,
-      "charged": 46
+      "charged": 46,
+      "drained": 55
     },
     {
       "date": "2026-06-30",
       "peak": 74,
       "drawdown": 42,
-      "charged": 57
+      "charged": 57,
+      "drained": 50
     },
     {
       "date": "2026-07-01",
       "peak": 64,
       "drawdown": 36,
-      "charged": 39
+      "charged": 39,
+      "drained": 41
     },
     {
       "date": "2026-07-02",
       "peak": 91,
       "drawdown": 44,
-      "charged": 68
+      "charged": 68,
+      "drained": 53
     },
     {
       "date": "2026-07-03",
       "peak": 83,
       "drawdown": 58,
-      "charged": 44
+      "charged": 44,
+      "drained": 64
     },
     {
       "date": "2026-07-04",
       "peak": 82,
       "drawdown": 50,
-      "charged": 59
+      "charged": 59,
+      "drained": 53
     },
     {
       "date": "2026-07-05",
       "peak": 84,
       "drawdown": 39,
-      "charged": 60
+      "charged": 60,
+      "drained": 47
     },
     {
       "date": "2026-07-06",
       "peak": 88,
       "drawdown": 44,
-      "charged": 44
+      "charged": 44,
+      "drained": 48
     },
     {
       "date": "2026-07-07",
       "peak": 87,
       "drawdown": 57,
-      "charged": 49
+      "charged": 49,
+      "drained": 61
     },
     {
       "date": "2026-07-08",
       "peak": 87,
       "drawdown": 58,
-      "charged": 55
+      "charged": 55,
+      "drained": 58
     },
     {
       "date": "2026-07-09",
       "peak": 60,
       "drawdown": 24,
-      "charged": 41
+      "charged": 41,
+      "drained": 26
     },
     {
       "date": "2026-07-10",
       "peak": 97,
       "drawdown": 70,
-      "charged": 57
+      "charged": 57,
+      "drained": 70
     },
     {
       "date": "2026-07-11",
       "peak": 68,
       "drawdown": 45,
-      "charged": 37
+      "charged": 37,
+      "drained": 45
     },
     {
       "date": "2026-07-12",
       "peak": 74,
       "drawdown": 52,
-      "charged": 70
+      "charged": 70,
+      "drained": 52
     },
     {
       "date": "2026-07-13",
       "peak": 96,
       "drawdown": 56,
-      "charged": 72
+      "charged": 72,
+      "drained": 61
     },
     {
       "date": "2026-07-14",
       "peak": 95,
       "drawdown": 62,
-      "charged": 54
+      "charged": 54,
+      "drained": 62
     },
     {
       "date": "2026-07-15",
       "peak": 100,
       "drawdown": 71,
-      "charged": 56
+      "charged": 56,
+      "drained": 71
     },
     {
       "date": "2026-07-16",
       "peak": 59,
       "drawdown": 28,
-      "charged": 44
+      "charged": 44,
+      "drained": 36
     },
     {
       "date": "2026-07-17",
       "peak": 73,
       "drawdown": 33,
-      "charged": 57
+      "charged": 57,
+      "drained": 44
     },
     {
       "date": "2026-07-18",
       "peak": 81,
       "drawdown": 56,
-      "charged": 33
+      "charged": 33,
+      "drained": 58
     },
     {
       "date": "2026-07-19",
       "peak": 73,
       "drawdown": 41,
-      "charged": 57
+      "charged": 57,
+      "drained": 41
     },
     {
       "date": "2026-07-20",
       "peak": 78,
       "drawdown": 46,
-      "charged": 43
+      "charged": 43,
+      "drained": 49
     },
     {
       "date": "2026-07-21",
       "peak": 83,
       "drawdown": 56,
-      "charged": 51
+      "charged": 51,
+      "drained": 56
     },
     {
       "date": "2026-07-22",
       "peak": 88,
       "drawdown": 56,
-      "charged": 57
+      "charged": 57,
+      "drained": 56
     },
     {
       "date": "2026-07-23",
       "peak": 79,
       "drawdown": 33,
-      "charged": 57
+      "charged": 57,
+      "drained": 40
     },
     {
       "date": "2026-07-24",
       "peak": 87,
       "drawdown": 59,
-      "charged": 49
+      "charged": 49,
+      "drained": 63
     },
     {
       "date": "2026-07-25",
       "peak": 95,
       "drawdown": 57,
-      "charged": 66
+      "charged": 66,
+      "drained": 57
     },
     {
       "date": "2026-07-26",
       "peak": 87,
       "drawdown": 55,
-      "charged": 52
+      "charged": 52,
+      "drained": 57
     },
     {
       "date": "2026-07-27",
       "peak": 91,
       "drawdown": 40,
-      "charged": 59
+      "charged": 59,
+      "drained": 42
     },
     {
       "date": "2026-07-28",
       "peak": 92,
       "drawdown": 63,
-      "charged": 44
+      "charged": 44,
+      "drained": 63
     },
     {
       "date": "2026-07-29",
       "peak": 87,
       "drawdown": 58,
-      "charged": 48
+      "charged": 48,
+      "drained": 58
     },
     {
       "date": "2026-07-30",
       "peak": 76,
       "drawdown": 53,
-      "charged": 55
+      "charged": 55,
+      "drained": 56
     },
     {
       "date": "2026-07-31",
       "peak": 71,
       "drawdown": 52,
-      "charged": 46
+      "charged": 46,
+      "drained": 52
     },
     {
       "date": "2026-08-01",
       "peak": 66,
       "drawdown": 39,
-      "charged": 56
+      "charged": 56,
+      "drained": 42
     },
     {
       "date": "2026-08-02",
       "peak": 88,
       "drawdown": 53,
-      "charged": 57
+      "charged": 57,
+      "drained": 57
     },
     {
       "date": "2026-08-03",
       "peak": 73,
       "drawdown": 43,
-      "charged": 36
+      "charged": 36,
+      "drained": 43
     },
     {
       "date": "2026-08-04",
       "peak": 82,
       "drawdown": 53,
-      "charged": 58
+      "charged": 58,
+      "drained": 53
     },
     {
       "date": "2026-08-05",
       "peak": 96,
       "drawdown": 58,
-      "charged": 61
+      "charged": 61,
+      "drained": 58
     },
     {
       "date": "2026-08-06",
       "peak": 69,
       "drawdown": 42,
-      "charged": 37
+      "charged": 37,
+      "drained": 42
     },
     {
       "date": "2026-08-07",
       "peak": 78,
       "drawdown": 46,
-      "charged": 47
+      "charged": 47,
+      "drained": 46
     },
     {
       "date": "2026-08-08",
       "peak": 90,
       "drawdown": 71,
-      "charged": 62
+      "charged": 62,
+      "drained": 20
     },
     {
       "date": "2026-08-09",
       "peak": 84,
       "drawdown": 67,
-      "charged": 61
+      "charged": 61,
+      "drained": 67
     },
     {
       "date": "2026-08-10",
       "peak": 56,
       "drawdown": 19,
-      "charged": 49
+      "charged": 49,
+      "drained": 24
     },
     {
       "date": "2026-08-11",
       "peak": 77,
       "drawdown": 54,
-      "charged": 43
+      "charged": 43,
+      "drained": 56
     },
     {
       "date": "2026-08-12",
       "peak": 90,
       "drawdown": 63,
-      "charged": 60
+      "charged": 60,
+      "drained": 65
     },
     {
       "date": "2026-08-13",
       "peak": 63,
       "drawdown": 35,
-      "charged": 47
+      "charged": 47,
+      "drained": 36
     },
     {
       "date": "2026-08-14",
       "peak": 78,
       "drawdown": 43,
-      "charged": 46
+      "charged": 46,
+      "drained": 47
     },
     {
       "date": "2026-08-15",
       "peak": 73,
       "drawdown": 52,
-      "charged": 35
+      "charged": 35,
+      "drained": 52
     },
     {
       "date": "2026-08-16",
       "peak": 81,
       "drawdown": 34,
-      "charged": 77
+      "charged": 77,
+      "drained": 46
     },
     {
       "date": "2026-08-17",
       "peak": 99,
       "drawdown": 60,
-      "charged": 55
+      "charged": 55,
+      "drained": 62
     },
     {
       "date": "2026-08-18",
       "peak": 82,
       "drawdown": 47,
-      "charged": 56
+      "charged": 56,
+      "drained": 43
     },
     {
       "date": "2026-08-19",
       "peak": 68,
       "drawdown": 31,
-      "charged": 39
+      "charged": 39,
+      "drained": 38
     },
     {
       "date": "2026-08-20",
       "peak": 73,
       "drawdown": 39,
-      "charged": 37
+      "charged": 37,
+      "drained": 41
     },
     {
       "date": "2026-08-21",
       "peak": 100,
       "drawdown": 72,
-      "charged": 56
+      "charged": 56,
+      "drained": 72
     },
     {
       "date": "2026-08-22",
       "peak": 53,
       "drawdown": 33,
-      "charged": 28
+      "charged": 28,
+      "drained": 36
     },
     {
       "date": "2026-08-23",
       "peak": 54,
       "drawdown": 28,
-      "charged": 39
+      "charged": 39,
+      "drained": 28
     },
     {
       "date": "2026-08-24",
       "peak": 89,
       "drawdown": 52,
-      "charged": 65
+      "charged": 65,
+      "drained": 52
     },
     {
       "date": "2026-08-25",
       "peak": 84,
       "drawdown": 72,
-      "charged": 42
+      "charged": 42,
+      "drained": 72
     },
     {
       "date": "2026-08-26",
       "peak": 30,
       "drawdown": 25,
-      "charged": 16
+      "charged": 16,
+      "drained": 25
     },
     {
       "date": "2026-08-27",
       "peak": 20,
       "drawdown": 15,
-      "charged": 15
+      "charged": 15,
+      "drained": 15
     },
     {
       "date": "2026-08-28",
       "peak": 26,
       "drawdown": 21,
-      "charged": 21
+      "charged": 21,
+      "drained": 21
     },
     {
       "date": "2026-08-29",
       "peak": 27,
       "drawdown": 17,
-      "charged": 29
+      "charged": 29,
+      "drained": 19
     },
     {
       "date": "2026-08-30",
       "peak": 36,
       "drawdown": 30,
-      "charged": 29
+      "charged": 29,
+      "drained": 30
     },
     {
       "date": "2026-08-31",
       "peak": 61,
       "drawdown": 49,
-      "charged": 49
+      "charged": 49,
+      "drained": 49
     },
     {
       "date": "2026-09-01",
       "peak": 44,
       "drawdown": 39,
-      "charged": 36
+      "charged": 36,
+      "drained": 40
     },
     {
       "date": "2026-09-02",
       "peak": 52,
       "drawdown": 25,
-      "charged": 47
+      "charged": 47,
+      "drained": 27
     },
     {
       "date": "2026-09-03",
       "peak": 74,
       "drawdown": 49,
-      "charged": 54
+      "charged": 54,
+      "drained": 49
     },
     {
       "date": "2026-09-04",
       "peak": 68,
       "drawdown": 52,
-      "charged": 38
+      "charged": 38,
+      "drained": 52
     },
     {
       "date": "2026-09-05",
       "peak": 56,
       "drawdown": 39,
-      "charged": 44
+      "charged": 44,
+      "drained": 41
     },
     {
       "date": "2026-09-06",
       "peak": 91,
       "drawdown": 62,
-      "charged": 66
+      "charged": 66,
+      "drained": 62
     },
     {
       "date": "2026-09-07",
       "peak": 60,
       "drawdown": 24,
-      "charged": 44
+      "charged": 44,
+      "drained": 28
     },
     {
       "date": "2026-09-08",
       "peak": 87,
       "drawdown": 67,
-      "charged": 47
+      "charged": 47,
+      "drained": 67
     },
     {
       "date": "2026-09-09",
       "peak": 63,
       "drawdown": 38,
-      "charged": 44
+      "charged": 44,
+      "drained": 44
     },
     {
       "date": "2026-09-10",
       "peak": 60,
       "drawdown": 36,
-      "charged": 49
+      "charged": 49,
+      "drained": 41
     },
     {
       "date": "2026-09-11",
       "peak": 64,
       "drawdown": 45,
-      "charged": 42
+      "charged": 42,
+      "drained": 49
     },
     {
       "date": "2026-09-12",
       "peak": 66,
       "drawdown": 36,
-      "charged": 56
+      "charged": 56,
+      "drained": 36
     },
     {
       "date": "2026-09-13",
       "peak": 89,
       "drawdown": 60,
-      "charged": 56
+      "charged": 56,
+      "drained": 60
     },
     {
       "date": "2026-09-14",
       "peak": 83,
       "drawdown": 33,
-      "charged": 56
+      "charged": 56,
+      "drained": 38
     },
     {
       "date": "2026-09-15",
       "peak": 87,
       "drawdown": 73,
-      "charged": 29
+      "charged": 29,
+      "drained": 73
     },
     {
       "date": "2026-09-16",
       "peak": 56,
       "drawdown": 25,
-      "charged": 60
+      "charged": 60,
+      "drained": 32
     },
     {
       "date": "2026-09-17",
       "peak": 66,
       "drawdown": 41,
-      "charged": 33
+      "charged": 33,
+      "drained": 43
     },
     {
       "date": "2026-09-18",
       "peak": 86,
       "drawdown": 56,
-      "charged": 56
+      "charged": 56,
+      "drained": 56
     },
     {
       "date": "2026-09-19",
       "peak": 73,
       "drawdown": 40,
-      "charged": 50
+      "charged": 50,
+      "drained": 44
     },
     {
       "date": "2026-09-20",
       "peak": 96,
       "drawdown": 57,
-      "charged": 63
+      "charged": 63,
+      "drained": 61
     },
     {
       "date": "2026-09-21",
       "peak": 94,
       "drawdown": 58,
-      "charged": 60
+      "charged": 60,
+      "drained": 60
     },
     {
       "date": "2026-09-22",
       "peak": 87,
       "drawdown": 52,
-      "charged": 50
+      "charged": 50,
+      "drained": 54
     },
     {
       "date": "2026-09-23",
       "peak": 66,
       "drawdown": 39,
-      "charged": 34
+      "charged": 34,
+      "drained": 48
     },
     {
       "date": "2026-09-24",
       "peak": 62,
       "drawdown": 43,
-      "charged": 41
+      "charged": 41,
+      "drained": 45
     },
     {
       "date": "2026-09-25",
       "peak": 58,
       "drawdown": 35,
-      "charged": 44
+      "charged": 44,
+      "drained": 44
     },
     {
       "date": "2026-09-26",
       "peak": 79,
       "drawdown": 55,
-      "charged": 64
+      "charged": 64,
+      "drained": 62
     },
     {
       "date": "2026-09-27",
       "peak": 60,
       "drawdown": 28,
-      "charged": 49
+      "charged": 49,
+      "drained": 35
     },
     {
       "date": "2026-09-28",
       "peak": 97,
       "drawdown": 56,
-      "charged": 66
+      "charged": 66,
+      "drained": 59
     },
     {
       "date": "2026-09-29",
       "peak": 87,
       "drawdown": 49,
-      "charged": 46
+      "charged": 46,
+      "drained": 56
     },
     {
       "date": "2026-09-30",
       "peak": 58,
       "drawdown": 25,
-      "charged": 45
+      "charged": 45,
+      "drained": 41
     },
     {
       "date": "2026-10-01",
       "peak": 82,
       "drawdown": 61,
-      "charged": 48
+      "charged": 48,
+      "drained": 63
     },
     {
       "date": "2026-10-02",
       "peak": 41,
       "drawdown": 27,
-      "charged": 14
+      "charged": 14,
+      "drained": 27
     },
     {
       "date": "2026-10-03",
       "peak": 74,
       "drawdown": 43,
-      "charged": 65
+      "charged": 65,
+      "drained": 45
     },
     {
       "date": "2026-10-04",
       "peak": 70,
       "drawdown": 46,
-      "charged": 45
+      "charged": 45,
+      "drained": 48
     },
     {
       "date": "2026-10-05",
       "peak": 89,
       "drawdown": 54,
-      "charged": 60
+      "charged": 60,
+      "drained": 54
     },
     {
       "date": "2026-10-06",
       "peak": 83,
       "drawdown": 65,
-      "charged": 50
+      "charged": 50,
+      "drained": 67
     },
     {
       "date": "2026-10-07",
       "peak": 62,
       "drawdown": 43,
-      "charged": 43
+      "charged": 43,
+      "drained": 45
     },
     {
       "date": "2026-10-08",
       "peak": 50,
       "drawdown": 23,
-      "charged": 47
+      "charged": 47,
+      "drained": 32
     },
     {
       "date": "2026-10-09",
       "peak": 76,
       "drawdown": 57,
-      "charged": 50
+      "charged": 50,
+      "drained": 57
     },
     {
       "date": "2026-10-10",
       "peak": 56,
       "drawdown": 24,
-      "charged": 47
+      "charged": 47,
+      "drained": 39
     },
     {
       "date": "2026-10-11",
       "peak": 80,
       "drawdown": 47,
-      "charged": 55
+      "charged": 55,
+      "drained": 49
     },
     {
       "date": "2026-10-12",
       "peak": 88,
       "drawdown": 64,
-      "charged": 58
+      "charged": 58,
+      "drained": 64
     },
     {
       "date": "2026-10-13",
       "peak": 71,
       "drawdown": 46,
-      "charged": 59
+      "charged": 59,
+      "drained": 49
     },
     {
       "date": "2026-10-14",
       "peak": 72,
       "drawdown": 28,
-      "charged": 53
+      "charged": 53,
+      "drained": 32
     },
     {
       "date": "2026-10-15",
       "peak": 84,
       "drawdown": 50,
-      "charged": 36
+      "charged": 36,
+      "drained": 50
     },
     {
       "date": "2026-10-16",
       "peak": 69,
       "drawdown": 42,
-      "charged": 44
+      "charged": 44,
+      "drained": 49
     },
     {
       "date": "2026-10-17",
       "peak": 84,
       "drawdown": 57,
-      "charged": 58
+      "charged": 58,
+      "drained": 59
     },
     {
       "date": "2026-10-18",
       "peak": 62,
       "drawdown": 42,
-      "charged": 35
+      "charged": 35,
+      "drained": 43
     },
     {
       "date": "2026-10-19",
       "peak": 72,
       "drawdown": 27,
-      "charged": 60
+      "charged": 60,
+      "drained": 36
     },
     {
       "date": "2026-10-20",
       "peak": 80,
       "drawdown": 57,
-      "charged": 39
+      "charged": 39,
+      "drained": 57
     },
     {
       "date": "2026-10-21",
       "peak": 90,
       "drawdown": 56,
-      "charged": 60
+      "charged": 60,
+      "drained": 58
     },
     {
       "date": "2026-10-22",
       "peak": 60,
       "drawdown": 33,
-      "charged": 33
+      "charged": 33,
+      "drained": 41
     },
     {
       "date": "2026-10-23",
       "peak": 59,
       "drawdown": 42,
-      "charged": 42
+      "charged": 42,
+      "drained": 45
     },
     {
       "date": "2026-10-24",
       "peak": 77,
       "drawdown": 49,
-      "charged": 62
+      "charged": 62,
+      "drained": 49
     },
     {
       "date": "2026-10-25",
       "peak": 79,
       "drawdown": 42,
-      "charged": 52
+      "charged": 52,
+      "drained": 46
     },
     {
       "date": "2026-10-26",
       "peak": 78,
       "drawdown": 44,
-      "charged": 48
+      "charged": 48,
+      "drained": 46
     },
     {
       "date": "2026-10-27",
       "peak": 93,
       "drawdown": 54,
-      "charged": 53
+      "charged": 53,
+      "drained": 58
     },
     {
       "date": "2026-10-28",
       "peak": 100,
       "drawdown": 68,
-      "charged": 62
+      "charged": 62,
+      "drained": 71
     },
     {
       "date": "2026-10-29",
       "peak": 66,
       "drawdown": 29,
-      "charged": 48
+      "charged": 48,
+      "drained": 38
     },
     {
       "date": "2026-10-30",
       "peak": 80,
       "drawdown": 42,
-      "charged": 50
+      "charged": 50,
+      "drained": 46
     },
     {
       "date": "2026-10-31",
       "peak": 90,
       "drawdown": 54,
-      "charged": 47
+      "charged": 47,
+      "drained": 58
     },
     {
       "date": "2026-11-01",
       "peak": 76,
       "drawdown": 58,
-      "charged": 48
+      "charged": 48,
+      "drained": 59
     },
     {
       "date": "2026-11-02",
       "peak": 63,
       "drawdown": 15,
-      "charged": 45
+      "charged": 45,
+      "drained": 18
     },
     {
       "date": "2026-11-03",
       "peak": 89,
       "drawdown": 67,
-      "charged": 43
+      "charged": 43,
+      "drained": 67
     },
     {
       "date": "2026-11-04",
       "peak": 70,
       "drawdown": 41,
-      "charged": 47
+      "charged": 47,
+      "drained": 43
     },
     {
       "date": "2026-11-05",
       "peak": 87,
       "drawdown": 55,
-      "charged": 56
+      "charged": 56,
+      "drained": 58
     },
     {
       "date": "2026-11-06",
       "peak": 63,
       "drawdown": 55,
-      "charged": 37
+      "charged": 37,
+      "drained": 59
     },
     {
       "date": "2026-11-07",
       "peak": 55,
       "drawdown": 38,
-      "charged": 48
+      "charged": 48,
+      "drained": 38
     },
     {
       "date": "2026-11-08",
       "peak": 44,
       "drawdown": 39,
-      "charged": 30
+      "charged": 30,
+      "drained": 39
     },
     {
       "date": "2026-11-09",
       "peak": 36,
       "drawdown": 0,
-      "charged": 32
+      "charged": 32,
+      "drained": 23
     },
     {
       "date": "2026-11-10",
       "peak": 56,
       "drawdown": 37,
-      "charged": 41
+      "charged": 41,
+      "drained": 37
     },
     {
       "date": "2026-11-11",
       "peak": 78,
       "drawdown": 43,
-      "charged": 61
+      "charged": 61,
+      "drained": 48
     },
     {
       "date": "2026-11-12",
       "peak": 59,
       "drawdown": 28,
-      "charged": 41
+      "charged": 41,
+      "drained": 37
     },
     {
       "date": "2026-11-13",
       "peak": 62,
       "drawdown": 47,
-      "charged": 23
+      "charged": 23,
+      "drained": 47
     },
     {
       "date": "2026-11-14",
       "peak": 50,
       "drawdown": 23,
-      "charged": 35
+      "charged": 35,
+      "drained": 23
     },
     {
       "date": "2026-11-15",
       "peak": 88,
       "drawdown": 48,
-      "charged": 74
+      "charged": 74,
+      "drained": 50
     },
     {
       "date": "2026-11-16",
       "peak": 83,
       "drawdown": 52,
-      "charged": 36
+      "charged": 36,
+      "drained": 52
     },
     {
       "date": "2026-11-17",
       "peak": 57,
       "drawdown": 47,
-      "charged": 23
+      "charged": 23,
+      "drained": 48
     },
     {
       "date": "2026-11-18",
       "peak": 61,
       "drawdown": 30,
-      "charged": 62
+      "charged": 62,
+      "drained": 36
     },
     {
       "date": "2026-11-19",
       "peak": 69,
       "drawdown": 35,
-      "charged": 37
+      "charged": 37,
+      "drained": 37
     },
     {
       "date": "2026-11-20",
       "peak": 71,
       "drawdown": 48,
-      "charged": 35
+      "charged": 35,
+      "drained": 48
     },
     {
       "date": "2026-11-21",
       "peak": 46,
       "drawdown": 39,
-      "charged": 27
+      "charged": 27,
+      "drained": 39
     },
     {
       "date": "2026-11-22",
       "peak": 78,
       "drawdown": 54,
-      "charged": 71
+      "charged": 71,
+      "drained": 54
     },
     {
       "date": "2026-11-23",
       "peak": 72,
       "drawdown": 37,
-      "charged": 48
+      "charged": 48,
+      "drained": 37
     },
     {
       "date": "2026-11-24",
@@ -11143,9 +11474,16 @@
     {
       "date": "2026-11-29",
       "peak": 84,
-      "drawdown": 18,
-      "charged": 48,
-      "drained": 18
+      "drawdown": 36,
+      "charged": 61,
+      "drained": 46
+    },
+    {
+      "date": "2026-11-30",
+      "peak": 65,
+      "drawdown": 0,
+      "charged": 13,
+      "drained": 0
     }
   ],
   "trainingLoad": [
@@ -11940,13 +12278,21 @@
       "tunnelMax": 988,
       "status": "Maintaining",
       "fitnessTrend": "Stable"
+    },
+    {
+      "date": "2026-11-30",
+      "load": 666,
+      "tunnelMin": 446,
+      "tunnelMax": 988,
+      "status": "Maintaining",
+      "fitnessTrend": "Stable"
     }
   ],
   "racePredictions": {
     "5k": "19:32",
     "10k": "41:20",
-    "half": "1:35:43",
-    "marathon": "3:42:58"
+    "half": "1:35:45",
+    "marathon": "3:43:00"
   },
   "racePredictionHistory": [
     {
@@ -16827,7 +17173,14 @@
       "time10K": 2480,
       "timeHalfMarathon": 5743,
       "timeMarathon": 13378
+    },
+    {
+      "date": "2026-11-30",
+      "time5K": 1172,
+      "time10K": 2480,
+      "timeHalfMarathon": 5745,
+      "timeMarathon": 13380
     }
   ],
-  "syncedAt": "2026-11-29T17:53:26-06:00"
+  "syncedAt": "2026-11-30T06:16:29-06:00"
 }
