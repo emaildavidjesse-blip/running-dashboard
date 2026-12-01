@@ -6597,6 +6597,10 @@
     {
       "date": "2026-11-30",
       "rhr": 52
+    },
+    {
+      "date": "2026-12-01",
+      "rhr": 57
     }
   ],
   "bodyBattery": [
@@ -11489,9 +11493,16 @@
     {
       "date": "2026-11-30",
       "peak": 87,
-      "drawdown": 17,
-      "charged": 35,
-      "drained": 17
+      "drawdown": 44,
+      "charged": 54,
+      "drained": 47
+    },
+    {
+      "date": "2026-12-01",
+      "peak": 61,
+      "drawdown": 0,
+      "charged": 3,
+      "drained": 1
     }
   ],
   "trainingLoad": [
@@ -12299,8 +12310,8 @@
   "racePredictions": {
     "5k": "19:32",
     "10k": "41:18",
-    "half": "1:35:41",
-    "marathon": "3:42:55"
+    "half": "1:35:42",
+    "marathon": "3:42:58"
   },
   "racePredictionHistory": [
     {
@@ -17188,7 +17199,14 @@
       "time10K": 2478,
       "timeHalfMarathon": 5741,
       "timeMarathon": 13375
+    },
+    {
+      "date": "2026-12-01",
+      "time5K": 1172,
+      "time10K": 2478,
+      "timeHalfMarathon": 5742,
+      "timeMarathon": 13378
     }
   ],
-  "syncedAt": "2026-11-30T08:56:49-06:00"
+  "syncedAt": "2026-12-01T06:21:35-06:00"
 }
