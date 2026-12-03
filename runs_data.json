@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-03",
+      "miles": 3.11,
+      "pace": 9.67,
+      "hr": 131,
+      "title": "Wilmette - Recovery",
+      "soccer": false
+    },
+    {
       "date": "2026-12-02",
       "miles": 4.87,
       "pace": 8.62,
@@ -6629,7 +6637,7 @@
     },
     {
       "date": "2026-12-03",
-      "rhr": 57
+      "rhr": 54
     }
   ],
   "bodyBattery": [
@@ -11542,10 +11550,10 @@
     },
     {
       "date": "2026-12-03",
-      "peak": 66,
-      "drawdown": 0,
-      "charged": 14,
-      "drained": 0
+      "peak": 90,
+      "drawdown": 11,
+      "charged": 38,
+      "drained": 11
     }
   ],
   "trainingLoad": [
@@ -17265,5 +17273,5 @@
       "timeMarathon": 13356
     }
   ],
-  "syncedAt": "2026-12-03T06:35:52-06:00"
+  "syncedAt": "2026-12-03T07:23:56-06:00"
 }
