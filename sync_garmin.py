@@ -70,10 +70,14 @@ def _check_and_arm_oauth2():
         )
 
     days_left = (oauth2.expires_at - now) / 86400
-    if days_left < 7:
+    # Garmin's access token only lasts ~1 day and refresh_token.py renews it before
+    # every sync, so a freshly refreshed token always has well over 6 hours left.
+    # Warn only when that did not happen (refresh failed or was skipped).
+    if days_left < 0.25:
         print(
-            f'WARNING: Garmin token expires {expires_str} ({days_left:.1f} days) '
-            '— run export_tokens.py soon to avoid sync failures'
+            f'WARNING: Garmin token expires {expires_str} ({days_left:.2f} days) and was not '
+            'refreshed — check refresh_token.py output above; if it keeps failing, run '
+            'export_tokens.py (does a fresh login)'
         )
     else:
         print(f'Token valid until {expires_str} ({days_left:.1f} days remaining)')
