@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-05",
+      "miles": 7.25,
+      "pace": 8.28,
+      "hr": 139,
+      "title": "Wilmette Running",
+      "soccer": false
+    },
+    {
       "date": "2026-12-03",
       "miles": 3.11,
       "pace": 9.67,
@@ -3825,7 +3833,7 @@
       "fitnessAge": 20
     },
     {
-      "date": "2026-12-02",
+      "date": "2026-12-05",
       "vo2max": 54.0,
       "fitnessAge": 20
     }
@@ -6637,7 +6645,15 @@
     },
     {
       "date": "2026-12-03",
-      "rhr": 54
+      "rhr": 53
+    },
+    {
+      "date": "2026-12-04",
+      "rhr": 51
+    },
+    {
+      "date": "2026-12-05",
+      "rhr": 51
     }
   ],
   "bodyBattery": [
@@ -11551,9 +11567,23 @@
     {
       "date": "2026-12-03",
       "peak": 90,
+      "drawdown": 47,
+      "charged": 53,
+      "drained": 54
+    },
+    {
+      "date": "2026-12-04",
+      "peak": 87,
       "drawdown": 42,
-      "charged": 38,
-      "drained": 42
+      "charged": 47,
+      "drained": 48
+    },
+    {
+      "date": "2026-12-05",
+      "peak": 93,
+      "drawdown": 25,
+      "charged": 42,
+      "drained": 25
     }
   ],
   "trainingLoad": [
@@ -12360,9 +12390,9 @@
   ],
   "racePredictions": {
     "5k": "19:30",
-    "10k": "41:17",
-    "half": "1:35:48",
-    "marathon": "3:42:36"
+    "10k": "41:25",
+    "half": "1:36:10",
+    "marathon": "3:42:31"
   },
   "racePredictionHistory": [
     {
@@ -17271,7 +17301,21 @@
       "time10K": 2477,
       "timeHalfMarathon": 5748,
       "timeMarathon": 13356
+    },
+    {
+      "date": "2026-12-04",
+      "time5K": 1170,
+      "time10K": 2481,
+      "timeHalfMarathon": 5758,
+      "timeMarathon": 13352
+    },
+    {
+      "date": "2026-12-05",
+      "time5K": 1170,
+      "time10K": 2485,
+      "timeHalfMarathon": 5770,
+      "timeMarathon": 13351
     }
   ],
-  "syncedAt": "2026-12-05T06:04:59-06:00"
+  "syncedAt": "2026-12-05T10:31:22-06:00"
 }
