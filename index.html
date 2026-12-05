@@ -224,6 +224,14 @@ const FROZEN_YEAR = null;</script>
 <div id="pane-drivers" class="tab-pane">
   <div class="sp">
     <div class="chart-card">
+      <h3>Where the Gain Came From — <span class="yp"></span> → <span class="yc"></span></h3>
+      <p class="chart-note" id="bridge-note"></p>
+      <canvas id="bridgeChart" height="200"></canvas>
+      <div class="mix-wrap" id="bridge-table" style="margin-top:14px"></div>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
       <h3>What's Driving the Miles — <span class="yp"></span> vs <span class="yc"></span></h3>
       <p class="chart-note">Run day = a day with a run (outdoor soccer excluded). Soccer day = outdoor soccer, both halves of a game combined. Miles are averaged per run day / per soccer day. Cardio = Garmin Cardio workouts (functional training, indoor soccer). Current month is cut at today; last year's same month is cut at the same date.</p>
       <div class="cards-grid" id="mix-cards"></div>
@@ -878,8 +886,106 @@ const FROZEN_YEAR = null;</script>
     });
   }
 
+  // ── Bridge: where did the extra miles come from? ─────────
+  // Total miles (runs + soccer) = run days × miles/run day + soccer days × miles/soccer day.
+  // Each factor's effect is measured at the midpoint of the two years (exact, order-free):
+  //   days effect = Δdays × avg(miles/day);  distance effect = Δ(miles/day) × avg(days).
+  // Extra run days are then split by what else happened that day.
+  function dayMaps(y, cap) {
+    const start = `${y}-01-01`, inP = d => d >= start && d <= cap;
+    const run = {}, soc = {};
+    runsFor(y).forEach(r => {
+      if (!r.date || !inP(r.date) || !(r.miles > 0)) return;
+      const t = r.soccer ? soc : run;
+      t[r.date] = (t[r.date] || 0) + r.miles;
+    });
+    const cardio = new Set(inYear(list('cardio'), y).map(c => c.date).filter(inP));
+    const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+    const rd = Object.keys(run);
+    const withCardio = rd.filter(d => cardio.has(d)).length;
+    const withSoccer = rd.filter(d => !cardio.has(d) && soc[d]).length;
+    return {
+      nRun: rd.length, nSoc: Object.keys(soc).length,
+      runMi: sum(run), socMi: sum(soc),
+      rc: withCardio, rs: withSoccer, ri: rd.length - withCardio - withSoccer,
+    };
+  }
+  function bridgeCalc(y) {
+    const py = y - 1;
+    if (!runsFor(y).length || !runsFor(py).length) return null;
+    const asOf = asOfFor(y);
+    const a = dayMaps(py, y === currentYear() ? sameDatePriorYear(asOf, py) : `${py}-12-31`);
+    const b = dayMaps(y, asOf);
+    const arA = a.nRun ? a.runMi / a.nRun : 0, arB = b.nRun ? b.runMi / b.nRun : 0;
+    const asA = a.nSoc ? a.socMi / a.nSoc : 0, asB = b.nSoc ? b.socMi / b.nSoc : 0;
+    const avgAr = (arA + arB) / 2, avgAs = (asA + asB) / 2;
+    const steps = [
+      { label: ['Run days', 'with cardio'],  v: (b.rc - a.rc) * avgAr, detail: `${a.rc} → ${b.rc} run days` },
+      { label: ['Run days', 'with soccer'],  v: (b.rs - a.rs) * avgAr, detail: `${a.rs} → ${b.rs} run days (no cardio)` },
+      { label: ['Run days', 'other'],        v: (b.ri - a.ri) * avgAr, detail: `${a.ri} → ${b.ri} run days` },
+      { label: ['Miles per', 'run day'],     v: (arB - arA) * (a.nRun + b.nRun) / 2, detail: `${arA.toFixed(2)} → ${arB.toFixed(2)} mi` },
+      { label: ['Soccer', 'days'],           v: (b.nSoc - a.nSoc) * avgAs, detail: `${a.nSoc} → ${b.nSoc} days` },
+      { label: ['Miles per', 'soccer day'],  v: (asB - asA) * (a.nSoc + b.nSoc) / 2, detail: `${asA.toFixed(2)} → ${asB.toFixed(2)} mi` },
+    ];
+    const t0 = a.runMi + a.socMi, t1 = b.runMi + b.socMi;
+    return { y, py, t0, t1, steps, a, b };
+  }
+  function initBridge() {
+    const br = bridgeCalc(selYear);
+    const cv = $('bridgeChart'), noteEl = $('bridge-note'), tbl = $('bridge-table');
+    if (!br) {
+      cv.style.display = 'none'; tbl.innerHTML = '';
+      noteEl.textContent = `Needs data for both ${selYear} and ${selYear - 1}.`;
+      return;
+    }
+    cv.style.display = '';
+    const { y, py, t0, t1, steps } = br, total = t1 - t0;
+    noteEl.textContent = `Total miles incl. soccer, Jan 1 – ${y === currentYear() ? 'today' : 'Dec 31'} in both years. ` +
+      `"Run days" = days with a run; cardio / soccer = a Garmin Cardio workout or outdoor soccer the same day. ` +
+      `Axis does not start at zero.`;
+    // floating bars
+    let level = t0; const labels = [String(py)], data = [[0, t0]], colors = [GREY + '99'], levels = [t0];
+    steps.forEach(st => {
+      const lo = Math.min(level, level + st.v), hi = Math.max(level, level + st.v);
+      labels.push(st.label); data.push([lo, hi]); colors.push(st.v >= 0 ? '#10b981cc' : '#ef4444cc');
+      level += st.v; levels.push(level);
+    });
+    labels.push(String(y)); data.push([0, t1]); colors.push(BLUE + 'cc'); levels.push(t1);
+    const lo = Math.min(...levels), hi = Math.max(...levels), pad_ = (hi - lo) * 0.25 || 10;
+    const ymin = Math.max(0, Math.floor((lo - pad_) / 10) * 10);
+    const vals = [t0, ...steps.map(s => s.v), t1];
+    mkChart('bridgeChart', {
+      type: 'bar',
+      data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 3, borderSkipped: false }] },
+      options: {
+        responsive: true, animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: item => {
+            const v = vals[item.dataIndex];
+            return item.dataIndex === 0 || item.dataIndex === vals.length - 1
+              ? `${v.toFixed(0)} mi` : `${signed(v, 1)} mi`;
+          } } },
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: TICK },
+          y: { grid: GRID, ticks: TICK, min: ymin, title: { display: true, text: 'Miles', color: '#64748b' } },
+        },
+      },
+    });
+    const pctOf = v => total ? Math.round(v / total * 100) + '%' : '—';
+    tbl.innerHTML = `<table class="mix-tbl"><thead><tr>
+        <th>Factor</th><th>${py} → ${y}</th><th>Miles</th><th>Share of gain</th></tr></thead><tbody>` +
+      steps.map(st => `<tr><td>${st.label.join(' ')}</td><td class="tnums" style="color:var(--grey)">${st.detail}</td>
+        <td class="tnums" style="color:${st.v >= 0 ? 'var(--green)' : 'var(--red)'}">${signed(st.v, 1)}</td>
+        <td class="tnums">${pctOf(st.v)}</td></tr>`).join('') +
+      `<tr class="tot"><td>Total</td><td class="tnums" style="color:var(--grey)">${t0.toFixed(0)} → ${t1.toFixed(0)} mi</td>
+        <td class="tnums">${signed(total, 1)}</td><td class="tnums">${total ? '100%' : '—'}</td></tr></tbody></table>`;
+  }
+
   function initMix() {
     const y = selYear, py = y - 1;
+    initBridge();
     const series = mixSeries(y);
     const ys = series.year;
 
