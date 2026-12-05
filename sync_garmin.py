@@ -33,6 +33,10 @@ def sync_years(today=None):
 def first_monday_on_or_after(d):
     return d + timedelta(days=(7 - d.weekday()) % 7)
 
+# Garmin "Cardio" workouts (functional workouts, indoor soccer, ...) — logged with
+# no distance. Stored separately so the dashboard can show cardio days.
+CARDIO_TYPE_KEYS = {'cardio', 'indoor_cardio', 'hiit'}
+
 RUNNING_TYPE_KEYS = {
     'running', 'indoor_running', 'trail_running',
     'treadmill_running', 'virtual_running', 'ultra_run',
@@ -155,7 +159,6 @@ def get_activities_by_date(start_date, end_date):
             'endDate': end_date,
             'start': str(start),
             'limit': str(limit),
-            'activityType': 'running',
         })
         if not page:
             break
@@ -207,6 +210,23 @@ def parse_activity(act):
         'hr': hr,
         'title': title,
         'soccer': soccer,
+    }
+
+
+def parse_cardio(act):
+    type_key = (act.get('activityType') or {}).get('typeKey', '').lower()
+    if type_key not in CARDIO_TYPE_KEYS:
+        return None
+    start_time = act.get('startTimeLocal', '')
+    if not start_time:
+        return None
+    hr_raw = act.get('averageHR')
+    return {
+        'id': act.get('activityId'),
+        'date': start_time[:10],
+        'minutes': round((act.get('duration') or 0) / 60.0, 1),
+        'hr': int(hr_raw) if hr_raw else None,
+        'title': act.get('activityName', ''),
     }
 
 
@@ -582,9 +602,20 @@ def main():
     # ── Activities ──
     new_runs_by_year = {y: [] for y in years}
     seen_ids = set()
+    new_cardio = []
+    type_tally = {}
 
     def add_activities(activities):
         for act in activities:
+            tk = (act.get('activityType') or {}).get('typeKey', '?').lower()
+            type_tally[tk] = type_tally.get(tk, 0) + 1
+            cardio = parse_cardio(act)
+            if cardio is not None:
+                cid = cardio.pop('id')
+                if ('c', cid) not in seen_ids:
+                    seen_ids.add(('c', cid))
+                    new_cardio.append(cardio)
+                continue
             parsed = parse_activity(act)
             if parsed is None or not parsed['date']:
                 continue
@@ -608,6 +639,21 @@ def main():
         print(f'  fetched {len(activities)} activities from Garmin ({runs_start} → {today})')
         add_activities(activities)
         result = merge_runs(existing, new_runs_by_year, runs_start)
+
+    # Cardio days: full sync replaces the list (unless Garmin returned none, in
+    # which case keep what we had); incremental drops the overlap window and re-adds.
+    print('  activity types seen: ' + ', '.join(f'{k}={v}' for k, v in sorted(type_tally.items())))
+    prev_cardio = previous.get('cardio', [])
+    if full_mode:
+        if new_cardio or not prev_cardio:
+            result['cardio'] = sorted(new_cardio, key=lambda c: c['date'])
+        else:
+            print('  WARNING: no cardio activities found (type keys: '
+                  + ', '.join(sorted(CARDIO_TYPE_KEYS)) + ') — keeping previously stored cardio')
+            result['cardio'] = prev_cardio
+    else:
+        kept = [c for c in prev_cardio if c['date'] < runs_start.isoformat()]
+        result['cardio'] = sorted(kept + new_cardio, key=lambda c: c['date'])
 
     # ── Other metrics ──
     # vo2max is always fully replaced (see fetch_vo2max docstring for why).
@@ -637,6 +683,7 @@ def main():
     elapsed = time.time() - started
     print(f'\nSaved to {DATA_FILE} ({elapsed:.1f}s):')
     print(f'  runs:        {run_total}  (' + ', '.join(f'{len(result[y])} in {y}' for y in ry) + ')')
+    print(f'  cardio:      {len(result["cardio"])} activities')
     print(f'  vo2max:      {len(result["vo2max"])} weekly readings')
     print(f'  rhr:         {len(result["rhr"])} daily readings')
     print(f'  bodyBattery:  {len(result["bodyBattery"])} daily readings')

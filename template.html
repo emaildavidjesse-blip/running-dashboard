@@ -113,6 +113,21 @@ header p{font-size:.82rem;color:var(--muted);margin-top:2px}
 .status-row-labels{display:flex;flex-direction:column;justify-content:space-around;
                    font-size:.7rem;color:var(--muted);min-width:28px;text-align:right;padding-right:4px}
 
+/* Training mix */
+.mix-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mix-chip{background:transparent;border:1px solid var(--border);color:var(--grey);border-radius:14px;
+          padding:4px 11px;font-size:.72rem;cursor:pointer}
+.mix-chip:hover{border-color:var(--blue)}
+.mix-chip.active{background:#3b82f622;border-color:var(--blue);color:var(--text)}
+.mix-wrap{overflow-x:auto}
+.mix-tbl{font-size:.76rem;white-space:nowrap}
+.mix-tbl th,.mix-tbl td{padding:6px 9px;text-align:right}
+.mix-tbl th:first-child,.mix-tbl td:first-child{text-align:left}
+.mix-tbl thead th{border-bottom:none}
+.mix-tbl .grp{text-align:center;color:var(--grey);border-bottom:1px solid var(--border);border-left:1px solid var(--border)}
+.mix-tbl td.pv{color:var(--muted);border-left:1px solid var(--border)}
+.mix-tbl td.cv{color:var(--text)}
+.mix-tbl tr.tot td{font-weight:600;border-top:1px solid var(--border)}
 table{width:100%;border-collapse:collapse;font-size:.84rem}
 thead th{text-align:left;padding:8px 12px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border)}
 tbody tr{border-bottom:1px solid #1a2030;transition:background .1s}
@@ -144,6 +159,7 @@ const FROZEN_YEAR = null;</script>
 <nav class="tab-nav">
   <button class="tab-btn active" data-tab="overview">Overview</button>
   <button class="tab-btn"        data-tab="activity">Activity</button>
+  <button class="tab-btn"        data-tab="drivers">Drivers</button>
   <button class="tab-btn"        data-tab="health">Health</button>
   <button class="tab-btn"        data-tab="runlog">Run Log</button>
 </nav>
@@ -200,6 +216,30 @@ const FROZEN_YEAR = null;</script>
     <div class="chart-card">
       <h3>Pace Trend — <span class="yp"></span> vs <span class="yc"></span> <span style="font-weight:400;color:var(--muted)">(lower = faster)</span></h3>
       <canvas id="paceChart" height="200"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── Drivers ─────────────────────────────────────────────── -->
+<div id="pane-drivers" class="tab-pane">
+  <div class="sp">
+    <div class="chart-card">
+      <h3>What's Driving the Miles — <span class="yp"></span> vs <span class="yc"></span></h3>
+      <p class="chart-note">Run day = a day with a run (outdoor soccer excluded). Soccer day = outdoor soccer, both halves of a game combined. Miles are averaged per run day / per soccer day. Cardio = Garmin Cardio workouts (functional training, indoor soccer). Current month is cut at today; last year's same month is cut at the same date.</p>
+      <div class="cards-grid" id="mix-cards"></div>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>Month by Month</h3>
+      <div class="mix-chips" id="mix-chips"></div>
+      <canvas id="mixChart" height="200"></canvas>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>All Months — <span class="yp"></span> vs <span class="yc"></span></h3>
+      <div class="mix-wrap" id="mix-table"></div>
     </div>
   </div>
 </div>
@@ -584,7 +624,7 @@ const FROZEN_YEAR = null;</script>
     if (!inited[name]) {
       inited[name] = true;
       try {
-        ({ overview: initOverview, activity: initActivity,
+        ({ overview: initOverview, activity: initActivity, drivers: initMix,
            health: initHealth, runlog: initRunlog }[name] || (() => {}))();
       } catch (err) { console.error(`[dashboard] ${name} tab failed to render:`, err); }
     }
@@ -734,6 +774,139 @@ const FROZEN_YEAR = null;</script>
       </div>`;
     }).join('');
 
+  }
+
+  // ── TRAINING MIX (Activity tab) ──────────────────────────
+  const pct0 = v => v == null ? '—' : Math.round(v * 100) + '%';
+  const mi2  = v => v == null ? '—' : v.toFixed(2);
+  const int0 = v => v == null ? '—' : String(v);
+  const MIX_METRICS = [
+    { key: 'pctRun',      label: '% of days with a run',                short: '% days run',     fmt: pct0, scale: 100, unit: '%',  dp: 0, pts: true },
+    { key: 'pctSoccer',   label: '% of days with outdoor soccer',       short: '% days soccer',  fmt: pct0, scale: 100, unit: '%',  dp: 0, pts: true },
+    { key: 'avgRunMi',    label: 'Avg miles per day run',               short: 'Mi / run day',   fmt: mi2,  scale: 1,   unit: ' mi', dp: 2 },
+    { key: 'avgSoccerMi', label: 'Avg miles per outdoor soccer session', short: 'Mi / soccer',    fmt: mi2,  scale: 1,   unit: ' mi', dp: 2 },
+    { key: 'cardioDays',  label: 'Cardio workout days',                 short: 'Cardio days',    fmt: int0, scale: 1,   unit: '',   dp: 0 },
+    { key: 'cardioMove',  label: '% of cardio days with a run or soccer', short: '% cardio + run/soccer', fmt: pct0, scale: 100, unit: '%', dp: 0, pts: true },
+  ];
+  let mixMetric = 'pctRun';
+
+  // Stats for one month (m0 = 0..11) or the whole year (m0 = null).
+  // cap = optional last date to count (used to align last year to today's date).
+  function mixPeriod(y, m0, cap) {
+    if (!runsFor(y).length) return null;   // no data for that year (e.g. the year before the first)
+    const asOf = cap || asOfFor(y);
+    const start = m0 == null ? `${y}-01-01` : `${y}-${pad(m0 + 1)}-01`;
+    const endFull = m0 == null ? `${y}-12-31` : monthEndISO(y, m0);
+    const end = endFull < asOf ? endFull : asOf;
+    if (end < start) return null;
+    const days = Math.round((Date.parse(end) - Date.parse(start)) / 864e5) + 1;
+    const inP = d => d >= start && d <= end;
+    const runMi = {}, socMi = {};     // miles per date; same-day soccer halves add up
+    runsFor(y).forEach(r => {
+      if (!r.date || !inP(r.date) || !(r.miles > 0)) return;
+      const t = r.soccer ? socMi : runMi;
+      t[r.date] = (t[r.date] || 0) + r.miles;
+    });
+    const hasCardio = list('cardio').length > 0;
+    const cardio = new Set(inYear(list('cardio'), y).map(c => c.date).filter(inP));
+    const rd = Object.keys(runMi), sd = Object.keys(socMi);
+    const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
+    const moved = [...cardio].filter(d => runMi[d] || socMi[d]).length;
+    return {
+      days, runDays: rd.length, socDays: sd.length,
+      pctRun: rd.length / days,
+      pctSoccer: sd.length / days,
+      avgRunMi: rd.length ? sum(runMi) / rd.length : null,
+      avgSoccerMi: sd.length ? sum(socMi) / sd.length : null,
+      cardioDays: hasCardio ? cardio.size : null,
+      cardioMove: hasCardio && cardio.size ? moved / cardio.size : null,
+    };
+  }
+
+  function mixSeries(y) {
+    const cy = currentYear(), asOf = asOfFor(y);
+    const curMonth = y === cy ? +asOf.slice(5, 7) - 1 : -1;
+    const sel = y === cy ? asOf : null;
+    // For the selected year the standard as-of applies; last year's matching month
+    // (and its full-year total) is cut at the same calendar date.
+    const aligned = y === cy ? sameDatePriorYear(asOf, y - 1) : null;
+    return {
+      months: Array.from({ length: 12 }, (_, m) => ({
+        cur:  mixPeriod(y, m),
+        prev: mixPeriod(y - 1, m, m === curMonth ? aligned : null),
+      })),
+      year: { cur: mixPeriod(y), prev: mixPeriod(y - 1, null, aligned) },
+    };
+  }
+
+  function mixDelta(m, c, p) {
+    if (c == null || p == null) return '';
+    const d0 = +((c - p) * m.scale).toFixed(m.dp), d = d0 === 0 ? 0 : d0;
+    return ` · ${signed(d, m.dp)}${m.pts ? ' pts' : m.unit}`;
+  }
+
+  function drawMixChart(series, y, py) {
+    const m = MIX_METRICS.find(x => x.key === mixMetric);
+    const val = o => (o && o[m.key] != null) ? +(o[m.key] * m.scale).toFixed(m.dp + 1) : null;
+    const prev = series.months.map(x => val(x.prev)), cur = series.months.map(x => val(x.cur));
+    const old = charts.find(c => c.canvas && c.canvas.id === 'mixChart');
+    if (old) { old.destroy(); charts.splice(charts.indexOf(old), 1); }
+    const unit = m.unit === ' mi' ? ' mi' : m.unit;
+    mkChart('mixChart', {
+      type: 'bar',
+      data: {
+        labels: MONTHS,
+        datasets: [
+          ...(prev.some(v => v != null) ? [{ label: String(py), data: prev, backgroundColor: GREY + '44', borderColor: GREY, borderWidth: 1, borderRadius: 3 }] : []),
+          { label: String(y), data: cur, backgroundColor: BLUE + '77', borderColor: BLUE, borderWidth: 1, borderRadius: 3 },
+        ],
+      },
+      options: {
+        responsive: true, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: LEGEND,
+          title: { display: true, text: m.label, color: '#94a3b8', font: { weight: '500' } },
+          tooltip: { callbacks: { label: item => `${item.dataset.label}: ${item.raw == null ? '—' : item.raw + unit}` } },
+        },
+        scales: {
+          x: { grid: GRID, ticks: TICK },
+          y: { grid: GRID, ticks: TICK, beginAtZero: true,
+               title: { display: true, text: m.unit === '%' ? '%' : (m.unit === ' mi' ? 'Miles' : 'Days'), color: '#64748b' } },
+        },
+      },
+    });
+  }
+
+  function initMix() {
+    const y = selYear, py = y - 1;
+    const series = mixSeries(y);
+    const ys = series.year;
+
+    $('mix-cards').innerHTML = MIX_METRICS.map(m => {
+      const c = ys.cur ? ys.cur[m.key] : null, p = ys.prev ? ys.prev[m.key] : null;
+      return card(m.label, m.fmt(c), `${py}: ${m.fmt(p)}${mixDelta(m, c, p)}`);
+    }).join('');
+
+    $('mix-chips').innerHTML = MIX_METRICS.map(m =>
+      `<button class="mix-chip${m.key === mixMetric ? ' active' : ''}" data-m="${m.key}">${m.short}</button>`).join('');
+    $('mix-chips').querySelectorAll('.mix-chip').forEach(b => b.addEventListener('click', () => {
+      mixMetric = b.dataset.m;
+      $('mix-chips').querySelectorAll('.mix-chip').forEach(x => x.classList.toggle('active', x === b));
+      drawMixChart(series, y, py);
+    }));
+    drawMixChart(series, y, py);
+
+    const yy = v => "'" + String(v).slice(2);
+    const cell = (o, m, cls) => `<td class="tnums ${cls}">${o ? m.fmt(o[m.key]) : '—'}</td>`;
+    const row = (name, p, c, cls = '') => `<tr class="${cls}"><td>${name}</td>` +
+      MIX_METRICS.map(m => cell(p, m, 'pv') + cell(c, m, 'cv')).join('') + '</tr>';
+    $('mix-table').innerHTML = `<table class="mix-tbl"><thead>
+      <tr><th></th>${MIX_METRICS.map(m => `<th class="grp" colspan="2">${m.short}</th>`).join('')}</tr>
+      <tr><th>Month</th>${MIX_METRICS.map(() => `<th>${yy(py)}</th><th>${yy(y)}</th>`).join('')}</tr>
+      </thead><tbody>` +
+      series.months.map((x, i) => row(MONTHS[i], x.prev, x.cur)).join('') +
+      row('Year', ys.prev, ys.cur, 'tot') + '</tbody></table>';
   }
 
   // ── ACTIVITY ─────────────────────────────────────────────
