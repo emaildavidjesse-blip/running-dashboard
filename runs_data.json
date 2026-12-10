@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-10",
+      "miles": 4.5,
+      "pace": 8.5,
+      "hr": 136,
+      "title": "Minneapolis Running",
+      "soccer": false
+    },
+    {
       "date": "2026-12-08",
       "miles": 8.71,
       "pace": 8.59,
@@ -5102,6 +5110,11 @@
       "date": "2026-12-08",
       "vo2max": 54.0,
       "fitnessAge": 20
+    },
+    {
+      "date": "2026-12-10",
+      "vo2max": 54.1,
+      "fitnessAge": 20
     }
   ],
   "rhr": [
@@ -7939,7 +7952,7 @@
     },
     {
       "date": "2026-12-10",
-      "rhr": 55
+      "rhr": 54
     }
   ],
   "bodyBattery": [
@@ -12901,10 +12914,10 @@
     },
     {
       "date": "2026-12-10",
-      "peak": 60,
-      "drawdown": 0,
-      "charged": 20,
-      "drained": 0
+      "peak": 79,
+      "drawdown": 23,
+      "charged": 38,
+      "drained": 23
     }
   ],
   "trainingLoad": [
@@ -13718,10 +13731,10 @@
     }
   ],
   "racePredictions": {
-    "5k": "19:30",
-    "10k": "41:22",
-    "half": "1:36:16",
-    "marathon": "3:43:02"
+    "5k": "19:29",
+    "10k": "41:20",
+    "half": "1:36:08",
+    "marathon": "3:42:41"
   },
   "racePredictionHistory": [
     {
@@ -18675,11 +18688,11 @@
     },
     {
       "date": "2026-12-10",
-      "time5K": 1170,
-      "time10K": 2482,
-      "timeHalfMarathon": 5776,
-      "timeMarathon": 13382
+      "time5K": 1169,
+      "time10K": 2480,
+      "timeHalfMarathon": 5768,
+      "timeMarathon": 13361
     }
   ],
-  "syncedAt": "2026-12-10T06:26:24-06:00"
+  "syncedAt": "2026-12-10T10:56:18-06:00"
 }
