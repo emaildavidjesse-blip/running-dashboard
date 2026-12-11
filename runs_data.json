@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-11",
+      "miles": 5.03,
+      "pace": 8.36,
+      "hr": 152,
+      "title": "Kenilworth - Base",
+      "soccer": false
+    },
+    {
       "date": "2026-12-10",
       "miles": 4.5,
       "pace": 8.5,
@@ -4643,6 +4651,12 @@
       "minutes": 56.1,
       "hr": 112,
       "title": "Cardio"
+    },
+    {
+      "date": "2026-12-11",
+      "minutes": 54.2,
+      "hr": 106,
+      "title": "Cardio"
     }
   ],
   "vo2max": [
@@ -5112,7 +5126,7 @@
       "fitnessAge": 20
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "vo2max": 54.1,
       "fitnessAge": 20
     }
@@ -7953,6 +7967,10 @@
     {
       "date": "2026-12-10",
       "rhr": 54
+    },
+    {
+      "date": "2026-12-11",
+      "rhr": 48
     }
   ],
   "bodyBattery": [
@@ -12915,9 +12933,16 @@
     {
       "date": "2026-12-10",
       "peak": 79,
-      "drawdown": 24,
-      "charged": 38,
-      "drained": 24
+      "drawdown": 52,
+      "charged": 45,
+      "drained": 55
+    },
+    {
+      "date": "2026-12-11",
+      "peak": 86,
+      "drawdown": 31,
+      "charged": 56,
+      "drained": 32
     }
   ],
   "trainingLoad": [
@@ -13732,9 +13757,9 @@
   ],
   "racePredictions": {
     "5k": "19:29",
-    "10k": "41:20",
+    "10k": "41:24",
     "half": "1:36:08",
-    "marathon": "3:42:41"
+    "marathon": "3:42:17"
   },
   "racePredictionHistory": [
     {
@@ -18692,7 +18717,14 @@
       "time10K": 2480,
       "timeHalfMarathon": 5768,
       "timeMarathon": 13361
+    },
+    {
+      "date": "2026-12-11",
+      "time5K": 1169,
+      "time10K": 2484,
+      "timeHalfMarathon": 5768,
+      "timeMarathon": 13337
     }
   ],
-  "syncedAt": "2026-12-11T06:14:17-06:00"
+  "syncedAt": "2026-12-11T11:20:51-06:00"
 }
