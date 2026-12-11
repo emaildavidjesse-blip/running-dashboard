@@ -12915,9 +12915,9 @@
     {
       "date": "2026-12-10",
       "peak": 79,
-      "drawdown": 23,
+      "drawdown": 24,
       "charged": 38,
-      "drained": 23
+      "drained": 24
     }
   ],
   "trainingLoad": [
@@ -18694,5 +18694,5 @@
       "timeMarathon": 13361
     }
   ],
-  "syncedAt": "2026-12-10T10:56:18-06:00"
+  "syncedAt": "2026-12-11T06:14:17-06:00"
 }
