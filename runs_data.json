@@ -7982,7 +7982,7 @@
     },
     {
       "date": "2026-12-12",
-      "rhr": 56
+      "rhr": 54
     }
   ],
   "bodyBattery": [
@@ -12959,9 +12959,9 @@
     {
       "date": "2026-12-12",
       "peak": 42,
-      "drawdown": 11,
-      "charged": 14,
-      "drained": 13
+      "drawdown": 16,
+      "charged": 22,
+      "drained": 20
     }
   ],
   "trainingLoad": [
@@ -18752,5 +18752,5 @@
       "timeMarathon": 13329
     }
   ],
-  "syncedAt": "2026-12-12T12:01:12-06:00"
+  "syncedAt": "2026-12-13T06:01:15-06:00"
 }
