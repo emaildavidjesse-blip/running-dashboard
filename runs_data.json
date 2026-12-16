@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-16",
+      "miles": 4.8,
+      "pace": 8.75,
+      "hr": 145,
+      "title": "Wilmette - Base",
+      "soccer": false
+    },
+    {
       "date": "2026-12-15",
       "miles": 5.75,
       "pace": 8.46,
@@ -5161,6 +5169,11 @@
     },
     {
       "date": "2026-12-15",
+      "vo2max": 54.1,
+      "fitnessAge": 20
+    },
+    {
+      "date": "2026-12-16",
       "vo2max": 54.1,
       "fitnessAge": 20
     }
@@ -13028,10 +13041,10 @@
     },
     {
       "date": "2026-12-16",
-      "peak": 27,
-      "drawdown": 0,
-      "charged": 9,
-      "drained": 0
+      "peak": 52,
+      "drawdown": 12,
+      "charged": 34,
+      "drained": 12
     }
   ],
   "trainingLoad": [
@@ -13855,8 +13868,8 @@
   "racePredictions": {
     "5k": "19:29",
     "10k": "41:26",
-    "half": "1:36:23",
-    "marathon": "3:42:37"
+    "half": "1:36:15",
+    "marathon": "3:42:23"
   },
   "racePredictionHistory": [
     {
@@ -18854,9 +18867,9 @@
       "date": "2026-12-16",
       "time5K": 1169,
       "time10K": 2486,
-      "timeHalfMarathon": 5783,
-      "timeMarathon": 13357
+      "timeHalfMarathon": 5775,
+      "timeMarathon": 13343
     }
   ],
-  "syncedAt": "2026-12-16T06:10:17-06:00"
+  "syncedAt": "2026-12-16T09:01:55-06:00"
 }
