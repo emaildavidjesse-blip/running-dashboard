@@ -4682,6 +4682,12 @@
     },
     {
       "date": "2026-12-15",
+      "minutes": 75.9,
+      "hr": 116,
+      "title": "Cardio"
+    },
+    {
+      "date": "2026-12-15",
       "minutes": 56.7,
       "hr": 110,
       "title": "Cardio"
@@ -8015,6 +8021,10 @@
     {
       "date": "2026-12-15",
       "rhr": 55
+    },
+    {
+      "date": "2026-12-16",
+      "rhr": 56
     }
   ],
   "bodyBattery": [
@@ -13012,9 +13022,16 @@
     {
       "date": "2026-12-15",
       "peak": 76,
-      "drawdown": 25,
-      "charged": 20,
-      "drained": 25
+      "drawdown": 58,
+      "charged": 23,
+      "drained": 61
+    },
+    {
+      "date": "2026-12-16",
+      "peak": 27,
+      "drawdown": 0,
+      "charged": 9,
+      "drained": 0
     }
   ],
   "trainingLoad": [
@@ -13838,8 +13855,8 @@
   "racePredictions": {
     "5k": "19:29",
     "10k": "41:26",
-    "half": "1:36:13",
-    "marathon": "3:42:16"
+    "half": "1:36:23",
+    "marathon": "3:42:37"
   },
   "racePredictionHistory": [
     {
@@ -18832,7 +18849,14 @@
       "time10K": 2486,
       "timeHalfMarathon": 5773,
       "timeMarathon": 13336
+    },
+    {
+      "date": "2026-12-16",
+      "time5K": 1169,
+      "time10K": 2486,
+      "timeHalfMarathon": 5783,
+      "timeMarathon": 13357
     }
   ],
-  "syncedAt": "2026-12-15T12:42:02-06:00"
+  "syncedAt": "2026-12-16T06:10:17-06:00"
 }
