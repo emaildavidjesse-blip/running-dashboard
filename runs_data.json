@@ -4707,6 +4707,12 @@
       "minutes": 56.7,
       "hr": 110,
       "title": "Cardio"
+    },
+    {
+      "date": "2026-12-18",
+      "minutes": 56.3,
+      "hr": 110,
+      "title": "Cardio"
     }
   ],
   "vo2max": [
@@ -8053,7 +8059,7 @@
     },
     {
       "date": "2026-12-18",
-      "rhr": 56
+      "rhr": 55
     }
   ],
   "bodyBattery": [
@@ -13071,10 +13077,10 @@
     },
     {
       "date": "2026-12-18",
-      "peak": 49,
-      "drawdown": 0,
-      "charged": 5,
-      "drained": 0
+      "peak": 73,
+      "drawdown": 14,
+      "charged": 32,
+      "drained": 17
     }
   ],
   "trainingLoad": [
@@ -18915,5 +18921,5 @@
       "timeMarathon": 13362
     }
   ],
-  "syncedAt": "2026-12-18T06:10:05-06:00"
+  "syncedAt": "2026-12-19T06:21:53-06:00"
 }
