@@ -13918,13 +13918,21 @@
       "tunnelMax": 988,
       "status": "Maintaining",
       "fitnessTrend": "Stable"
+    },
+    {
+      "date": "2026-12-21",
+      "load": 602,
+      "tunnelMin": 446,
+      "tunnelMax": 988,
+      "status": "Maintaining",
+      "fitnessTrend": "Stable"
     }
   ],
   "racePredictions": {
     "5k": "19:29",
-    "10k": "41:29",
-    "half": "1:36:40",
-    "marathon": "3:42:50"
+    "10k": "41:32",
+    "half": "1:36:43",
+    "marathon": "3:42:42"
   },
   "racePredictionHistory": [
     {
@@ -18945,7 +18953,21 @@
       "time10K": 2489,
       "timeHalfMarathon": 5800,
       "timeMarathon": 13370
+    },
+    {
+      "date": "2026-12-20",
+      "time5K": 1169,
+      "time10K": 2492,
+      "timeHalfMarathon": 5795,
+      "timeMarathon": 13345
+    },
+    {
+      "date": "2026-12-21",
+      "time5K": 1169,
+      "time10K": 2492,
+      "timeHalfMarathon": 5803,
+      "timeMarathon": 13362
     }
   ],
-  "syncedAt": "2026-12-20T07:31:27-06:00"
+  "syncedAt": "2026-12-21T07:32:35-06:00"
 }
