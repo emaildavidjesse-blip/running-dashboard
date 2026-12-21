@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-21",
+      "miles": 8.31,
+      "pace": 8.43,
+      "hr": 141,
+      "title": "Wilmette - Base",
+      "soccer": false
+    },
+    {
       "date": "2026-12-19",
       "miles": 7.29,
       "pace": 8.23,
@@ -4721,6 +4729,12 @@
       "minutes": 56.3,
       "hr": 110,
       "title": "Cardio"
+    },
+    {
+      "date": "2026-12-20",
+      "minutes": 46.5,
+      "hr": 112,
+      "title": "Cardio"
     }
   ],
   "vo2max": [
@@ -5195,7 +5209,7 @@
       "fitnessAge": 20
     },
     {
-      "date": "2026-12-19",
+      "date": "2026-12-21",
       "vo2max": 54.1,
       "fitnessAge": 20
     }
@@ -8072,6 +8086,14 @@
     {
       "date": "2026-12-19",
       "rhr": 47
+    },
+    {
+      "date": "2026-12-20",
+      "rhr": 55
+    },
+    {
+      "date": "2026-12-21",
+      "rhr": 50
     }
   ],
   "bodyBattery": [
@@ -13097,9 +13119,23 @@
     {
       "date": "2026-12-19",
       "peak": 84,
-      "drawdown": 50,
-      "charged": 49,
-      "drained": 55
+      "drawdown": 55,
+      "charged": 53,
+      "drained": 60
+    },
+    {
+      "date": "2026-12-20",
+      "peak": 71,
+      "drawdown": 30,
+      "charged": 53,
+      "drained": 34
+    },
+    {
+      "date": "2026-12-21",
+      "peak": 98,
+      "drawdown": 28,
+      "charged": 45,
+      "drained": 28
     }
   ],
   "trainingLoad": [
@@ -13921,7 +13957,7 @@
     },
     {
       "date": "2026-12-21",
-      "load": 602,
+      "load": 769,
       "tunnelMin": 446,
       "tunnelMax": 988,
       "status": "Maintaining",
@@ -13929,10 +13965,10 @@
     }
   ],
   "racePredictions": {
-    "5k": "19:29",
-    "10k": "41:32",
-    "half": "1:36:43",
-    "marathon": "3:42:42"
+    "5k": "19:27",
+    "10k": "41:22",
+    "half": "1:36:22",
+    "marathon": "3:42:33"
   },
   "racePredictionHistory": [
     {
@@ -18963,11 +18999,11 @@
     },
     {
       "date": "2026-12-21",
-      "time5K": 1169,
-      "time10K": 2492,
-      "timeHalfMarathon": 5803,
-      "timeMarathon": 13362
+      "time5K": 1167,
+      "time10K": 2482,
+      "timeHalfMarathon": 5782,
+      "timeMarathon": 13353
     }
   ],
-  "syncedAt": "2026-12-21T07:32:35-06:00"
+  "syncedAt": "2026-12-21T09:54:45-06:00"
 }
