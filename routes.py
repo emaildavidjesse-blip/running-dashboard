@@ -7,6 +7,9 @@ re-clustering on each sync) keep labels stable as new runs arrive.
 Privacy: this repo is public. GPS tracks stay in ROUTE_CACHE, which is
 gitignored; only the route and place names are written to runs_data.json.
 
+Garmin gives a town but no state, so a new US destination shows as just the town
+until it is added to AREAS as 'Town, ST'.
+
 To add or change a route, edit AREAS and run:  python3 routes.py
 """
 import json
@@ -33,13 +36,16 @@ AREAS = [
                                          (42.0878, 42.0915, -87.7350, -87.7275)]),
      ],
      'other': 'Neighborhood Loops'},
-    {'place': 'Minneapolis', 'box': (44.86, 45.05, -93.36, -93.19),
+    {'place': 'Minneapolis, MN', 'box': (44.86, 45.05, -93.36, -93.19),
      'routes': [
-         ('Lake Harriet',               [(44.9150, 44.9300, -93.3150, -93.2985)]),
-         ('Minnehaha Creek / Nokomis',  [(44.9000, 44.9300, -93.2750, -93.2300)]),
+         ('Lake Harriet, Minneapolis, MN', [(44.9150, 44.9300, -93.3150, -93.2985)]),
+         ('Minnehaha Creek / Nokomis, Minneapolis, MN', [(44.9000, 44.9300, -93.2750, -93.2300)]),
      ],
-     'other': 'Minneapolis (other)'},
+     'other': 'Minneapolis, MN (other)'},
     {'place': 'Eagle River, WI',      'box': (45.80, 46.05, -89.35, -89.00)},
+    {'place': 'Chicago, IL',          'box': (41.64, 42.019, -87.85, -87.52)},
+    {'place': 'Boston, MA',           'box': (42.22, 42.40, -71.20, -70.98)},
+    {'place': 'Frisco, TX',           'box': (33.07, 33.22, -96.95, -96.73)},
     {'place': 'Palo Alto, CA',        'box': (37.38, 37.47, -122.21, -122.10)},
     {'place': 'San Bruno, CA',        'box': (37.56, 37.66, -122.48, -122.38)},
     {'place': 'Bloomington, IN',      'box': (39.05, 39.25, -86.65, -86.40)},

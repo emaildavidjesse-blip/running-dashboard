@@ -97,8 +97,8 @@
       "hr": 136,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-12-08",
@@ -107,8 +107,8 @@
       "hr": 147,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-12-07",
@@ -187,8 +187,8 @@
       "hr": 149,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-11-26",
@@ -197,8 +197,8 @@
       "hr": 147,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-11-25",
@@ -207,8 +207,8 @@
       "hr": 143,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-11-24",
@@ -217,8 +217,8 @@
       "hr": 138,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-11-22",
@@ -607,8 +607,8 @@
       "hr": 121,
       "title": "Boston Running",
       "soccer": false,
-      "route": "Boston",
-      "place": "Boston"
+      "route": "Boston, MA",
+      "place": "Boston, MA"
     },
     {
       "date": "2026-10-12",
@@ -1137,8 +1137,8 @@
       "hr": 142,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-07",
@@ -1147,8 +1147,8 @@
       "hr": 139,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-06",
@@ -1157,8 +1157,8 @@
       "hr": 116,
       "title": "Minneapolis - Recovery",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-05",
@@ -1167,8 +1167,8 @@
       "hr": 137,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-04",
@@ -1177,8 +1177,8 @@
       "hr": 134,
       "title": "Minneapolis - Recovery",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-03",
@@ -1187,8 +1187,8 @@
       "hr": 132,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-02",
@@ -1197,8 +1197,8 @@
       "hr": 128,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2026-08-01",
@@ -2107,8 +2107,8 @@
       "hr": 144,
       "title": "Chicago - Threshold",
       "soccer": false,
-      "route": "Chicago",
-      "place": "Chicago"
+      "route": "Chicago, IL",
+      "place": "Chicago, IL"
     },
     {
       "date": "2026-03-03",
@@ -2399,8 +2399,8 @@
       "hr": 151,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-11-24",
@@ -2409,8 +2409,8 @@
       "hr": 147,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-11-22",
@@ -2669,8 +2669,8 @@
       "hr": 131,
       "title": "Frisco - Recovery",
       "soccer": false,
-      "route": "Frisco",
-      "place": "Frisco"
+      "route": "Frisco, TX",
+      "place": "Frisco, TX"
     },
     {
       "date": "2025-09-15",
@@ -2790,7 +2790,7 @@
       "title": "Chicago Running",
       "soccer": true,
       "route": "Soccer",
-      "place": "Chicago"
+      "place": "Chicago, IL"
     },
     {
       "date": "2025-08-26",
@@ -2800,7 +2800,7 @@
       "title": "Chicago Running",
       "soccer": true,
       "route": "Soccer",
-      "place": "Chicago"
+      "place": "Chicago, IL"
     },
     {
       "date": "2025-08-22",
@@ -2939,8 +2939,8 @@
       "hr": 147,
       "title": "Minneapolis - Tempo",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-08-07",
@@ -2949,8 +2949,8 @@
       "hr": 137,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-08-06",
@@ -2959,8 +2959,8 @@
       "hr": 131,
       "title": "Minneapolis - Base",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-08-05",
@@ -2969,8 +2969,8 @@
       "hr": 144,
       "title": "Minneapolis - Tempo",
       "soccer": false,
-      "route": "Minnehaha Creek / Nokomis",
-      "place": "Minneapolis"
+      "route": "Minnehaha Creek / Nokomis, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-08-03",
@@ -2979,8 +2979,8 @@
       "hr": 134,
       "title": "Minneapolis Running",
       "soccer": false,
-      "route": "Lake Harriet",
-      "place": "Minneapolis"
+      "route": "Lake Harriet, Minneapolis, MN",
+      "place": "Minneapolis, MN"
     },
     {
       "date": "2025-08-02",

@@ -258,8 +258,9 @@ const FROZEN_YEAR = null;</script>
   <div class="sp"><div class="cards-grid" id="route-cards"></div></div>
   <div class="sp">
     <div class="chart-card">
-      <h3>Share of Miles by Route — <span class="yp"></span> vs <span class="yc"></span></h3>
+      <h3>By Route — <span class="yp"></span> vs <span class="yc"></span></h3>
       <p class="chart-note" id="route-note"></p>
+      <div class="mix-chips" id="route-chips"></div>
       <div id="route-chart-box" style="position:relative"><canvas id="routeChart"></canvas></div>
     </div>
   </div>
@@ -1053,6 +1054,71 @@ const FROZEN_YEAR = null;</script>
   // miles in the year, soccer included, so they add up to 100%.
   const HOME_PLACE = 'North Shore';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // One list drives both the chart pills and the table columns.
+  // val(o, s): o = a route's totals, s = that year's stats.
+  const ROUTE_METRICS = [
+    { key: 'times', short: 'Times',      label: 'Times run',            val: o => o.n,                    fmt: v => String(v) },
+    { key: 'miles', short: 'Miles',      label: 'Miles',                val: o => o.mi,                   fmt: v => v.toFixed(1), unit: ' mi' },
+    { key: 'share', short: '% of miles', label: '% of miles',           val: (o, s) => o.mi / s.total * 100, fmt: v => v.toFixed(1) + '%', tick: v => v + '%' },
+    { key: 'avgMi', short: 'Avg miles',  label: 'Avg miles per run',    val: o => o.mi / o.n,             fmt: v => v.toFixed(1), unit: ' mi' },
+    { key: 'pace',  short: 'Avg pace',   label: 'Avg pace per mile (shorter bar = faster)', val: o => o.paceMi ? o.min / o.paceMi : null, fmt: fmtPace, tick: fmtPace, unit: ' /mi', pace: true },
+  ];
+  let routeMetric = 'share';
+  const sumStats = os => os.filter(Boolean).reduce((t, o) => ({ n: t.n + o.n, mi: t.mi + o.mi,
+    min: t.min + o.min, paceMi: t.paceMi + o.paceMi }), { n: 0, mi: 0, min: 0, paceMi: 0 });
+
+  // Routes under 1% of miles in both years are folded together; the table lists them all.
+  function drawRouteChart(cur, prev, y, py) {
+    const m = ROUTE_METRICS.find(x => x.key === routeMetric);
+    const old = charts.find(c => c.canvas && c.canvas.id === 'routeChart');
+    if (old) { old.destroy(); charts.splice(charts.indexOf(old), 1); }
+    const hasPrev = prev.total > 0;
+    const val = (o, s) => o && o.n ? m.val(o, s) : null;
+    const isBig = n => [cur, prev].some(s => s.by[n] && s.by[n].mi / s.total >= 0.01);
+    const names = [...new Set([...Object.keys(cur.by), ...Object.keys(prev.by)])]
+      .filter(n => !(m.pace && n === 'Soccer'));   // game pace would squash every real route
+    const small = names.filter(n => !isBig(n));
+    // Largest first (fastest first for pace), then routes with no runs this year.
+    const dir = m.pace ? 1 : -1;
+    const cmp = (a, b) => a == null || b == null ? (a == null) - (b == null) : dir * (a - b);
+    const rows = names.filter(isBig).map(n => ({ label: n, c: cur.by[n], p: prev.by[n] }))
+      .sort((a, b) => cmp(val(a.c, cur), val(b.c, cur)) || cmp(val(a.p, prev), val(b.p, prev)));
+    if (small.length) rows.push({ label: `${small.length} smaller places`,
+      c: sumStats(small.map(n => cur.by[n])), p: sumStats(small.map(n => prev.by[n])) });
+    const ds = (yr, k, s, c, a) => ({ label: String(yr), data: rows.map(r => val(r[k], s)), raw: rows.map(r => r[k]),
+      backgroundColor: c + a, borderColor: c, borderWidth: 1, borderRadius: 3 });
+    const datasets = [...(hasPrev ? [ds(py, 'p', prev, GREY, '44')] : []), ds(y, 'c', cur, BLUE, '77')];
+    // Pace bars start just below the fastest route: from zero they'd all look alike.
+    const paces = m.pace ? datasets.flatMap(d => d.data).filter(v => v != null) : [];
+    const min = paces.length ? Math.floor((Math.min(...paces) - 0.25) * 2) / 2 : 0;
+    $('route-chart-box').style.height = `${rows.length * (hasPrev ? 34 : 24) + 95}px`;
+    mkChart('routeChart', {
+      type: 'bar',
+      // "Lake Harriet, Minneapolis, MN" goes on two lines to keep the bars wide.
+      data: { labels: rows.map(r => r.label.split(', ').length > 2 ? r.label.split(/, (.*)/, 2) : r.label), datasets },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', axis: 'y', intersect: false },
+        plugins: {
+          legend: LEGEND,
+          title: { display: true, color: '#94a3b8', font: { weight: '500' },
+                   text: m.label + (m.pace ? ` · axis starts at ${fmtPace(min)}, soccer not shown` : '') },
+          tooltip: { callbacks: { label: it => {
+            const o = it.dataset.raw[it.dataIndex];
+            if (it.raw == null) return `${it.dataset.label}: —`;
+            const extra = m.key === 'times' ? ` run${o.n === 1 ? '' : 's'} · ${o.mi.toFixed(1)} mi`
+              : `${m.unit || ''} · ${o.n} run${o.n === 1 ? '' : 's'}` + (m.key === 'miles' ? '' : ` · ${o.mi.toFixed(1)} mi`);
+            return `${it.dataset.label}: ${m.fmt(it.raw)}${extra}`;
+          } } },
+        },
+        scales: {
+          x: { grid: GRID, min, ticks: { ...TICK, ...(m.pace ? { stepSize: 0.5 } : {}), ...(m.key === 'times' ? { precision: 0 } : {}),
+               callback: v => m.tick ? m.tick(v) : v } },
+          y: { grid: { display: false }, ticks: { color: '#94a3b8', autoSkip: false } },
+        },
+      },
+    });
+  }
   function routeStats(y, cap) {
     const by = {}; let total = 0;
     runsFor(y).forEach(r => {
@@ -1072,7 +1138,6 @@ const FROZEN_YEAR = null;</script>
     const hasPrev = prev.total > 0;
     const names = [...new Set([...Object.keys(cur.by), ...Object.keys(prev.by)])];
     const mi = (s, n) => s.by[n] ? s.by[n].mi : 0;
-    const share = (s, n) => s.total ? mi(s, n) / s.total * 100 : 0;
     names.sort((a, b) => mi(cur, b) - mi(cur, a) || mi(prev, b) - mi(prev, a));
     const kind = n => (cur.by[n] || prev.by[n]).kind;
 
@@ -1095,57 +1160,34 @@ const FROZEN_YEAR = null;</script>
     if (!names.length) {
       setNoData('routeChart', `No runs for ${y} yet`);
       $('route-chart-box').style.height = '';
+      $('route-chips').innerHTML = '';
       $('route-table').innerHTML = `<p class="nodata">No runs for ${y} yet</p>`;
       return;
     }
-    // Chart: anything under 1% in both years is folded together; the table lists it all.
-    const big = names.filter(n => share(cur, n) >= 1 || share(prev, n) >= 1);
-    const small = names.filter(n => !big.includes(n));
-    const row = s => [...big.map(n => ({ v: share(s, n), n: s.by[n] ? s.by[n].n : 0, mi: mi(s, n) })),
-      ...(small.length ? [{ v: small.reduce((t, n) => t + share(s, n), 0),
-                            n: small.reduce((t, n) => t + (s.by[n] ? s.by[n].n : 0), 0),
-                            mi: small.reduce((t, n) => t + mi(s, n), 0) }] : [])];
-    const labels = [...big, ...(small.length ? [`${small.length} smaller places`] : [])];
-    const ds = (yr, s, c, a) => { const d = row(s); return { label: String(yr), data: d.map(o => +o.v.toFixed(2)), raw: d,
-      backgroundColor: c + a, borderColor: c, borderWidth: 1, borderRadius: 3 }; };
-    $('route-chart-box').style.height = `${labels.length * (hasPrev ? 34 : 24) + 70}px`;
-    mkChart('routeChart', {
-      type: 'bar',
-      data: { labels, datasets: [...(hasPrev ? [ds(py, prev, GREY, '44')] : []), ds(y, cur, BLUE, '77')] },
-      options: {
-        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
-        interaction: { mode: 'index', axis: 'y', intersect: false },
-        plugins: { legend: LEGEND, tooltip: { callbacks: { label: it => {
-          const o = it.dataset.raw[it.dataIndex];
-          return `${it.dataset.label}: ${o.v.toFixed(1)}% · ${o.n} run${o.n === 1 ? '' : 's'} · ${o.mi.toFixed(1)} mi`;
-        } } } },
-        scales: {
-          x: { grid: GRID, beginAtZero: true, ticks: { ...TICK, callback: v => v + '%' } },
-          y: { grid: { display: false }, ticks: { color: '#94a3b8', autoSkip: false } },
-        },
-      },
-    });
+    $('route-chips').innerHTML = ROUTE_METRICS.map(m =>
+      `<button class="mix-chip${m.key === routeMetric ? ' active' : ''}" data-m="${m.key}">${m.short}</button>`).join('');
+    $('route-chips').querySelectorAll('.mix-chip').forEach(b => b.addEventListener('click', () => {
+      routeMetric = b.dataset.m;
+      $('route-chips').querySelectorAll('.mix-chip').forEach(x => x.classList.toggle('active', x === b));
+      drawRouteChart(cur, prev, y, py);
+    }));
+    drawRouteChart(cur, prev, y, py);
 
     const yy = v => "'" + String(v).slice(2);
-    const cols = [
-      ['Times', o => o.n],
-      ['Miles', o => o.mi.toFixed(1)],
-      ['% of miles', (o, s) => (o.mi / s.total * 100).toFixed(1) + '%'],
-      ['Avg miles', o => (o.mi / o.n).toFixed(1)],
-      ['Avg pace', o => o.paceMi ? fmtPace(o.min / o.paceMi) : '—'],
-    ];
-    const cells = (p, c) => cols.map(([, f]) =>
-      `<td class="tnums pv">${p ? f(p, prev) : '—'}</td><td class="tnums cv">${c ? f(c, cur) : '—'}</td>`).join('');
-    const tot = s => s.total ? Object.values(s.by).reduce((t, o) => ({ n: t.n + o.n, mi: t.mi + o.mi,
-      min: t.min + o.min, paceMi: t.paceMi + o.paceMi }), { n: 0, mi: 0, min: 0, paceMi: 0 }) : null;
+    const td = (o, st, cls) => ROUTE_METRICS.map(m => {
+      const v = o && o.n ? m.val(o, st) : null;
+      return `<td class="tnums ${cls}">${v == null ? '—' : m.fmt(v)}</td>`;
+    });
+    const cells = (p, c) => { const a = td(p, prev, 'pv'), b = td(c, cur, 'cv'); return a.map((x, i) => x + b[i]).join(''); };
+    const tot = s => sumStats(Object.values(s.by));
     const groups = [['home', 'Home'], ['away', 'Travel'], ['soccer', ''], ['none', '']];
     $('route-table').innerHTML = `<table class="mix-tbl"><thead>
-      <tr><th></th>${cols.map(c => `<th class="grp" colspan="2">${c[0]}</th>`).join('')}</tr>
-      <tr><th>Route</th>${cols.map(() => `<th>${yy(py)}</th><th>${yy(y)}</th>`).join('')}</tr></thead><tbody>`
+      <tr><th></th>${ROUTE_METRICS.map(m => `<th class="grp" colspan="2">${m.short}</th>`).join('')}</tr>
+      <tr><th>Route</th>${ROUTE_METRICS.map(() => `<th>${yy(py)}</th><th>${yy(y)}</th>`).join('')}</tr></thead><tbody>`
       + groups.map(([k, title]) => {
         const g = names.filter(n => kind(n) === k);
         if (!g.length) return '';
-        return (title ? `<tr><td colspan="${1 + cols.length * 2}" style="color:var(--muted);font-weight:600;padding-top:12px">${title}</td></tr>` : '')
+        return (title ? `<tr><td colspan="${1 + ROUTE_METRICS.length * 2}" style="color:var(--muted);font-weight:600;padding-top:12px">${title}</td></tr>` : '')
           + g.map(n => `<tr><td>${esc(n)}</td>${cells(prev.by[n], cur.by[n])}</tr>`).join('');
       }).join('')
       + `<tr class="tot"><td>Total</td>${cells(tot(prev), tot(cur))}</tr></tbody></table>`;
