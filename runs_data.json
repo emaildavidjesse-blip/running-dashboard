@@ -1,6 +1,14 @@
 {
   "2026": [
     {
+      "date": "2026-12-23",
+      "miles": 6.6,
+      "pace": 8.78,
+      "hr": 138,
+      "title": "Wilmette Running",
+      "soccer": false
+    },
+    {
       "date": "2026-12-22",
       "miles": 5.01,
       "pace": 8.38,
@@ -5230,6 +5238,11 @@
     },
     {
       "date": "2026-12-22",
+      "vo2max": 54.2,
+      "fitnessAge": 20
+    },
+    {
+      "date": "2026-12-23",
       "vo2max": 54.2,
       "fitnessAge": 20
     }
@@ -13174,10 +13187,10 @@
     },
     {
       "date": "2026-12-23",
-      "peak": 39,
-      "drawdown": 0,
-      "charged": 21,
-      "drained": 0
+      "peak": 58,
+      "drawdown": 13,
+      "charged": 40,
+      "drained": 13
     }
   ],
   "trainingLoad": [
@@ -19061,5 +19074,5 @@
       "timeMarathon": 13332
     }
   ],
-  "syncedAt": "2026-12-23T06:01:32-06:00"
+  "syncedAt": "2026-12-23T10:29:03-06:00"
 }
