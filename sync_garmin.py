@@ -219,6 +219,15 @@ def parse_activity(act):
     }
 
 
+def is_indoor_soccer(start_time):
+    """Indoor soccer is logged as Garmin Cardio. It is played on weekday nights
+    (6pm or later) or Sunday mornings; every other cardio session is a workout."""
+    t = datetime.fromisoformat(start_time[:19])
+    if t.weekday() == 6:
+        return t.hour < 12
+    return t.weekday() < 5 and t.hour >= 18
+
+
 def parse_cardio(act):
     type_key = (act.get('activityType') or {}).get('typeKey', '').lower()
     if type_key not in CARDIO_TYPE_KEYS:
@@ -233,6 +242,7 @@ def parse_cardio(act):
         'minutes': round((act.get('duration') or 0) / 60.0, 1),
         'hr': int(hr_raw) if hr_raw else None,
         'title': act.get('activityName', ''),
+        'indoorSoccer': is_indoor_soccer(start_time),
     }
 
 

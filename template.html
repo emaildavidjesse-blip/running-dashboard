@@ -234,7 +234,7 @@ const FROZEN_YEAR = null;</script>
   <div class="sp">
     <div class="chart-card">
       <h3>What's Driving the Miles — <span class="yp"></span> vs <span class="yc"></span></h3>
-      <p class="chart-note">Run day = a day with a run (outdoor soccer excluded). Soccer day = outdoor soccer, both halves of a game combined. Miles are averaged per run day / per soccer day. Cardio = Garmin Cardio workouts (functional training, indoor soccer). Current month is cut at today; last year's same month is cut at the same date.</p>
+      <p class="chart-note">Run day = a day with a run (outdoor soccer excluded). Soccer day = outdoor soccer, both halves of a game combined. Miles are averaged per run day / per soccer day. Indoor soccer = Garmin Cardio on a weekday night (6pm or later) or Sunday morning; workout = any other Garmin Cardio. A day with both counts as indoor soccer. Current month is cut at today; last year's same month is cut at the same date.</p>
       <div class="cards-grid" id="mix-cards"></div>
     </div>
   </div>
@@ -812,10 +812,20 @@ const FROZEN_YEAR = null;</script>
     { key: 'pctSoccer',   label: '% of days with outdoor soccer',       short: '% days soccer',  fmt: pct0, scale: 100, unit: '%',  dp: 0, pts: true },
     { key: 'avgRunMi',    label: 'Avg miles per day run',               short: 'Mi / run day',   fmt: mi2,  scale: 1,   unit: ' mi', dp: 2 },
     { key: 'avgSoccerMi', label: 'Avg miles per outdoor soccer session', short: 'Mi / soccer',    fmt: mi2,  scale: 1,   unit: ' mi', dp: 2 },
-    { key: 'cardioDays',  label: 'Cardio workout days',                 short: 'Cardio days',    fmt: int0, scale: 1,   unit: '',   dp: 0 },
-    { key: 'cardioMove',  label: '% of cardio days with a run or soccer', short: '% cardio + run/soccer', fmt: pct0, scale: 100, unit: '%', dp: 0, pts: true },
+    { key: 'indoorDays',  label: 'Indoor soccer days',                  short: 'Indoor soccer days', fmt: int0, scale: 1, unit: '', dp: 0 },
+    { key: 'workoutDays', label: 'Cardio workout days',                 short: 'Workout days',   fmt: int0, scale: 1,   unit: '',   dp: 0 },
+    { key: 'workoutRun',  label: '% of workout days with a run',        short: '% workout + run', fmt: pct0, scale: 100, unit: '%', dp: 0, pts: true },
+    { key: 'indoorRun',   label: '% of indoor soccer days with a run',  short: '% indoor + run', fmt: pct0, scale: 100, unit: '%',  dp: 0, pts: true },
   ];
   let mixMetric = 'pctRun';
+
+  // Cardio dates in a period, split in two. A day with any indoor soccer counts
+  // only as an indoor soccer day, even if there was also a workout.
+  function cardioSplit(y, inP) {
+    const c = inYear(list('cardio'), y).filter(x => inP(x.date));
+    const indoor = new Set(c.filter(x => x.indoorSoccer).map(x => x.date));
+    return { indoor, workout: new Set(c.map(x => x.date).filter(d => !indoor.has(d))) };
+  }
 
   // Stats for one month (m0 = 0..11) or the whole year (m0 = null).
   // cap = optional last date to count (used to align last year to today's date).
@@ -835,18 +845,20 @@ const FROZEN_YEAR = null;</script>
       t[r.date] = (t[r.date] || 0) + r.miles;
     });
     const hasCardio = list('cardio').length > 0;
-    const cardio = new Set(inYear(list('cardio'), y).map(c => c.date).filter(inP));
+    const { indoor, workout } = cardioSplit(y, inP);
     const rd = Object.keys(runMi), sd = Object.keys(socMi);
     const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
-    const moved = [...cardio].filter(d => runMi[d] || socMi[d]).length;
+    const runShare = set => hasCardio && set.size ? [...set].filter(d => runMi[d]).length / set.size : null;
     return {
       days, runDays: rd.length, socDays: sd.length,
       pctRun: rd.length / days,
       pctSoccer: sd.length / days,
       avgRunMi: rd.length ? sum(runMi) / rd.length : null,
       avgSoccerMi: sd.length ? sum(socMi) / sd.length : null,
-      cardioDays: hasCardio ? cardio.size : null,
-      cardioMove: hasCardio && cardio.size ? moved / cardio.size : null,
+      indoorDays: hasCardio ? indoor.size : null,
+      workoutDays: hasCardio ? workout.size : null,
+      workoutRun: runShare(workout),
+      indoorRun: runShare(indoor),
     };
   }
 
@@ -918,15 +930,16 @@ const FROZEN_YEAR = null;</script>
       const t = r.soccer ? soc : run;
       t[r.date] = (t[r.date] || 0) + r.miles;
     });
-    const cardio = new Set(inYear(list('cardio'), y).map(c => c.date).filter(inP));
+    const { indoor, workout } = cardioSplit(y, inP);
     const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
     const rd = Object.keys(run);
-    const withCardio = rd.filter(d => cardio.has(d)).length;
-    const withSoccer = rd.filter(d => !cardio.has(d) && soc[d]).length;
+    const withIndoor = rd.filter(d => indoor.has(d)).length;
+    const withWorkout = rd.filter(d => workout.has(d)).length;
+    const withOutdoor = rd.filter(d => !indoor.has(d) && !workout.has(d) && soc[d]).length;
     return {
       nRun: rd.length, nSoc: Object.keys(soc).length,
       runMi: sum(run), socMi: sum(soc),
-      rc: withCardio, rs: withSoccer, ri: rd.length - withCardio - withSoccer,
+      rw: withWorkout, rn: withIndoor, rs: withOutdoor, ri: rd.length - withWorkout - withIndoor - withOutdoor,
     };
   }
   function bridgeCalc(y) {
@@ -939,12 +952,13 @@ const FROZEN_YEAR = null;</script>
     const asA = a.nSoc ? a.socMi / a.nSoc : 0, asB = b.nSoc ? b.socMi / b.nSoc : 0;
     const avgAr = (arA + arB) / 2, avgAs = (asA + asB) / 2;
     const steps = [
-      { label: ['Run days', 'with cardio'],  v: (b.rc - a.rc) * avgAr, detail: `${a.rc} → ${b.rc} run days` },
-      { label: ['Run days', 'with soccer'],  v: (b.rs - a.rs) * avgAr, detail: `${a.rs} → ${b.rs} run days (no cardio)` },
+      { label: ['Run days', 'with workout'], v: (b.rw - a.rw) * avgAr, detail: `${a.rw} → ${b.rw} run days` },
+      { label: ['Run days', 'with indoor', 'soccer'],  v: (b.rn - a.rn) * avgAr, detail: `${a.rn} → ${b.rn} run days` },
+      { label: ['Run days', 'with outdoor', 'soccer'], v: (b.rs - a.rs) * avgAr, detail: `${a.rs} → ${b.rs} run days` },
       { label: ['Run days', 'other'],        v: (b.ri - a.ri) * avgAr, detail: `${a.ri} → ${b.ri} run days` },
       { label: ['Miles per', 'run day'],     v: (arB - arA) * (a.nRun + b.nRun) / 2, detail: `${arA.toFixed(2)} → ${arB.toFixed(2)} mi` },
-      { label: ['Soccer', 'days'],           v: (b.nSoc - a.nSoc) * avgAs, detail: `${a.nSoc} → ${b.nSoc} days` },
-      { label: ['Miles per', 'soccer day'],  v: (asB - asA) * (a.nSoc + b.nSoc) / 2, detail: `${asA.toFixed(2)} → ${asB.toFixed(2)} mi` },
+      { label: ['Outdoor', 'soccer days'],           v: (b.nSoc - a.nSoc) * avgAs, detail: `${a.nSoc} → ${b.nSoc} days` },
+      { label: ['Miles per', 'outdoor', 'soccer day'],  v: (asB - asA) * (a.nSoc + b.nSoc) / 2, detail: `${asA.toFixed(2)} → ${asB.toFixed(2)} mi` },
     ];
     const t0 = a.runMi + a.socMi, t1 = b.runMi + b.socMi;
     return { y, py, t0, t1, steps, a, b };
@@ -960,7 +974,7 @@ const FROZEN_YEAR = null;</script>
     cv.style.display = '';
     const { y, py, t0, t1, steps } = br, total = t1 - t0;
     noteEl.textContent = `Total miles incl. soccer, Jan 1 – ${y === currentYear() ? 'today' : 'Dec 31'} in both years. ` +
-      `"Run days" = days with a run; cardio / soccer = a Garmin Cardio workout or outdoor soccer the same day. ` +
+      `"Run days" = days with a run, split by what else happened that day; each day counts once. Indoor soccer has no miles of its own. ` +
       `Axis does not start at zero.`;
     // floating bars
     let level = t0; const labels = [String(py)], data = [[0, t0]], colors = [GREY + '99'], levels = [t0];
