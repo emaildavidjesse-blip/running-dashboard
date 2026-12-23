@@ -6,7 +6,9 @@
       "pace": 8.78,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-22",
@@ -14,7 +16,9 @@
       "pace": 8.38,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-21",
@@ -22,7 +26,9 @@
       "pace": 8.43,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-19",
@@ -30,7 +36,9 @@
       "pace": 8.23,
       "hr": 147,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-17",
@@ -38,7 +46,9 @@
       "pace": 8.7,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-16",
@@ -46,7 +56,9 @@
       "pace": 8.75,
       "hr": 145,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-15",
@@ -54,7 +66,9 @@
       "pace": 8.46,
       "hr": 142,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-12",
@@ -62,7 +76,9 @@
       "pace": 9.15,
       "hr": 130,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-11",
@@ -70,7 +86,9 @@
       "pace": 8.36,
       "hr": 152,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-10",
@@ -78,7 +96,9 @@
       "pace": 8.5,
       "hr": 136,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-12-08",
@@ -86,7 +106,9 @@
       "pace": 8.59,
       "hr": 147,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-12-07",
@@ -94,7 +116,9 @@
       "pace": 9.04,
       "hr": 130,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-05",
@@ -102,7 +126,9 @@
       "pace": 8.28,
       "hr": 139,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-03",
@@ -110,7 +136,9 @@
       "pace": 9.67,
       "hr": 131,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-02",
@@ -118,7 +146,9 @@
       "pace": 8.62,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-12-01",
@@ -126,7 +156,9 @@
       "pace": 8.28,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-30",
@@ -134,7 +166,9 @@
       "pace": 8.27,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-29",
@@ -142,7 +176,9 @@
       "pace": 8.21,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-28",
@@ -150,7 +186,9 @@
       "pace": 8.22,
       "hr": 149,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-11-26",
@@ -158,7 +196,9 @@
       "pace": 7.41,
       "hr": 147,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-11-25",
@@ -166,7 +206,9 @@
       "pace": 8.36,
       "hr": 143,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-11-24",
@@ -174,7 +216,9 @@
       "pace": 8.55,
       "hr": 138,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-11-22",
@@ -182,7 +226,9 @@
       "pace": 8.51,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-21",
@@ -190,7 +236,9 @@
       "pace": 8.48,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-19",
@@ -198,7 +246,9 @@
       "pace": 8.9,
       "hr": 133,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-18",
@@ -206,7 +256,9 @@
       "pace": 9.06,
       "hr": 143,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-17",
@@ -214,7 +266,9 @@
       "pace": 9.44,
       "hr": 137,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-16",
@@ -222,7 +276,9 @@
       "pace": 9.02,
       "hr": 135,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-15",
@@ -230,7 +286,9 @@
       "pace": 9.87,
       "hr": 149,
       "title": "Bloomington - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Bloomington, IN",
+      "place": "Bloomington, IN"
     },
     {
       "date": "2026-11-14",
@@ -238,7 +296,9 @@
       "pace": 9.11,
       "hr": 137,
       "title": "Bloomington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Bloomington, IN",
+      "place": "Bloomington, IN"
     },
     {
       "date": "2026-11-13",
@@ -246,7 +306,9 @@
       "pace": 8.96,
       "hr": 149,
       "title": "Bloomington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Bloomington, IN",
+      "place": "Bloomington, IN"
     },
     {
       "date": "2026-11-12",
@@ -254,7 +316,9 @@
       "pace": 8.64,
       "hr": 147,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-11",
@@ -262,7 +326,9 @@
       "pace": 8.85,
       "hr": 136,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-10",
@@ -270,7 +336,9 @@
       "pace": 9.14,
       "hr": 137,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-11-06",
@@ -278,7 +346,9 @@
       "pace": 8.82,
       "hr": 139,
       "title": "San Bruno Running",
-      "soccer": false
+      "soccer": false,
+      "route": "San Bruno, CA",
+      "place": "San Bruno, CA"
     },
     {
       "date": "2026-11-05",
@@ -286,7 +356,9 @@
       "pace": 9.38,
       "hr": 129,
       "title": "San Bruno - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "San Bruno, CA",
+      "place": "San Bruno, CA"
     },
     {
       "date": "2026-11-04",
@@ -294,7 +366,9 @@
       "pace": 9.34,
       "hr": 129,
       "title": "San Bruno - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "San Bruno, CA",
+      "place": "San Bruno, CA"
     },
     {
       "date": "2026-11-01",
@@ -302,7 +376,9 @@
       "pace": 15.48,
       "hr": 140,
       "title": "Lake County Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lake County"
     },
     {
       "date": "2026-11-01",
@@ -310,7 +386,9 @@
       "pace": 19.75,
       "hr": 131,
       "title": "Lake County Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lake County"
     },
     {
       "date": "2026-10-31",
@@ -318,7 +396,9 @@
       "pace": 8.07,
       "hr": 150,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-30",
@@ -326,7 +406,9 @@
       "pace": 8.54,
       "hr": 128,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-29",
@@ -334,7 +416,9 @@
       "pace": 8.74,
       "hr": 128,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-28",
@@ -342,7 +426,9 @@
       "pace": 19.84,
       "hr": 113,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-28",
@@ -350,7 +436,9 @@
       "pace": 8.34,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-27",
@@ -358,7 +446,9 @@
       "pace": 8.34,
       "hr": 137,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-26",
@@ -366,7 +456,9 @@
       "pace": 9.27,
       "hr": 122,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-25",
@@ -374,7 +466,9 @@
       "pace": 8.22,
       "hr": 141,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-24",
@@ -382,7 +476,9 @@
       "pace": 19.37,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-24",
@@ -390,7 +486,9 @@
       "pace": 23.55,
       "hr": 123,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-23",
@@ -398,7 +496,9 @@
       "pace": 8.56,
       "hr": 140,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-21",
@@ -406,7 +506,9 @@
       "pace": 19.78,
       "hr": 104,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-21",
@@ -414,7 +516,9 @@
       "pace": 8.51,
       "hr": 136,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-20",
@@ -422,7 +526,9 @@
       "pace": 8.62,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-19",
@@ -430,7 +536,9 @@
       "pace": 8.76,
       "hr": 132,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-18",
@@ -438,7 +546,9 @@
       "pace": 19.42,
       "hr": 131,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-10-18",
@@ -446,7 +556,9 @@
       "pace": 25.3,
       "hr": 123,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-10-17",
@@ -454,7 +566,9 @@
       "pace": 25.94,
       "hr": 118,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-17",
@@ -462,7 +576,9 @@
       "pace": 23.61,
       "hr": 123,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-16",
@@ -470,7 +586,9 @@
       "pace": 8.53,
       "hr": 141,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-15",
@@ -478,7 +596,9 @@
       "pace": 8.87,
       "hr": 126,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-14",
@@ -486,7 +606,9 @@
       "pace": 9.95,
       "hr": 121,
       "title": "Boston Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Boston",
+      "place": "Boston"
     },
     {
       "date": "2026-10-12",
@@ -494,7 +616,9 @@
       "pace": 8.88,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-11",
@@ -502,7 +626,9 @@
       "pace": 8.83,
       "hr": 131,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-10",
@@ -510,7 +636,9 @@
       "pace": 9.5,
       "hr": 122,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-09",
@@ -518,7 +646,9 @@
       "pace": 8.83,
       "hr": 140,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-06",
@@ -526,7 +656,9 @@
       "pace": 8.74,
       "hr": 129,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-05",
@@ -534,7 +666,9 @@
       "pace": 9.26,
       "hr": 124,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-04",
@@ -542,7 +676,9 @@
       "pace": 9.09,
       "hr": 124,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-03",
@@ -550,7 +686,9 @@
       "pace": 9.43,
       "hr": 121,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-02",
@@ -558,7 +696,9 @@
       "pace": 9.74,
       "hr": 123,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-10-01",
@@ -566,7 +706,9 @@
       "pace": 8.9,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-30",
@@ -574,7 +716,9 @@
       "pace": 10.14,
       "hr": 141,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-29",
@@ -582,7 +726,9 @@
       "pace": 8.6,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-28",
@@ -590,7 +736,9 @@
       "pace": 8.38,
       "hr": 149,
       "title": "Kenilworth - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-27",
@@ -598,7 +746,9 @@
       "pace": 8.81,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-25",
@@ -606,7 +756,9 @@
       "pace": 8.76,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-24",
@@ -614,7 +766,9 @@
       "pace": 8.93,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-23",
@@ -622,7 +776,9 @@
       "pace": 20.38,
       "hr": 116,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-23",
@@ -630,7 +786,9 @@
       "pace": 9.01,
       "hr": 129,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-21",
@@ -638,7 +796,9 @@
       "pace": 8.83,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-20",
@@ -646,7 +806,9 @@
       "pace": 8.84,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-19",
@@ -654,7 +816,9 @@
       "pace": 8.71,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-17",
@@ -662,7 +826,9 @@
       "pace": 8.62,
       "hr": 137,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-16",
@@ -670,7 +836,9 @@
       "pace": 9.06,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-15",
@@ -678,7 +846,9 @@
       "pace": 8.9,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-13",
@@ -686,7 +856,9 @@
       "pace": 20.2,
       "hr": 138,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-09-13",
@@ -694,7 +866,9 @@
       "pace": 19.05,
       "hr": 137,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-09-12",
@@ -702,7 +876,9 @@
       "pace": 8.87,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-11",
@@ -710,7 +886,9 @@
       "pace": 8.56,
       "hr": 142,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-10",
@@ -718,7 +896,9 @@
       "pace": 8.84,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-09",
@@ -726,7 +906,9 @@
       "pace": 19.65,
       "hr": 115,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-09",
@@ -734,7 +916,9 @@
       "pace": 8.83,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-08",
@@ -742,7 +926,9 @@
       "pace": 8.89,
       "hr": 144,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-06",
@@ -750,7 +936,9 @@
       "pace": 10.28,
       "hr": 120,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-05",
@@ -758,7 +946,9 @@
       "pace": 9.05,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-04",
@@ -766,7 +956,9 @@
       "pace": 9.19,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-03",
@@ -774,7 +966,9 @@
       "pace": 9.19,
       "hr": 146,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-09-01",
@@ -782,7 +976,9 @@
       "pace": 9.37,
       "hr": 142,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-31",
@@ -790,7 +986,9 @@
       "pace": 8.91,
       "hr": 147,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-30",
@@ -798,7 +996,9 @@
       "pace": 30.48,
       "hr": 134,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-08-30",
@@ -806,7 +1006,9 @@
       "pace": 22.52,
       "hr": 140,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-08-26",
@@ -814,7 +1016,9 @@
       "pace": 10.28,
       "hr": 136,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-25",
@@ -822,7 +1026,9 @@
       "pace": 8.73,
       "hr": 148,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-18",
@@ -830,7 +1036,9 @@
       "pace": 9.62,
       "hr": 120,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-17",
@@ -838,7 +1046,9 @@
       "pace": 9.86,
       "hr": 116,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-16",
@@ -846,7 +1056,9 @@
       "pace": 8.55,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-15",
@@ -854,7 +1066,9 @@
       "pace": 8.57,
       "hr": 145,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-13",
@@ -862,7 +1076,9 @@
       "pace": 8.78,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-12",
@@ -870,7 +1086,9 @@
       "pace": 19.08,
       "hr": 110,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-12",
@@ -878,7 +1096,9 @@
       "pace": 8.71,
       "hr": 134,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-11",
@@ -886,7 +1106,9 @@
       "pace": 8.72,
       "hr": 129,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-08-09",
@@ -894,7 +1116,9 @@
       "pace": 17.51,
       "hr": 154,
       "title": "Lemont Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lemont"
     },
     {
       "date": "2026-08-09",
@@ -902,7 +1126,9 @@
       "pace": 28.5,
       "hr": 122,
       "title": "Lemont Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lemont"
     },
     {
       "date": "2026-08-08",
@@ -910,7 +1136,9 @@
       "pace": 8.29,
       "hr": 142,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-07",
@@ -918,7 +1146,9 @@
       "pace": 8.43,
       "hr": 139,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-06",
@@ -926,7 +1156,9 @@
       "pace": 9.81,
       "hr": 116,
       "title": "Minneapolis - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-05",
@@ -934,7 +1166,9 @@
       "pace": 8.41,
       "hr": 137,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-04",
@@ -942,7 +1176,9 @@
       "pace": 9.7,
       "hr": 134,
       "title": "Minneapolis - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-03",
@@ -950,7 +1186,9 @@
       "pace": 8.83,
       "hr": 132,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-02",
@@ -958,7 +1196,9 @@
       "pace": 8.69,
       "hr": 128,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2026-08-01",
@@ -966,7 +1206,9 @@
       "pace": 8.74,
       "hr": 130,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-30",
@@ -974,7 +1216,9 @@
       "pace": 8.65,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-29",
@@ -982,7 +1226,9 @@
       "pace": 20.03,
       "hr": 107,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-29",
@@ -990,7 +1236,9 @@
       "pace": 8.6,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-28",
@@ -998,7 +1246,9 @@
       "pace": 8.66,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-26",
@@ -1006,7 +1256,9 @@
       "pace": 19.87,
       "hr": 113,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-07-25",
@@ -1014,7 +1266,9 @@
       "pace": 8.7,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-24",
@@ -1022,7 +1276,9 @@
       "pace": 8.65,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-23",
@@ -1030,7 +1286,9 @@
       "pace": 9.75,
       "hr": 116,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-22",
@@ -1038,7 +1296,9 @@
       "pace": 21.81,
       "hr": 104,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-22",
@@ -1046,7 +1306,9 @@
       "pace": 8.96,
       "hr": 128,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-21",
@@ -1054,7 +1316,9 @@
       "pace": 8.94,
       "hr": 130,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-20",
@@ -1062,7 +1326,9 @@
       "pace": 8.82,
       "hr": 137,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-19",
@@ -1070,7 +1336,9 @@
       "pace": 8.96,
       "hr": 128,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-18",
@@ -1078,7 +1346,9 @@
       "pace": 8.72,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-16",
@@ -1086,7 +1356,9 @@
       "pace": 8.78,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-15",
@@ -1094,7 +1366,9 @@
       "pace": 24.21,
       "hr": 104,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-15",
@@ -1102,7 +1376,9 @@
       "pace": 9.76,
       "hr": 120,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-14",
@@ -1110,7 +1386,9 @@
       "pace": 9.02,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-13",
@@ -1118,7 +1396,9 @@
       "pace": 8.83,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-12",
@@ -1126,7 +1406,9 @@
       "pace": 9.02,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-11",
@@ -1134,7 +1416,9 @@
       "pace": 30.94,
       "hr": 111,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2026-07-11",
@@ -1142,7 +1426,9 @@
       "pace": 30.97,
       "hr": 112,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2026-07-11",
@@ -1150,7 +1436,9 @@
       "pace": 40.21,
       "hr": 94,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2026-07-11",
@@ -1158,7 +1446,9 @@
       "pace": 38.7,
       "hr": 97,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2026-07-08",
@@ -1166,7 +1456,9 @@
       "pace": 20.82,
       "hr": 102,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-08",
@@ -1174,7 +1466,9 @@
       "pace": 8.89,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-07",
@@ -1182,7 +1476,9 @@
       "pace": 9.01,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-05",
@@ -1190,7 +1486,9 @@
       "pace": 18.77,
       "hr": 112,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-07-04",
@@ -1198,7 +1496,9 @@
       "pace": 8.95,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-03",
@@ -1206,7 +1506,9 @@
       "pace": 8.81,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-01",
@@ -1214,7 +1516,9 @@
       "pace": 9.86,
       "hr": 147,
       "title": "Kenilworth Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2026-07-01",
@@ -1222,7 +1526,9 @@
       "pace": 8.85,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-30",
@@ -1230,7 +1536,9 @@
       "pace": 8.91,
       "hr": 141,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-28",
@@ -1238,7 +1546,9 @@
       "pace": 8.99,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-27",
@@ -1246,7 +1556,9 @@
       "pace": 8.82,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-25",
@@ -1254,7 +1566,9 @@
       "pace": 8.98,
       "hr": 138,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-22",
@@ -1262,7 +1576,9 @@
       "pace": 9.15,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-21",
@@ -1270,7 +1586,9 @@
       "pace": 9.04,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-19",
@@ -1278,7 +1596,9 @@
       "pace": 8.69,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-18",
@@ -1286,7 +1606,9 @@
       "pace": 9.06,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-16",
@@ -1294,7 +1616,9 @@
       "pace": 9.64,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-15",
@@ -1302,7 +1626,9 @@
       "pace": 9.32,
       "hr": 128,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-14",
@@ -1310,7 +1636,9 @@
       "pace": 8.96,
       "hr": 136,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-13",
@@ -1318,7 +1646,9 @@
       "pace": 9.15,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-10",
@@ -1326,7 +1656,9 @@
       "pace": 19.9,
       "hr": 115,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-06-07",
@@ -1334,7 +1666,9 @@
       "pace": 30.9,
       "hr": 133,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-06-03",
@@ -1342,7 +1676,9 @@
       "pace": 20.7,
       "hr": 116,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-05-20",
@@ -1350,7 +1686,9 @@
       "pace": 9.18,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-05-10",
@@ -1358,7 +1696,9 @@
       "pace": 9.21,
       "hr": 126,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-05-09",
@@ -1366,7 +1706,9 @@
       "pace": 8.5,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-05-07",
@@ -1374,7 +1716,9 @@
       "pace": 9.13,
       "hr": 133,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-05-06",
@@ -1382,7 +1726,9 @@
       "pace": 9.54,
       "hr": 145,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-26",
@@ -1390,7 +1736,9 @@
       "pace": 16.73,
       "hr": 133,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-04-25",
@@ -1398,7 +1746,9 @@
       "pace": 9.04,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-24",
@@ -1406,7 +1756,9 @@
       "pace": 8.7,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-22",
@@ -1414,7 +1766,9 @@
       "pace": 19.19,
       "hr": 109,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-22",
@@ -1422,7 +1776,9 @@
       "pace": 8.65,
       "hr": 134,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-21",
@@ -1430,7 +1786,9 @@
       "pace": 8.76,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-20",
@@ -1438,7 +1796,9 @@
       "pace": 8.66,
       "hr": 147,
       "title": "Wilmette - VO2 Max",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-19",
@@ -1446,7 +1806,9 @@
       "pace": 23.12,
       "hr": 135,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2026-04-19",
@@ -1454,7 +1816,9 @@
       "pace": 21.37,
       "hr": 136,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2026-04-16",
@@ -1462,7 +1826,9 @@
       "pace": 8.93,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-15",
@@ -1470,7 +1836,9 @@
       "pace": 8.87,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-14",
@@ -1478,7 +1846,9 @@
       "pace": 8.27,
       "hr": 148,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-13",
@@ -1486,7 +1856,9 @@
       "pace": 8.79,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-12",
@@ -1494,7 +1866,9 @@
       "pace": 19.56,
       "hr": 136,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-04-12",
@@ -1502,7 +1876,9 @@
       "pace": 20.74,
       "hr": 135,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-04-09",
@@ -1510,7 +1886,9 @@
       "pace": 8.83,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-08",
@@ -1518,7 +1896,9 @@
       "pace": 18.76,
       "hr": 112,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-08",
@@ -1526,7 +1906,9 @@
       "pace": 9.0,
       "hr": 129,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-07",
@@ -1534,7 +1916,9 @@
       "pace": 8.38,
       "hr": 142,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-06",
@@ -1542,7 +1926,9 @@
       "pace": 8.37,
       "hr": 140,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2026-04-05",
@@ -1550,7 +1936,9 @@
       "pace": 20.52,
       "hr": 123,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2026-04-03",
@@ -1558,7 +1946,9 @@
       "pace": 9.85,
       "hr": 124,
       "title": "Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Ambergris Caye, Belize",
+      "place": "Ambergris Caye, Belize"
     },
     {
       "date": "2026-04-02",
@@ -1566,7 +1956,9 @@
       "pace": 8.88,
       "hr": 136,
       "title": "Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Ambergris Caye, Belize",
+      "place": "Ambergris Caye, Belize"
     },
     {
       "date": "2026-04-01",
@@ -1574,7 +1966,9 @@
       "pace": 8.37,
       "hr": 149,
       "title": "Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Ambergris Caye, Belize",
+      "place": "Ambergris Caye, Belize"
     },
     {
       "date": "2026-03-31",
@@ -1582,7 +1976,9 @@
       "pace": 8.82,
       "hr": 139,
       "title": "Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Ambergris Caye, Belize",
+      "place": "Ambergris Caye, Belize"
     },
     {
       "date": "2026-03-30",
@@ -1590,7 +1986,9 @@
       "pace": 8.96,
       "hr": 134,
       "title": "Base",
-      "soccer": false
+      "soccer": false,
+      "route": "San Ignacio, Belize",
+      "place": "San Ignacio, Belize"
     },
     {
       "date": "2026-03-29",
@@ -1598,7 +1996,9 @@
       "pace": 8.43,
       "hr": 148,
       "title": "Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "San Ignacio, Belize",
+      "place": "San Ignacio, Belize"
     },
     {
       "date": "2026-03-25",
@@ -1606,7 +2006,9 @@
       "pace": 9.4,
       "hr": 121,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-23",
@@ -1614,7 +2016,9 @@
       "pace": 8.36,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-22",
@@ -1622,7 +2026,9 @@
       "pace": 8.99,
       "hr": 136,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-21",
@@ -1630,7 +2036,9 @@
       "pace": 8.32,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-20",
@@ -1638,7 +2046,9 @@
       "pace": 8.01,
       "hr": 143,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-18",
@@ -1646,7 +2056,9 @@
       "pace": 8.78,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-17",
@@ -1654,7 +2066,9 @@
       "pace": 8.39,
       "hr": 144,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-14",
@@ -1662,7 +2076,9 @@
       "pace": 8.01,
       "hr": 158,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-11",
@@ -1670,7 +2086,9 @@
       "pace": 10.04,
       "hr": 143,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-09",
@@ -1678,7 +2096,9 @@
       "pace": 8.46,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-06",
@@ -1686,7 +2106,9 @@
       "pace": 8.26,
       "hr": 144,
       "title": "Chicago - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Chicago",
+      "place": "Chicago"
     },
     {
       "date": "2026-03-03",
@@ -1694,7 +2116,9 @@
       "pace": 9.59,
       "hr": 132,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-03-02",
@@ -1702,7 +2126,9 @@
       "pace": 8.49,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-28",
@@ -1710,7 +2136,9 @@
       "pace": 8.36,
       "hr": 147,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-27",
@@ -1718,7 +2146,9 @@
       "pace": 8.81,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-23",
@@ -1726,7 +2156,9 @@
       "pace": 9.44,
       "hr": 137,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-21",
@@ -1734,7 +2166,9 @@
       "pace": 8.41,
       "hr": 144,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-20",
@@ -1742,7 +2176,9 @@
       "pace": 8.67,
       "hr": 150,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-18",
@@ -1750,7 +2186,9 @@
       "pace": 9.06,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-14",
@@ -1758,7 +2196,9 @@
       "pace": 8.43,
       "hr": 147,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-13",
@@ -1766,7 +2206,9 @@
       "pace": 8.83,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-10",
@@ -1774,7 +2216,9 @@
       "pace": 8.62,
       "hr": 151,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-09",
@@ -1782,7 +2226,9 @@
       "pace": 8.85,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-04",
@@ -1790,7 +2236,9 @@
       "pace": 9.73,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-03",
@@ -1798,7 +2246,9 @@
       "pace": 8.95,
       "hr": 145,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-02-02",
@@ -1806,7 +2256,9 @@
       "pace": 9.08,
       "hr": 145,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-31",
@@ -1814,7 +2266,9 @@
       "pace": 9.23,
       "hr": 146,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-22",
@@ -1822,7 +2276,9 @@
       "pace": 9.26,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Winnetka Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-11",
@@ -1830,7 +2286,9 @@
       "pace": 9.5,
       "hr": 137,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-10",
@@ -1838,7 +2296,9 @@
       "pace": 8.74,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-09",
@@ -1846,7 +2306,9 @@
       "pace": 8.67,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-07",
@@ -1854,7 +2316,9 @@
       "pace": 8.74,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-06",
@@ -1862,7 +2326,9 @@
       "pace": 8.63,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-03",
@@ -1870,7 +2336,9 @@
       "pace": 8.8,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2026-01-02",
@@ -1878,7 +2346,9 @@
       "pace": 8.93,
       "hr": 145,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     }
   ],
   "2025": [
@@ -1888,7 +2358,9 @@
       "pace": 8.43,
       "hr": 150,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-12-24",
@@ -1896,7 +2368,9 @@
       "pace": 8.37,
       "hr": 150,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-12-20",
@@ -1904,7 +2378,9 @@
       "pace": 8.47,
       "hr": 153,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-12-08",
@@ -1912,7 +2388,9 @@
       "pace": 8.47,
       "hr": 139,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-27",
@@ -1920,7 +2398,9 @@
       "pace": 8.34,
       "hr": 151,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-11-24",
@@ -1928,7 +2408,9 @@
       "pace": 8.63,
       "hr": 147,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-11-22",
@@ -1936,7 +2418,9 @@
       "pace": 8.93,
       "hr": 134,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-15",
@@ -1944,7 +2428,9 @@
       "pace": 8.45,
       "hr": 144,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-09",
@@ -1952,7 +2438,9 @@
       "pace": 25.28,
       "hr": 114,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-09",
@@ -1960,7 +2448,9 @@
       "pace": 19.99,
       "hr": 111,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-05",
@@ -1968,7 +2458,9 @@
       "pace": 17.81,
       "hr": 119,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-04",
@@ -1976,7 +2468,9 @@
       "pace": 8.25,
       "hr": 154,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-03",
@@ -1984,7 +2478,9 @@
       "pace": 8.32,
       "hr": 146,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-02",
@@ -1992,7 +2488,9 @@
       "pace": 17.74,
       "hr": 139,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-11-02",
@@ -2000,7 +2498,9 @@
       "pace": 24.1,
       "hr": 127,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-28",
@@ -2008,7 +2508,9 @@
       "pace": 8.78,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-22",
@@ -2016,7 +2518,9 @@
       "pace": 21.9,
       "hr": 113,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-21",
@@ -2024,7 +2528,9 @@
       "pace": 9.24,
       "hr": 138,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-20",
@@ -2032,7 +2538,9 @@
       "pace": 8.71,
       "hr": 135,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-19",
@@ -2040,7 +2548,9 @@
       "pace": 8.37,
       "hr": 147,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-18",
@@ -2048,7 +2558,9 @@
       "pace": 8.79,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-10-09",
@@ -2056,7 +2568,9 @@
       "pace": 8.6,
       "hr": 140,
       "title": "Palo Alto - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Palo Alto, CA",
+      "place": "Palo Alto, CA"
     },
     {
       "date": "2025-10-08",
@@ -2064,7 +2578,9 @@
       "pace": 9.56,
       "hr": 136,
       "title": "Palo Alto Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Palo Alto, CA",
+      "place": "Palo Alto, CA"
     },
     {
       "date": "2025-10-06",
@@ -2072,7 +2588,9 @@
       "pace": 8.77,
       "hr": 133,
       "title": "Palo Alto - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Palo Alto, CA",
+      "place": "Palo Alto, CA"
     },
     {
       "date": "2025-10-01",
@@ -2080,7 +2598,9 @@
       "pace": 9.33,
       "hr": 131,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-29",
@@ -2088,7 +2608,9 @@
       "pace": 9.42,
       "hr": 126,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-28",
@@ -2096,7 +2618,9 @@
       "pace": 8.64,
       "hr": 142,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-27",
@@ -2104,7 +2628,9 @@
       "pace": 9.92,
       "hr": 122,
       "title": "Kenilworth - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-24",
@@ -2112,7 +2638,9 @@
       "pace": 19.58,
       "hr": 114,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-23",
@@ -2120,7 +2648,9 @@
       "pace": 8.9,
       "hr": 144,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-22",
@@ -2128,7 +2658,9 @@
       "pace": 8.38,
       "hr": 157,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-17",
@@ -2136,7 +2668,9 @@
       "pace": 9.1,
       "hr": 131,
       "title": "Frisco - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Frisco",
+      "place": "Frisco"
     },
     {
       "date": "2025-09-15",
@@ -2144,7 +2678,9 @@
       "pace": 9.38,
       "hr": 132,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-14",
@@ -2152,7 +2688,9 @@
       "pace": 23.76,
       "hr": 141,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-09-14",
@@ -2160,7 +2698,9 @@
       "pace": 19.77,
       "hr": 143,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-09-13",
@@ -2168,7 +2708,9 @@
       "pace": 8.6,
       "hr": 140,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-11",
@@ -2176,7 +2718,9 @@
       "pace": 8.47,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-10",
@@ -2184,7 +2728,9 @@
       "pace": 17.99,
       "hr": 115,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-03",
@@ -2192,7 +2738,9 @@
       "pace": 8.38,
       "hr": 133,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-02",
@@ -2200,7 +2748,9 @@
       "pace": 9.39,
       "hr": 121,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-09-01",
@@ -2208,7 +2758,9 @@
       "pace": 8.44,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-31",
@@ -2216,7 +2768,9 @@
       "pace": 17.61,
       "hr": 133,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-08-30",
@@ -2224,7 +2778,9 @@
       "pace": 8.9,
       "hr": 131,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-26",
@@ -2232,7 +2788,9 @@
       "pace": 22.52,
       "hr": 142,
       "title": "Chicago Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Chicago"
     },
     {
       "date": "2025-08-26",
@@ -2240,7 +2798,9 @@
       "pace": 30.72,
       "hr": 121,
       "title": "Chicago Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Chicago"
     },
     {
       "date": "2025-08-22",
@@ -2248,7 +2808,9 @@
       "pace": 8.93,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-21",
@@ -2256,7 +2818,9 @@
       "pace": 7.58,
       "hr": 127,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-21",
@@ -2264,7 +2828,9 @@
       "pace": 8.69,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-18",
@@ -2272,7 +2838,9 @@
       "pace": 9.02,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-17",
@@ -2280,7 +2848,9 @@
       "pace": 20.99,
       "hr": 139,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-08-17",
@@ -2288,7 +2858,9 @@
       "pace": 19.3,
       "hr": 137,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-08-16",
@@ -2296,7 +2868,9 @@
       "pace": 9.55,
       "hr": 121,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-15",
@@ -2304,7 +2878,9 @@
       "pace": 9.4,
       "hr": 124,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-14",
@@ -2312,7 +2888,9 @@
       "pace": 9.39,
       "hr": 122,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-13",
@@ -2320,7 +2898,9 @@
       "pace": 18.76,
       "hr": 118,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-08-12",
@@ -2328,7 +2908,9 @@
       "pace": 8.5,
       "hr": 142,
       "title": "Washington - VO2 Max",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-08-11",
@@ -2336,7 +2918,9 @@
       "pace": 8.88,
       "hr": 132,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-08-10",
@@ -2344,7 +2928,9 @@
       "pace": 8.37,
       "hr": 136,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-08-09",
@@ -2352,7 +2938,9 @@
       "pace": 8.31,
       "hr": 147,
       "title": "Minneapolis - Tempo",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-08-07",
@@ -2360,7 +2948,9 @@
       "pace": 8.67,
       "hr": 137,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-08-06",
@@ -2368,7 +2958,9 @@
       "pace": 8.77,
       "hr": 131,
       "title": "Minneapolis - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-08-05",
@@ -2376,7 +2968,9 @@
       "pace": 8.13,
       "hr": 144,
       "title": "Minneapolis - Tempo",
-      "soccer": false
+      "soccer": false,
+      "route": "Minnehaha Creek / Nokomis",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-08-03",
@@ -2384,7 +2978,9 @@
       "pace": 8.67,
       "hr": 134,
       "title": "Minneapolis Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Lake Harriet",
+      "place": "Minneapolis"
     },
     {
       "date": "2025-08-02",
@@ -2392,7 +2988,9 @@
       "pace": 8.51,
       "hr": 135,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-29",
@@ -2400,7 +2998,9 @@
       "pace": 8.4,
       "hr": 145,
       "title": "Wilmette - VO2 Max",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-27",
@@ -2408,7 +3008,9 @@
       "pace": 18.32,
       "hr": 115,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-07-26",
@@ -2416,7 +3018,9 @@
       "pace": 8.53,
       "hr": 130,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-25",
@@ -2424,7 +3028,9 @@
       "pace": 8.6,
       "hr": 141,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-24",
@@ -2432,7 +3038,9 @@
       "pace": 8.93,
       "hr": 134,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-22",
@@ -2440,7 +3048,9 @@
       "pace": 8.59,
       "hr": 149,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-20",
@@ -2448,7 +3058,9 @@
       "pace": 17.75,
       "hr": 114,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-07-19",
@@ -2456,7 +3068,9 @@
       "pace": 8.38,
       "hr": 148,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-17",
@@ -2464,7 +3078,9 @@
       "pace": 8.6,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-16",
@@ -2472,7 +3088,9 @@
       "pace": 8.65,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-15",
@@ -2480,7 +3098,9 @@
       "pace": 8.52,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-14",
@@ -2488,7 +3108,9 @@
       "pace": 8.69,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-13",
@@ -2496,7 +3118,9 @@
       "pace": 8.83,
       "hr": 137,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-12",
@@ -2504,7 +3128,9 @@
       "pace": 23.76,
       "hr": 114,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2025-07-12",
@@ -2512,7 +3138,9 @@
       "pace": 35.25,
       "hr": 100,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2025-07-12",
@@ -2520,7 +3148,9 @@
       "pace": 30.55,
       "hr": 106,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2025-07-11",
@@ -2528,7 +3158,9 @@
       "pace": 8.4,
       "hr": 148,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-10",
@@ -2536,7 +3168,9 @@
       "pace": 9.29,
       "hr": 117,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-09",
@@ -2544,7 +3178,9 @@
       "pace": 17.66,
       "hr": 115,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-08",
@@ -2552,7 +3188,9 @@
       "pace": 8.39,
       "hr": 131,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-07",
@@ -2560,7 +3198,9 @@
       "pace": 9.3,
       "hr": 115,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-07-06",
@@ -2568,7 +3208,9 @@
       "pace": 8.87,
       "hr": 130,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-07-05",
@@ -2576,7 +3218,9 @@
       "pace": 8.61,
       "hr": 133,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-07-04",
@@ -2584,7 +3228,9 @@
       "pace": 8.3,
       "hr": 138,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-07-03",
@@ -2592,7 +3238,9 @@
       "pace": 8.3,
       "hr": 136,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-07-02",
@@ -2600,7 +3248,9 @@
       "pace": 8.38,
       "hr": 143,
       "title": "Washington - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-07-01",
@@ -2608,7 +3258,9 @@
       "pace": 9.31,
       "hr": 121,
       "title": "Washington - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-06-30",
@@ -2616,7 +3268,9 @@
       "pace": 9.27,
       "hr": 125,
       "title": "Washington - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-06-29",
@@ -2624,7 +3278,9 @@
       "pace": 20.49,
       "hr": 135,
       "title": "Lemont Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lemont"
     },
     {
       "date": "2025-06-29",
@@ -2632,7 +3288,9 @@
       "pace": 21.54,
       "hr": 130,
       "title": "Lemont Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Lemont"
     },
     {
       "date": "2025-06-28",
@@ -2640,7 +3298,9 @@
       "pace": 9.29,
       "hr": 122,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-27",
@@ -2648,7 +3308,9 @@
       "pace": 9.39,
       "hr": 125,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-26",
@@ -2656,7 +3318,9 @@
       "pace": 8.8,
       "hr": 142,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Skokie Lagoons",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-25",
@@ -2664,7 +3328,9 @@
       "pace": 8.6,
       "hr": 127,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-24",
@@ -2672,7 +3338,9 @@
       "pace": 8.83,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-23",
@@ -2680,7 +3348,9 @@
       "pace": 8.79,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-22",
@@ -2688,7 +3358,9 @@
       "pace": 8.52,
       "hr": 155,
       "title": "Washington - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-06-20",
@@ -2696,7 +3368,9 @@
       "pace": 9.61,
       "hr": 140,
       "title": "Washington Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-06-20",
@@ -2704,7 +3378,9 @@
       "pace": 7.29,
       "hr": 157,
       "title": "Washington Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Eagle River, WI",
+      "place": "Eagle River, WI"
     },
     {
       "date": "2025-06-15",
@@ -2712,7 +3388,9 @@
       "pace": 18.77,
       "hr": 137,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-06-15",
@@ -2720,7 +3398,9 @@
       "pace": 19.8,
       "hr": 132,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-06-14",
@@ -2728,7 +3408,9 @@
       "pace": 8.32,
       "hr": 135,
       "title": "Kenilworth Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-13",
@@ -2736,7 +3418,9 @@
       "pace": 8.8,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-12",
@@ -2744,7 +3428,9 @@
       "pace": 9.35,
       "hr": 119,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-11",
@@ -2752,7 +3438,9 @@
       "pace": 8.68,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-10",
@@ -2760,7 +3448,9 @@
       "pace": 8.17,
       "hr": 146,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-09",
@@ -2768,7 +3458,9 @@
       "pace": 8.61,
       "hr": 132,
       "title": "Kenilworth - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-08",
@@ -2776,7 +3468,9 @@
       "pace": 25.09,
       "hr": 132,
       "title": "Buffalo Grove Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Buffalo Grove"
     },
     {
       "date": "2025-06-08",
@@ -2784,7 +3478,9 @@
       "pace": 15.82,
       "hr": 144,
       "title": "Buffalo Grove Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Buffalo Grove"
     },
     {
       "date": "2025-06-07",
@@ -2792,7 +3488,9 @@
       "pace": 8.97,
       "hr": 125,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-05",
@@ -2800,7 +3498,9 @@
       "pace": 8.1,
       "hr": 146,
       "title": "Wilmette - Tempo",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-04",
@@ -2808,7 +3508,9 @@
       "pace": 19.78,
       "hr": 114,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-04",
@@ -2816,7 +3518,9 @@
       "pace": 8.43,
       "hr": 123,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-03",
@@ -2824,7 +3528,9 @@
       "pace": 8.3,
       "hr": 148,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-06-01",
@@ -2832,7 +3538,9 @@
       "pace": 9.35,
       "hr": 129,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-29",
@@ -2840,7 +3548,9 @@
       "pace": 8.65,
       "hr": 123,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-28",
@@ -2848,7 +3558,9 @@
       "pace": 17.61,
       "hr": 121,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-27",
@@ -2856,7 +3568,9 @@
       "pace": 9.32,
       "hr": 126,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-26",
@@ -2864,7 +3578,9 @@
       "pace": 8.5,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-25",
@@ -2872,7 +3588,9 @@
       "pace": 8.12,
       "hr": 146,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-24",
@@ -2880,7 +3598,9 @@
       "pace": 9.32,
       "hr": 121,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-23",
@@ -2888,7 +3608,9 @@
       "pace": 9.46,
       "hr": 123,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-22",
@@ -2896,7 +3618,9 @@
       "pace": 9.42,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-21",
@@ -2904,7 +3628,9 @@
       "pace": 8.34,
       "hr": 140,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-20",
@@ -2912,7 +3638,9 @@
       "pace": 8.65,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-19",
@@ -2920,7 +3648,9 @@
       "pace": 8.2,
       "hr": 144,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-18",
@@ -2928,7 +3658,9 @@
       "pace": 23.32,
       "hr": 129,
       "title": "Burr Ridge Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Burr Ridge"
     },
     {
       "date": "2025-05-18",
@@ -2936,7 +3668,9 @@
       "pace": 16.6,
       "hr": 136,
       "title": "Burr Ridge Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Burr Ridge"
     },
     {
       "date": "2025-05-17",
@@ -2944,7 +3678,9 @@
       "pace": 8.13,
       "hr": 144,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-15",
@@ -2952,7 +3688,9 @@
       "pace": 9.41,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-14",
@@ -2960,7 +3698,9 @@
       "pace": 8.59,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-13",
@@ -2968,7 +3708,9 @@
       "pace": 8.52,
       "hr": 139,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-12",
@@ -2976,7 +3718,9 @@
       "pace": 8.43,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-11",
@@ -2984,7 +3728,9 @@
       "pace": 8.12,
       "hr": 151,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-10",
@@ -2992,7 +3738,9 @@
       "pace": 9.33,
       "hr": 126,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-07",
@@ -3000,7 +3748,9 @@
       "pace": 8.5,
       "hr": 143,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-05",
@@ -3008,7 +3758,9 @@
       "pace": 8.4,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-05-04",
@@ -3016,7 +3768,9 @@
       "pace": 16.74,
       "hr": 146,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-05-04",
@@ -3024,7 +3778,9 @@
       "pace": 16.85,
       "hr": 132,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-04-27",
@@ -3032,7 +3788,9 @@
       "pace": 23.06,
       "hr": 140,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-04-27",
@@ -3040,7 +3798,9 @@
       "pace": 22.79,
       "hr": 134,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-04-26",
@@ -3048,7 +3808,9 @@
       "pace": 9.28,
       "hr": 126,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-24",
@@ -3056,7 +3818,9 @@
       "pace": 9.27,
       "hr": 121,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Wilmette\u2013Kenilworth Lakefront",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-23",
@@ -3064,7 +3828,9 @@
       "pace": 17.94,
       "hr": 114,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-23",
@@ -3072,7 +3838,9 @@
       "pace": 8.33,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-22",
@@ -3080,7 +3848,9 @@
       "pace": 8.69,
       "hr": 132,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-20",
@@ -3088,7 +3858,9 @@
       "pace": 9.04,
       "hr": 131,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-19",
@@ -3096,7 +3868,9 @@
       "pace": 17.18,
       "hr": 134,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-04-19",
@@ -3104,7 +3878,9 @@
       "pace": 17.06,
       "hr": 132,
       "title": "Des Plaines Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Des Plaines"
     },
     {
       "date": "2025-04-18",
@@ -3112,7 +3888,9 @@
       "pace": 9.29,
       "hr": 129,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Green Bay Trail",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-17",
@@ -3120,7 +3898,9 @@
       "pace": 8.33,
       "hr": 131,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-16",
@@ -3128,7 +3908,9 @@
       "pace": 18.52,
       "hr": 112,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-16",
@@ -3136,7 +3918,9 @@
       "pace": 8.13,
       "hr": 142,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-15",
@@ -3144,7 +3928,9 @@
       "pace": 8.58,
       "hr": 133,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-14",
@@ -3152,7 +3938,9 @@
       "pace": 8.21,
       "hr": 141,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-13",
@@ -3160,7 +3948,9 @@
       "pace": 21.09,
       "hr": 123,
       "title": "Evanston Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Evanston"
     },
     {
       "date": "2025-04-09",
@@ -3168,7 +3958,9 @@
       "pace": 8.36,
       "hr": 138,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-07",
@@ -3176,7 +3968,9 @@
       "pace": 8.16,
       "hr": 141,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-06",
@@ -3184,7 +3978,9 @@
       "pace": 17.86,
       "hr": 133,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-04-06",
@@ -3192,7 +3988,9 @@
       "pace": 19.32,
       "hr": 127,
       "title": "Glenview Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "Glenview"
     },
     {
       "date": "2025-04-05",
@@ -3200,7 +3998,9 @@
       "pace": 8.31,
       "hr": 136,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-04",
@@ -3208,7 +4008,9 @@
       "pace": 8.36,
       "hr": 110,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-04-02",
@@ -3216,7 +4018,9 @@
       "pace": 17.35,
       "hr": 119,
       "title": "Wilmette Running",
-      "soccer": true
+      "soccer": true,
+      "route": "Soccer",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-31",
@@ -3224,7 +4028,9 @@
       "pace": 8.13,
       "hr": 138,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-29",
@@ -3232,7 +4038,9 @@
       "pace": 8.47,
       "hr": 142,
       "title": "Hig\u00fcey - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Punta Cana, DR",
+      "place": "Punta Cana, DR"
     },
     {
       "date": "2025-03-28",
@@ -3240,7 +4048,9 @@
       "pace": 8.43,
       "hr": 141,
       "title": "Hig\u00fcey - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Punta Cana, DR",
+      "place": "Punta Cana, DR"
     },
     {
       "date": "2025-03-26",
@@ -3248,7 +4058,9 @@
       "pace": 8.45,
       "hr": 144,
       "title": "Hig\u00fcey - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Punta Cana, DR",
+      "place": "Punta Cana, DR"
     },
     {
       "date": "2025-03-25",
@@ -3256,7 +4068,9 @@
       "pace": 8.71,
       "hr": 143,
       "title": "Hig\u00fcey - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Punta Cana, DR",
+      "place": "Punta Cana, DR"
     },
     {
       "date": "2025-03-24",
@@ -3264,7 +4078,9 @@
       "pace": 8.3,
       "hr": 143,
       "title": "Hig\u00fcey - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Punta Cana, DR",
+      "place": "Punta Cana, DR"
     },
     {
       "date": "2025-03-22",
@@ -3272,7 +4088,9 @@
       "pace": 8.54,
       "hr": 138,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Neighborhood Loops",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-20",
@@ -3280,7 +4098,9 @@
       "pace": 9.03,
       "hr": 126,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-19",
@@ -3288,7 +4108,9 @@
       "pace": 8.85,
       "hr": 127,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-17",
@@ -3296,7 +4118,9 @@
       "pace": 8.21,
       "hr": 148,
       "title": "Wilmette - Threshold",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-15",
@@ -3304,7 +4128,9 @@
       "pace": 9.02,
       "hr": 128,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-12",
@@ -3312,7 +4138,9 @@
       "pace": 8.94,
       "hr": 138,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-10",
@@ -3320,7 +4148,9 @@
       "pace": 8.25,
       "hr": 142,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-03",
@@ -3328,7 +4158,9 @@
       "pace": 8.45,
       "hr": 128,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-03-01",
@@ -3336,7 +4168,9 @@
       "pace": 8.67,
       "hr": 131,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-02-27",
@@ -3344,7 +4178,9 @@
       "pace": 9.5,
       "hr": 124,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-02-24",
@@ -3352,7 +4188,9 @@
       "pace": 8.02,
       "hr": 143,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-02-22",
@@ -3360,7 +4198,9 @@
       "pace": 8.47,
       "hr": 143,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-02-17",
@@ -3368,7 +4208,9 @@
       "pace": 8.16,
       "hr": 138,
       "title": "Clark County Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Las Vegas, NV",
+      "place": "Las Vegas, NV"
     },
     {
       "date": "2025-02-15",
@@ -3376,7 +4218,9 @@
       "pace": 8.08,
       "hr": 147,
       "title": "Clark County Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Las Vegas, NV",
+      "place": "Las Vegas, NV"
     },
     {
       "date": "2025-02-10",
@@ -3384,7 +4228,9 @@
       "pace": 8.78,
       "hr": 147,
       "title": "Wilmette - Base",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-02-01",
@@ -3392,7 +4238,9 @@
       "pace": 8.62,
       "hr": 132,
       "title": "Nassau County Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Amelia Island, FL",
+      "place": "Amelia Island, FL"
     },
     {
       "date": "2025-01-31",
@@ -3400,7 +4248,9 @@
       "pace": 8.15,
       "hr": 139,
       "title": "Nassau County Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Amelia Island, FL",
+      "place": "Amelia Island, FL"
     },
     {
       "date": "2025-01-18",
@@ -3408,7 +4258,9 @@
       "pace": 9.28,
       "hr": 136,
       "title": "Wilmette - Recovery",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-16",
@@ -3416,7 +4268,9 @@
       "pace": 8.16,
       "hr": 131,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-15",
@@ -3424,7 +4278,9 @@
       "pace": 8.12,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-13",
@@ -3432,7 +4288,9 @@
       "pace": 8.0,
       "hr": 141,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-11",
@@ -3440,7 +4298,9 @@
       "pace": 8.45,
       "hr": 136,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-06",
@@ -3448,7 +4308,9 @@
       "pace": 8.21,
       "hr": 134,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-02",
@@ -3456,7 +4318,9 @@
       "pace": 7.75,
       "hr": 141,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     },
     {
       "date": "2025-01-01",
@@ -3464,7 +4328,9 @@
       "pace": 7.91,
       "hr": 135,
       "title": "Wilmette Running",
-      "soccer": false
+      "soccer": false,
+      "route": "Indian Hill Club",
+      "place": "North Shore"
     }
   ],
   "cardio": [
@@ -19074,5 +19940,5 @@
       "timeMarathon": 13332
     }
   ],
-  "syncedAt": "2026-12-23T10:29:03-06:00"
+  "syncedAt": "2026-12-23T10:43:37-06:00"
 }

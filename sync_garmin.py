@@ -10,6 +10,8 @@ from dotenv import load_dotenv
 import garth
 from garth.auth_tokens import OAuth1Token, OAuth2Token
 
+import routes
+
 load_dotenv()
 
 TOKEN_DIR = os.path.expanduser('~/.garth')
@@ -608,6 +610,9 @@ def main():
     seen_ids = set()
     new_cardio = []
     type_tally = {}
+    router = routes.Router(previous, lambda aid: garth.connectapi(
+        f'/activity-service/activity/{aid}/details',
+        params={'maxChartSize': 1, 'maxPolylineSize': routes.MAX_POINTS}) or {})
 
     def add_activities(activities):
         for act in activities:
@@ -627,6 +632,7 @@ def main():
             if act_id in seen_ids:
                 continue
             seen_ids.add(act_id)
+            router.label(act, parsed)
             new_runs_by_year.setdefault(parsed['date'][:4], []).append(parsed)
 
     if full_mode:
@@ -643,6 +649,7 @@ def main():
         print(f'  fetched {len(activities)} activities from Garmin ({runs_start} → {today})')
         add_activities(activities)
         result = merge_runs(existing, new_runs_by_year, runs_start)
+    router.save()
 
     # Cardio days: full sync replaces the list (unless Garmin returned none, in
     # which case keep what we had); incremental drops the overlap window and re-adds.

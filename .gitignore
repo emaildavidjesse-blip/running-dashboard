@@ -2,3 +2,5 @@
 garth_tokens/
 __pycache__/
 *.pyc
+route_cache.json
+route_cache.json.tmp

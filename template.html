@@ -160,6 +160,7 @@ const FROZEN_YEAR = null;</script>
   <button class="tab-btn active" data-tab="overview">Overview</button>
   <button class="tab-btn"        data-tab="activity">Activity</button>
   <button class="tab-btn"        data-tab="drivers">Drivers</button>
+  <button class="tab-btn"        data-tab="routes">Routes</button>
   <button class="tab-btn"        data-tab="health">Health</button>
   <button class="tab-btn"        data-tab="runlog">Run Log</button>
 </nav>
@@ -248,6 +249,24 @@ const FROZEN_YEAR = null;</script>
     <div class="chart-card">
       <h3>All Months — <span class="yp"></span> vs <span class="yc"></span></h3>
       <div class="mix-wrap" id="mix-table"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Routes ─────────────────────────────────────────────── -->
+<div id="pane-routes" class="tab-pane">
+  <div class="sp"><div class="cards-grid" id="route-cards"></div></div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>Share of Miles by Route — <span class="yp"></span> vs <span class="yc"></span></h3>
+      <p class="chart-note" id="route-note"></p>
+      <div id="route-chart-box" style="position:relative"><canvas id="routeChart"></canvas></div>
+    </div>
+  </div>
+  <div class="sp">
+    <div class="chart-card">
+      <h3>All Routes — <span class="yp"></span> vs <span class="yc"></span></h3>
+      <div class="mix-wrap" id="route-table"></div>
     </div>
   </div>
 </div>
@@ -632,7 +651,7 @@ const FROZEN_YEAR = null;</script>
     if (!inited[name]) {
       inited[name] = true;
       try {
-        ({ overview: initOverview, activity: initActivity, drivers: initMix,
+        ({ overview: initOverview, activity: initActivity, drivers: initMix, routes: initRoutes,
            health: initHealth, runlog: initRunlog }[name] || (() => {}))();
       } catch (err) { console.error(`[dashboard] ${name} tab failed to render:`, err); }
     }
@@ -1013,6 +1032,109 @@ const FROZEN_YEAR = null;</script>
       </thead><tbody>` +
       series.months.map((x, i) => row(MONTHS[i], x.prev, x.cur)).join('') +
       row('Year', ys.prev, ys.cur, 'tot') + '</tbody></table>';
+  }
+
+  // ── ROUTES ───────────────────────────────────────────────
+  // Route labels are assigned during the sync (routes.py). Shares are of all
+  // miles in the year, soccer included, so they add up to 100%.
+  const HOME_PLACE = 'North Shore';
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function routeStats(y, cap) {
+    const by = {}; let total = 0;
+    runsFor(y).forEach(r => {
+      if (!r.date || r.date > cap || !(r.miles > 0)) return;
+      const name = r.route || 'Not yet labeled';
+      const o = by[name] || (by[name] = { n: 0, mi: 0, min: 0, paceMi: 0,
+        kind: name === 'Soccer' ? 'soccer' : !r.route || !r.place ? 'none' : r.place === HOME_PLACE ? 'home' : 'away' });
+      o.n++; o.mi += r.miles; total += r.miles;
+      if (r.pace) { o.min += r.pace * r.miles; o.paceMi += r.miles; }
+    });
+    return { by, total };
+  }
+  function initRoutes() {
+    const y = selYear, py = y - 1, asOf = asOfFor(y);
+    const cur = routeStats(y, asOf);
+    const prev = routeStats(py, y === currentYear() ? sameDatePriorYear(asOf, py) : `${py}-12-31`);
+    const hasPrev = prev.total > 0;
+    const names = [...new Set([...Object.keys(cur.by), ...Object.keys(prev.by)])];
+    const mi = (s, n) => s.by[n] ? s.by[n].mi : 0;
+    const share = (s, n) => s.total ? mi(s, n) / s.total * 100 : 0;
+    names.sort((a, b) => mi(cur, b) - mi(cur, a) || mi(prev, b) - mi(prev, a));
+    const kind = n => (cur.by[n] || prev.by[n]).kind;
+
+    $('route-note').textContent = `Each run counts once, under the main place it went. Shares are of all miles incl. soccer`
+      + (hasPrev && y === currentYear() ? `, Jan 1 – today in both years.` : '.');
+
+    const sumKind = (s, k) => Object.values(s.by).filter(o => o.kind === k).reduce((t, o) => t + o.mi, 0);
+    const isRoute = n => ['home', 'away'].includes(kind(n)) && cur.by[n];
+    const most = names.filter(isRoute).sort((a, b) => cur.by[b].n - cur.by[a].n)[0];
+    const longest = names.filter(n => isRoute(n) && cur.by[n].n >= 3)
+      .sort((a, b) => cur.by[b].mi / cur.by[b].n - cur.by[a].mi / cur.by[a].n)[0];
+    const pctCard = (label, k) => card(label, cur.total ? (sumKind(cur, k) / cur.total * 100).toFixed(0) + '%' : '—',
+      `${sumKind(cur, k).toFixed(0)} mi` + (hasPrev ? ` · ${py}: ${(sumKind(prev, k) / prev.total * 100).toFixed(0)}%` : ''));
+    $('route-cards').innerHTML =
+      card('Most Frequent', most ? `${cur.by[most].n} runs` : '—', most ? esc(most) : '')
+      + card('Longest on Average', longest ? `${(cur.by[longest].mi / cur.by[longest].n).toFixed(1)} mi` : '—',
+             longest ? esc(longest) + ' (3+ runs)' : '')
+      + pctCard('Home Routes', 'home') + pctCard('Travel', 'away') + pctCard('Soccer', 'soccer');
+
+    if (!names.length) {
+      setNoData('routeChart', `No runs for ${y} yet`);
+      $('route-chart-box').style.height = '';
+      $('route-table').innerHTML = `<p class="nodata">No runs for ${y} yet</p>`;
+      return;
+    }
+    // Chart: anything under 1% in both years is folded together; the table lists it all.
+    const big = names.filter(n => share(cur, n) >= 1 || share(prev, n) >= 1);
+    const small = names.filter(n => !big.includes(n));
+    const row = s => [...big.map(n => ({ v: share(s, n), n: s.by[n] ? s.by[n].n : 0, mi: mi(s, n) })),
+      ...(small.length ? [{ v: small.reduce((t, n) => t + share(s, n), 0),
+                            n: small.reduce((t, n) => t + (s.by[n] ? s.by[n].n : 0), 0),
+                            mi: small.reduce((t, n) => t + mi(s, n), 0) }] : [])];
+    const labels = [...big, ...(small.length ? [`${small.length} smaller places`] : [])];
+    const ds = (yr, s, c, a) => { const d = row(s); return { label: String(yr), data: d.map(o => +o.v.toFixed(2)), raw: d,
+      backgroundColor: c + a, borderColor: c, borderWidth: 1, borderRadius: 3 }; };
+    $('route-chart-box').style.height = `${labels.length * (hasPrev ? 34 : 24) + 70}px`;
+    mkChart('routeChart', {
+      type: 'bar',
+      data: { labels, datasets: [...(hasPrev ? [ds(py, prev, GREY, '44')] : []), ds(y, cur, BLUE, '77')] },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', axis: 'y', intersect: false },
+        plugins: { legend: LEGEND, tooltip: { callbacks: { label: it => {
+          const o = it.dataset.raw[it.dataIndex];
+          return `${it.dataset.label}: ${o.v.toFixed(1)}% · ${o.n} run${o.n === 1 ? '' : 's'} · ${o.mi.toFixed(1)} mi`;
+        } } } },
+        scales: {
+          x: { grid: GRID, beginAtZero: true, ticks: { ...TICK, callback: v => v + '%' } },
+          y: { grid: { display: false }, ticks: { color: '#94a3b8', autoSkip: false } },
+        },
+      },
+    });
+
+    const yy = v => "'" + String(v).slice(2);
+    const cols = [
+      ['Times', o => o.n],
+      ['Miles', o => o.mi.toFixed(1)],
+      ['% of miles', (o, s) => (o.mi / s.total * 100).toFixed(1) + '%'],
+      ['Avg miles', o => (o.mi / o.n).toFixed(1)],
+      ['Avg pace', o => o.paceMi ? fmtPace(o.min / o.paceMi) : '—'],
+    ];
+    const cells = (p, c) => cols.map(([, f]) =>
+      `<td class="tnums pv">${p ? f(p, prev) : '—'}</td><td class="tnums cv">${c ? f(c, cur) : '—'}</td>`).join('');
+    const tot = s => s.total ? Object.values(s.by).reduce((t, o) => ({ n: t.n + o.n, mi: t.mi + o.mi,
+      min: t.min + o.min, paceMi: t.paceMi + o.paceMi }), { n: 0, mi: 0, min: 0, paceMi: 0 }) : null;
+    const groups = [['home', 'Home'], ['away', 'Travel'], ['soccer', ''], ['none', '']];
+    $('route-table').innerHTML = `<table class="mix-tbl"><thead>
+      <tr><th></th>${cols.map(c => `<th class="grp" colspan="2">${c[0]}</th>`).join('')}</tr>
+      <tr><th>Route</th>${cols.map(() => `<th>${yy(py)}</th><th>${yy(y)}</th>`).join('')}</tr></thead><tbody>`
+      + groups.map(([k, title]) => {
+        const g = names.filter(n => kind(n) === k);
+        if (!g.length) return '';
+        return (title ? `<tr><td colspan="${1 + cols.length * 2}" style="color:var(--muted);font-weight:600;padding-top:12px">${title}</td></tr>` : '')
+          + g.map(n => `<tr><td>${esc(n)}</td>${cells(prev.by[n], cur.by[n])}</tr>`).join('');
+      }).join('')
+      + `<tr class="tot"><td>Total</td>${cells(tot(prev), tot(cur))}</tr></tbody></table>`;
   }
 
   // ── ACTIVITY ─────────────────────────────────────────────
